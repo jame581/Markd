@@ -78,7 +78,8 @@ public partial class ConflictCompareDialog : ContentView
             return swatch;
         }
 
-        return new Label { Text = field?.Value ?? string.Empty, FontSize = 14, LineBreakMode = LineBreakMode.WordWrap };
+        // A colour that does not parse shows as its code rather than nothing.
+        return new Label { Text = field?.SwatchHex ?? field?.Value ?? string.Empty, FontSize = 14, LineBreakMode = LineBreakMode.WordWrap };
     }
 
     private static T Resource<T>(string key) => (T)Application.Current!.Resources[key];
