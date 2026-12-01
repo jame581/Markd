@@ -46,18 +46,19 @@ passphrase, the cloud copy can no longer be read. Your data on your devices is n
 
 **Account details.** Markd reads the email address and account id of the account you sign in with
 (for Google through the openid and email scopes, for Microsoft through the User.Read permission).
-They are used only to show which account is connected and to recognise it again. They are kept only
-on your device: in Markd's database, and with the sign-in data described below. They are not sent
-anywhere else.
+They are used only to show which account is connected and to recognise it again. They are kept on
+your device, in Markd's database and with the sign-in data described below, and are not sent
+anywhere else. On Android, the database (but not the sign-in data) can be part of your device
+backup, as described above.
 
-**Sign-in data.** On Windows, Markd keeps the Google refresh token, with the Google account id and
-email address, and the Microsoft sign-in cache, which includes the Microsoft account id and email address,
-in files that are encrypted for your Windows user (DPAPI) in Markd's data folder. On Android, Google
-sign-in is handled by Google Play services on your phone, and Markd keeps the Google account id and
-email address in its private app settings. The Microsoft sign-in cache, which includes the account id
-and email address, is kept by the Microsoft sign-in library inside Markd's private app storage. Neither
-is part of the Android device backup. None of this is sent to the developer. There is no Markd
-server.
+**Sign-in data.** On Windows, Markd keeps the Google refresh token (with the Google account id and
+email address) and the Microsoft sign-in cache (which includes the Microsoft account id and email
+address) in files that are encrypted for your Windows user (DPAPI) in Markd's data folder. On
+Android, Google sign-in is handled by Google Play services on your phone, and Markd keeps the Google
+account id and email address in its private app settings. The Microsoft sign-in cache, which
+includes the account id and email address, is kept by the Microsoft sign-in library inside Markd's
+private app storage. Neither is part of the Android device backup. None of this is sent to the
+developer. There is no Markd server.
 
 **Network.** Sync talks only to Google's or Microsoft's servers. On Android, Markd uses the
 network state permission to notice when the device is back online, so it can sync then, and to tell
@@ -65,9 +66,9 @@ a lost connection apart from other sign-in errors.
 
 **Disconnecting.** Disconnecting removes the sign-in from that device and offers to delete the cloud
 file. A device that is still connected uploads its data again when it finds the cloud file gone, so
-to remove the cloud copy for good, disconnect your other devices first. To remove Markd's access for all your devices, use your account settings: in your Google
-Account under Security and third-party access, or in your Microsoft account under Privacy and apps
-and services.
+to remove the cloud copy for good, disconnect your other devices first. To remove Markd's access for
+all your devices, use your account settings: in your Google Account under Security and third-party
+access, or in your Microsoft account under Privacy and apps and services.
 
 **Google user data.** Markd's use and transfer of information received from Google APIs adheres to
 the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
@@ -75,9 +76,9 @@ including the Limited Use requirements.
 
 - Accessed: the Markd file in your Drive app data folder, and your email address and account id.
 - Used: only to sync your occasions between your own devices and to show which account is connected.
-- Stored: the file stays in your Drive, encrypted with your passphrase. The email address and account
-  id stay on your device, in Markd's database and with its Google sign-in data (Markd's private app
-  settings on Android, an encrypted file on Windows).
+- Stored: the file stays in your Drive, encrypted with your passphrase. The email address and
+  account id stay on your device, in Markd's database and with its Google sign-in data (Markd's
+  private app settings on Android, an encrypted file on Windows).
 - Shared: not shared with anyone and not sold. Not used for advertising, profiling or for training
   AI models. No human at the developer reads it.
 
@@ -89,18 +90,19 @@ to any server.
 ## Deleting your data
 
 Erase all occasions in Settings removes every occasion and milestone from the device. On a device
-that does not sync, Erase all removes them at once, and anything you delete on its own is removed
-the next time Markd starts. On a device that syncs, or that was disconnected but kept the cloud
-file, a deleted occasion, milestone or category is kept, content included, for up to a year, so the
-delete can reach your other devices. It is kept on the device and in the encrypted sync file, then
-removed. Erase all on a synced device removes everything from that device at once and turns sync
-off there, while the cloud file and your other devices keep their data. Uninstalling
-Markd from the Microsoft Store or from Android removes all of its data on that device, including
-categories and settings. The portable Windows zip keeps its data in a `com.janmesarc.markd` folder
-under `%LOCALAPPDATA%`; delete that folder to remove it. If you used sync, disconnect every device and choose to
-delete the cloud file on the last one, or disconnect them all and delete the Markd app folder data
-from Google Drive or OneDrive yourself.
-Backup files you exported stay wherever you saved them until you delete them.
+that does not sync, anything you delete on its own is removed for good the next time Markd starts.
+On a device that syncs, a deleted occasion, milestone or category is kept, content included, for up
+to a year, so the delete can reach your other devices. It is kept on the device and in the encrypted
+sync file, then removed. A device that was disconnected but kept the cloud file keeps its last
+synced copy, deleted records included, until it connects again or you erase it. Erase all on a
+synced device removes every occasion, milestone and category from that device at once (settings
+stay) and turns sync off there, while the cloud file and your other devices keep their data.
+Uninstalling Markd from the Microsoft Store or from Android removes all of its data on that device,
+including categories and settings. The portable Windows zip keeps its data in a
+`com.janmesarc.markd` folder under `%LOCALAPPDATA%`; delete that folder to remove it. If you used
+sync, disconnect all your devices and choose to delete the cloud file on the last one, or delete the
+Markd app folder data from Google Drive or OneDrive yourself. Backup files you exported stay
+wherever you saved them until you delete them.
 
 ## Changes
 
