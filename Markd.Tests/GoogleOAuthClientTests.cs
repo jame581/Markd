@@ -188,6 +188,10 @@ public class GoogleOAuthClientTests
 
         var (timingOut, _) = Create((_, _) => throw new TaskCanceledException("timeout", new TimeoutException()));
         await Assert.ThrowsAsync<SyncOfflineException>(() => timingOut.RefreshAsync("rt", CancellationToken.None));
+
+        // Android's default handler throws WebException for a failed DNS lookup or connect.
+        var (android, _) = Create((_, _) => throw new WebException("Unable to resolve host", WebExceptionStatus.NameResolutionFailure));
+        await Assert.ThrowsAsync<SyncOfflineException>(() => android.GetAccountAsync("at", CancellationToken.None));
     }
 
     [Fact]

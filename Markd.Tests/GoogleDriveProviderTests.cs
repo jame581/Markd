@@ -407,6 +407,17 @@ public class GoogleDriveProviderTests
     }
 
     [Fact]
+    public async Task AndroidHandlerTransportFailure_MapsToOffline()
+    {
+        // Android's default AndroidMessageHandler reports a failed DNS lookup or connect as WebException, not
+        // HttpRequestException (seen with airplane mode on).
+        var (provider, http, _) = Create();
+        http.Throw(new WebException("Unable to resolve host", WebExceptionStatus.NameResolutionFailure));
+
+        await Assert.ThrowsAsync<SyncOfflineException>(() => provider.GetInfoAsync(TestContext.Current.CancellationToken));
+    }
+
+    [Fact]
     public async Task HttpClientTimeout_MapsToOffline()
     {
         var (provider, http, _) = Create();

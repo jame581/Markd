@@ -162,7 +162,7 @@ public sealed class GoogleOAuthClient(HttpClient http, string clientId, string? 
             // HttpClient's own timeout, not the caller.
             throw new SyncOfflineException(null, ex);
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (CloudHttp.IsTransportFailure(ex))
         {
             throw new SyncOfflineException(null, ex);
         }

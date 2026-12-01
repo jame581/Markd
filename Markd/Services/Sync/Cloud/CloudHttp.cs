@@ -11,8 +11,8 @@ internal sealed record CloudResponse(HttpStatusCode Status, byte[] Body, string?
 internal static class CloudHttp
 {
     /// <summary>
-    /// Sends the request as is (disposing it) and reads the whole response. Never adds a token. Transport failures and
-    /// HttpClient's own timeout become <see cref="SyncOfflineException"/>; the caller's cancellation passes through.
+    /// Sends the request as is (disposing it) and reads the whole response. Never adds a token. Transport failures (see
+    /// <see cref="IsTransportFailure"/>) and HttpClient's own timeout become <see cref="SyncOfflineException"/>; the caller's cancellation passes through.
     /// </summary>
     public static async Task<CloudResponse> SendAsync(HttpClient http, HttpRequestMessage request, CancellationToken ct)
     {
@@ -35,11 +35,18 @@ internal static class CloudHttp
             // HttpClient's own timeout, not the caller.
             throw new SyncOfflineException(null, ex);
         }
-        catch (HttpRequestException ex)
+        catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SyncOfflineException(null, ex);
         }
     }
+
+    /// <summary>
+    /// A request that never reached the server or got no answer. SocketsHttpHandler reports that as
+    /// <see cref="HttpRequestException"/>; Android's default AndroidMessageHandler as <see cref="WebException"/> (for
+    /// example NameResolutionFailure wrapping Java's UnknownHostException when the device is offline).
+    /// </summary>
+    public static bool IsTransportFailure(Exception ex) => ex is HttpRequestException or WebException;
 
     public static bool IsSuccess(HttpStatusCode status) => (int)status is >= 200 and <= 299;
 
