@@ -31,7 +31,7 @@ public partial class SyncPassphraseDialog : ContentView
 
         RepeatPanel.IsVisible = _choosing;
         WarningLabel.IsVisible = _choosing;
-        ForgotButton.IsVisible = kind == PassphrasePromptKind.EnterExisting;
+        ForgotButton.IsVisible = kind is PassphrasePromptKind.EnterExisting or PassphrasePromptKind.EnterChanged;
 
         if (previousAttemptFailed)
             ShowError(Strings.Sync_FailWrongPassphrase);

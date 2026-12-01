@@ -32,7 +32,7 @@ public partial class SyncPassphrasePage : ContentPage, IAbandonablePrompt
 
         RepeatField.IsVisible = _choosing;
         WarningLabel.IsVisible = _choosing;
-        ForgotButton.IsVisible = kind == PassphrasePromptKind.EnterExisting;
+        ForgotButton.IsVisible = kind is PassphrasePromptKind.EnterExisting or PassphrasePromptKind.EnterChanged;
         PassphraseEntry.ReturnType = _choosing ? ReturnType.Next : ReturnType.Done;
 
         if (previousAttemptFailed)

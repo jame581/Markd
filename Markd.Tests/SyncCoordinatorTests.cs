@@ -988,6 +988,21 @@ public class SyncCoordinatorTests
     }
 
     [Fact]
+    public async Task EnterPassphrase_ForgotIt_ReplacesTheCloudDataAfterTheConfirm()
+    {
+        var coordinator = await CreateLinkedAsync(lastAttempt: "NeedsPassphrase");
+        _prompt.Results.Enqueue(new PassphrasePromptResult(null, true));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("fresh", false));
+
+        await coordinator.EnterPassphraseAsync();
+
+        Assert.Equal([(PassphrasePromptKind.EnterChanged, false), (PassphrasePromptKind.CreateNew, false)], _prompt.Calls);
+        Assert.True(Assert.Single(_shell.Calls).Destructive);
+        Assert.Equal(["replace:fresh"], _sync.Log);
+        Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);
+    }
+
+    [Fact]
     public async Task EnterPassphrase_Cancelled_DoesNothing()
     {
         var coordinator = await CreateLinkedAsync(lastAttempt: "NeedsPassphrase");
