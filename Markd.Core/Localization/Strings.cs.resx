@@ -427,7 +427,7 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Vaše události v tomto zařízení zůstanou. Synchronizace se tu zastaví, dokud se znovu nepřipojíte.</value></data>
   <data name="Sync_Disconnect" xml:space="preserve"><value>Odpojit</value></data>
   <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Smazat i data v cloudu?</value></data>
-  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Zařízení, která jsou stále připojená, do cloudu znovu nahrají své události. Pokud chcete data z cloudu odstranit natrvalo, nejdřív je odpojte.</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Zařízení, která jsou stále připojená, do cloudu znovu nahrají své události. Pokud chcete data z cloudu odstranit natrvalo, nejdřív tato zařízení odpojte.</value></data>
   <data name="Sync_DeleteCloud" xml:space="preserve"><value>Smazat data v cloudu</value></data>
   <data name="Sync_KeepCloud" xml:space="preserve"><value>Ponechat</value></data>
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Odpojení se nepodařilo. Zkuste to znovu.</value></data>
