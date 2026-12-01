@@ -59,7 +59,8 @@ developer. There is no Markd server.
 network state permission to pause sync while the device is offline.
 
 **Disconnecting.** Disconnecting removes the sign-in from that device and offers to delete the cloud
-file. To remove Markd's access for all your devices, use your account settings: in your Google
+file. A device that is still connected uploads its data again when it finds the cloud file gone, so
+to remove the cloud copy for good, disconnect your other devices first. To remove Markd's access for all your devices, use your account settings: in your Google
 Account under Security and third-party access, or in your Microsoft account under Privacy and apps
 and services.
 
@@ -90,8 +91,9 @@ removed. Erase all on a synced device removes everything from that device at onc
 off there, while the cloud file and your other devices keep their data. Uninstalling
 Markd from the Microsoft Store or from Android removes all of its data on that device, including
 categories and settings. The portable Windows zip keeps its data in a `com.janmesarc.markd` folder
-under `%LOCALAPPDATA%`; delete that folder to remove it. If you used sync, disconnect and choose to
-delete the cloud file, or delete the Markd app folder data from Google Drive or OneDrive yourself.
+under `%LOCALAPPDATA%`; delete that folder to remove it. If you used sync, disconnect every device and choose to
+delete the cloud file on the last one, or disconnect them all and delete the Markd app folder data
+from Google Drive or OneDrive yourself.
 Backup files you exported stay wherever you saved them until you delete them.
 
 ## Changes

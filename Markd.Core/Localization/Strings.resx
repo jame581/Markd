@@ -422,7 +422,7 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Your events stay on this device. Sync stops here until you connect again.</value></data>
   <data name="Sync_Disconnect" xml:space="preserve"><value>Disconnect</value></data>
   <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Also delete the cloud data?</value></data>
-  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Your other devices keep their events but stop syncing until one of them connects again. This can't be undone.</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Devices that are still connected will upload their events again. To remove the cloud copy for good, disconnect them first.</value></data>
   <data name="Sync_DeleteCloud" xml:space="preserve"><value>Delete cloud data</value></data>
   <data name="Sync_KeepCloud" xml:space="preserve"><value>Keep it</value></data>
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Couldn't disconnect. Try again.</value></data>

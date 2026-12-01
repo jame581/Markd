@@ -422,7 +422,7 @@ Entwickelt mit .NET MAUI, EF Core mit SQLite, CommunityToolkit.Mvvm, CommunityTo
   <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Ihre Anlässe bleiben auf diesem Gerät. Die Synchronisierung endet hier, bis Sie sich wieder verbinden.</value></data>
   <data name="Sync_Disconnect" xml:space="preserve"><value>Trennen</value></data>
   <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Auch die Cloud-Daten löschen?</value></data>
-  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Ihre anderen Geräte behalten ihre Anlässe, synchronisieren aber nicht mehr, bis sich eines von ihnen wieder verbindet. Dies kann nicht rückgängig gemacht werden.</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Geräte, die noch verbunden sind, laden ihre Anlässe erneut hoch. Um die Cloud-Daten endgültig zu entfernen, trennen Sie diese Geräte zuerst.</value></data>
   <data name="Sync_DeleteCloud" xml:space="preserve"><value>Cloud-Daten löschen</value></data>
   <data name="Sync_KeepCloud" xml:space="preserve"><value>Behalten</value></data>
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Trennen fehlgeschlagen. Bitte versuchen Sie es erneut.</value></data>
