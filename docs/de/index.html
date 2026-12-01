@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Markd: Zählen Sie die Tage, die zählen</title>
+<meta name="description" content="Markd zählt die Tage seit oder bis zu den Daten, die Ihnen wichtig sind, mit Meilensteinen auf dem Weg. Kostenlos für Windows und Android, ohne Werbung, ohne Markd-Konto.">
+<link rel="canonical" href="https://jame581.github.io/Markd/de/">
+<link rel="alternate" hreflang="en" href="https://jame581.github.io/Markd/">
+<link rel="alternate" hreflang="cs" href="https://jame581.github.io/Markd/cs/">
+<link rel="alternate" hreflang="de" href="https://jame581.github.io/Markd/de/">
+<link rel="alternate" hreflang="fr" href="https://jame581.github.io/Markd/fr/">
+<link rel="alternate" hreflang="x-default" href="https://jame581.github.io/Markd/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markd: Zählen Sie die Tage, die zählen">
+<meta property="og:description" content="Markd zählt die Tage seit oder bis zu den Daten, die Ihnen wichtig sind, mit Meilensteinen auf dem Weg. Kostenlos für Windows und Android, ohne Werbung, ohne Markd-Konto.">
+<meta property="og:url" content="https://jame581.github.io/Markd/de/">
+<meta property="og:image" content="https://jame581.github.io/Markd/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/markd-icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Figtree";src:url("../assets/fonts/Figtree-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url("../assets/fonts/Figtree-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Figtree";src:url("../assets/fonts/Figtree-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Figtree";src:url("../assets/fonts/Figtree-ExtraBold.ttf") format("truetype");font-weight:800;font-display:swap}
+:root{
+  --bg:#F5F5FA;--card:#FFFFFF;--border:#E3E3EA;--text:#1C1E22;--muted:#5F636A;--accent:#5A4FB0;--tint:#EDEBFB;
+  --band:#2E265F;--band-text:#FFFFFF;--band-card:rgba(255,255,255,.08);--check:#C9C2F7;--frame:#14102E;
+  --shadow:0 30px 60px -20px rgba(20,16,46,.35);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0B0F14;--card:#1B212A;--border:#2A313C;--text:#F5F6F7;--muted:#9CA1AA;--accent:#A79CF0;--tint:#241F3D;
+  --band:#1E1A3A;--band-text:#F5F6F7;--band-card:rgba(255,255,255,.06);--check:#A79CF0;--frame:#000000;
+  --shadow:0 30px 60px -20px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 "Figtree","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(40px,6vw,68px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:800}
+h3{font-size:28px;line-height:1.25;font-weight:700}
+p{margin:0}
+
+.site-header{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.brand img{width:36px;height:36px}
+.sections{display:flex;flex-wrap:wrap;gap:8px 24px;flex-grow:1;font-size:15px;color:var(--muted)}
+.sections a{text-decoration:none;padding:4px 0}
+.sections a:hover{color:var(--text)}
+.lang-switcher{display:flex;flex-wrap:wrap;gap:4px;font-size:14px}
+.lang-switcher a{text-decoration:none;padding:6px 12px;border-radius:999px;color:var(--muted)}
+.lang-switcher a:hover{color:var(--text)}
+.lang-switcher a[aria-current="page"]{background:var(--tint);color:var(--accent);font-weight:600}
+
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:56px;padding-bottom:32px}
+.hero-copy{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:20px;color:var(--muted);max-width:34rem}
+.small{font-size:15px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.badges a{display:block;border-radius:8px}
+.badges img{height:48px;width:auto}
+.hero-visual{flex:1 1 560px;min-width:0;position:relative;padding-bottom:40px}
+.shot-desktop img{width:100%;border-radius:14px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.hero-phone{position:absolute;right:-8px;bottom:0;width:27%}
+.phone img{border-radius:26px;border:6px solid var(--frame);box-shadow:var(--shadow)}
+
+.features{display:flex;flex-direction:column;gap:96px;padding-top:80px;padding-bottom:32px}
+.intro{max-width:44rem;display:flex;flex-direction:column;gap:12px}
+.intro p{font-size:19px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:40px 64px}
+.row.flip{flex-wrap:wrap-reverse}
+.row-copy{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.row-copy p{color:var(--muted)}
+.row-media{flex:1 1 420px;min-width:0}
+.panel{display:flex;justify-content:center;gap:20px;padding:40px 24px 0;border-radius:24px;background:var(--tint);overflow:hidden;max-height:460px}
+.panel .phone{width:260px;max-width:70%;align-self:flex-start}
+.panel.pair .phone{width:240px;max-width:46%}
+.panel.pair .phone + .phone{margin-top:48px}
+.panel .phone img{border-radius:26px 26px 0 0;border-bottom:0;box-shadow:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:28px;border-radius:20px;background:var(--card);border:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.card svg{width:28px;height:28px;stroke:var(--accent)}
+.card h3{font-size:20px}
+.card p{color:var(--muted);font-size:16px}
+
+.privacy{padding-top:96px;padding-bottom:96px}
+.band{border-radius:32px;padding:clamp(32px,6vw,72px);background:var(--band);color:var(--band-text);display:flex;flex-wrap:wrap;gap:48px}
+.band-copy{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.band-copy p{font-size:19px;opacity:.85}
+.band-copy a{font-weight:600;text-underline-offset:4px}
+.band-copy a:focus-visible,.checks a:focus-visible{outline-color:var(--check)}
+.checks{flex:1 1 380px;min-width:0;margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px}
+.checks li{display:flex;gap:14px}
+.checks svg{flex-shrink:0;width:24px;height:24px;margin-top:2px;stroke:var(--check)}
+.checks li.sync{flex-direction:column;gap:10px;padding:20px;border-radius:16px;background:var(--band-card)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--check);color:var(--band)}
+
+.download{display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px;padding-top:32px;padding-bottom:96px}
+.download > img{width:72px;height:72px}
+.download p{font-size:19px;color:var(--muted)}
+.download .badges{justify-content:center}
+
+.site-footer{border-top:1px solid var(--border)}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:28px;padding-bottom:28px;font-size:15px;color:var(--muted)}
+.site-footer .brand{font-size:15px;font-weight:600;color:var(--text)}
+.site-footer .brand img{width:22px;height:22px}
+.site-footer a:hover{color:var(--text)}
+
+@media (max-width:640px){
+  .hero{padding-top:24px}
+  .features{gap:64px;padding-top:48px}
+  .privacy{padding-top:56px;padding-bottom:56px}
+  .hero-phone{width:32%;right:-4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="wrap site-header">
+<a class="brand" href="./"><img src="../assets/markd-icon.svg" alt="" width="36" height="36"><span>Markd</span></a>
+<nav class="sections" aria-label="Bereiche">
+<a href="#features">Funktionen</a>
+<a href="#privacy">Datenschutz</a>
+<a href="#download">Download</a>
+</nav>
+<nav class="lang-switcher" aria-label="Sprache"><a href="../" hreflang="en" lang="en">English</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a></nav>
+</header>
+
+<main>
+<section class="wrap hero">
+<div class="hero-copy">
+<p class="eyebrow">Tageszähler für Windows und Android</p>
+<h1>Zählen Sie die Tage, die zählen.</h1>
+<p class="lead">Markieren Sie ein Datum, und Markd zählt die Tage seitdem oder bis dahin: ein erster Tag, eine Serie, ein Geburtstag, eine Reise. Meilensteine auf dem Weg sagen Ihnen, wann es Zeit zum Feiern ist.</p>
+<div class="badges">
+<a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-de.png" alt="Jetzt bei Google Play" width="161" height="48"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" width="176" height="48"></a>
+</div>
+<p class="small">Kostenlos · Keine Werbung · Kein Markd-Konto</p>
+</div>
+<div class="hero-visual">
+<picture class="shot-desktop">
+<source srcset="../assets/screenshots/desktop-home-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/desktop-home-light.png" alt="Markd unter Windows: Startseite mit nach Kategorien gruppierten Anlässen und einem angehefteten Anlass, der seine Tage zählt" width="1440" height="865">
+</picture>
+<picture class="phone hero-phone">
+<source srcset="../assets/screenshots/phone-home-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/phone-home-light.png" alt="Markd unter Android: Startseite mit einem angehefteten Anlass, der seine Tage zählt" width="540" height="1170">
+</picture>
+</div>
+</section>
+
+<section id="features" class="wrap features">
+<div class="intro">
+<h2>Alles, was ein Tageszähler können sollte. Nichts Überflüssiges.</h2>
+<p>Markd bewahrt die Daten, die Ihnen wichtig sind, an einem ruhigen Ort auf und übernimmt das Zählen für Sie.</p>
+</div>
+
+<div class="row">
+<div class="row-copy">
+<h3>Seit oder bis</h3>
+<p>Zählen Sie ab einem ersten Tag hoch oder bis zu einer Reise herunter. Jeder Anlass zeigt seine Tage auf einen Blick, darunter die genauen Jahre, Monate und Tage, und der wichtigste bleibt oben auf der Startseite angeheftet.</p>
+</div>
+<div class="row-media panel">
+<picture class="phone">
+<source srcset="../assets/screenshots/phone-home-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/phone-home-light.png" alt="Startseite unter Android mit Anlässen, die seit oder bis zu einem Datum zählen" width="540" height="1170" loading="lazy">
+</picture>
+</div>
+</div>
+
+<div class="row flip">
+<div class="row-media">
+<picture class="shot-desktop">
+<source srcset="../assets/screenshots/desktop-milestone-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/desktop-milestone-light.png" alt="Ein Meilenstein unter Windows: 730 Tage, zwei Jahre seit dem Einzug in die Wohnung" width="1440" height="865" loading="lazy">
+</picture>
+</div>
+<div class="row-copy">
+<h3>Meilensteine, die einen Moment wert sind</h3>
+<p>100 Tage, ein Jahr, 1000 Tage. Markd behält die kommenden Meilensteine im Blick, zeigt, wie weit der nächste entfernt ist, und hält den Moment fest, in dem Sie ihn erreichen.</p>
+</div>
+</div>
+
+<div class="row">
+<div class="row-copy">
+<h3>Ihr Monat auf einen Blick</h3>
+<p>Der Kalender zeigt alle Anlässe und Meilensteine des Monats, damit Sie kein Geburtstag und kein Jahrestag überrascht.</p>
+</div>
+<div class="row-media panel pair">
+<picture class="phone">
+<source srcset="../assets/screenshots/phone-calendar-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/phone-calendar-light.png" alt="Kalender unter Android mit Anlässen an ihren Tagen" width="540" height="1170" loading="lazy">
+</picture>
+<picture class="phone">
+<source srcset="../assets/screenshots/phone-categories-dark.png" media="(prefers-color-scheme: dark)">
+<img src="../assets/screenshots/phone-categories-light.png" alt="Kategorien unter Android, jede mit eigener Farbe" width="540" height="1170" loading="lazy">
+</picture>
+</div>
+</div>
+
+<div class="cards">
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>
+<h3>Erinnerungen, die pünktlich kommen</h3>
+<p>Eine Benachrichtigung unter Android oder Windows, wenn ein Meilenstein erreicht ist.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<h3>Sicherungen mit Schloss</h3>
+<p>Exportieren Sie alles in eine Datei, auf Wunsch mit Passwort geschützt, und stellen Sie sie auf jedem Gerät wieder her.</p>
+</div>
+<div class="card">
+<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg>
+<h3>In Ihrer Sprache, hell oder dunkel</h3>
+<p>English, Čeština, Deutsch und Français, mit einem hellen und einem dunklen Design, das Ihrem Gerät folgt.</p>
+</div>
+</div>
+</section>
+
+<section id="privacy" class="wrap privacy">
+<div class="band">
+<div class="band-copy">
+<h2>Privat von Grund auf</h2>
+<p>Die Daten, die Sie markieren, können persönlich sein. Markd bewahrt sie auf Ihrem Gerät auf, und nichts über Sie gelangt irgendwohin, wohin Sie es nicht selbst geschickt haben.</p>
+<a href="../privacy.html">Datenschutzerklärung (auf Englisch)</a>
+</div>
+<ul class="checks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Kein Markd-Konto.</strong> Keine Registrierung nötig.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Keine Werbung, keine Nutzungsanalyse.</strong> Markd verfolgt nicht, was Sie tun.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><strong>Auf Ihrem Gerät.</strong> Ihre Anlässe werden auf dem Smartphone oder PC gespeichert, den Sie nutzen.</span></li>
+<li class="sync"><span class="pill">Neu in 1.1</span><span><strong>Optionale Synchronisierung, verschlüsselt.</strong> Halten Sie Smartphone und PC über Ihr eigenes OneDrive oder Google Drive auf demselben Stand. Ihre Daten werden mit Ihrer eigenen Passphrase verschlüsselt, bevor sie das Gerät verlassen. Ausgeschaltet, bis Sie sie einschalten.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="download" class="wrap download">
+<img src="../assets/markd-icon.svg" alt="" width="72" height="72">
+<h2>Fangen Sie an zu zählen.</h2>
+<p>Kostenlos für Windows und Android.</p>
+<div class="badges">
+<a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-de.png" alt="Jetzt bei Google Play" width="161" height="48" loading="lazy"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" width="176" height="48" loading="lazy"></a>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap">
+<span class="brand"><img src="../assets/markd-icon.svg" alt="" width="22" height="22">Markd</span>
+<a href="../privacy.html">Datenschutzerklärung (auf Englisch)</a>
+<a href="https://github.com/jame581/Markd">Quellcode auf GitHub</a>
+</div>
+</footer>
+</body>
+</html>
