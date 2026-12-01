@@ -993,6 +993,29 @@ public class SyncCoordinatorTests
         Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
     }
 
+    [Theory]
+    [InlineData(SyncOutcome.Offline)]
+    [InlineData(SyncOutcome.Failed)]
+    [InlineData(SyncOutcome.AuthExpired)]
+    public async Task ChangePassphrase_Failed_SaysSo(SyncOutcome outcome)
+    {
+        var coordinator = await CreateLinkedAsync();
+        _sync.ChangeResult = new SyncResult(outcome);
+        _prompt.Results.Enqueue(new PassphrasePromptResult("new one", false));
+
+        await coordinator.ChangePassphraseAsync();
+
+        Assert.Equal(Strings.Sync_PassphraseChangeFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(FailureDetailFor(outcome), Assert.Single(_feedback.Details));
+    }
+
+    private static string FailureDetailFor(SyncOutcome outcome) => outcome switch
+    {
+        SyncOutcome.Offline => Strings.Sync_FailOffline,
+        SyncOutcome.AuthExpired => Strings.Sync_StatusSignInAgain,
+        _ => Strings.Backup_UnexpectedError,
+    };
+
     [Fact]
     public async Task ChangePassphrase_Cancelled_DoesNothing()
     {
@@ -1035,6 +1058,21 @@ public class SyncCoordinatorTests
         Assert.Equal(["replace:fresh"], _sync.Log);
         Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);
         Assert.Equal(0, _shell.CallsOutsideDispatcher);
+    }
+
+    [Theory]
+    [InlineData(SyncOutcome.Offline)]
+    [InlineData(SyncOutcome.Failed)]
+    public async Task ReplaceCloud_Failed_SaysSo(SyncOutcome outcome)
+    {
+        var coordinator = await CreateLinkedAsync(lastAttempt: "RemoteUnreadable");
+        _sync.ReplaceResult = new SyncResult(outcome);
+        _prompt.Results.Enqueue(new PassphrasePromptResult("fresh", false));
+
+        await coordinator.ReplaceCloudAsync();
+
+        Assert.Equal(Strings.Sync_ReplaceFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(FailureDetailFor(outcome), Assert.Single(_feedback.Details));
     }
 
     // ---- Disconnect ----
@@ -1177,6 +1215,8 @@ public class SyncCoordinatorTests
         public List<string>? Order { get; set; }
         public Queue<SyncResult> UnlockResults { get; } = new();
         public SyncResult ChangeResult { get; set; } = new(SyncOutcome.Synced);
+        /// <summary>When set, the replace returns it and changes nothing.</summary>
+        public SyncResult? ReplaceResult { get; set; }
         public Queue<SyncResult> Results { get; } = new();
         public List<IReadOnlyCollection<ConflictResolution>?> SyncCalls { get; } = [];
         public int ForgetCalls { get; private set; }
@@ -1234,6 +1274,8 @@ public class SyncCoordinatorTests
         public async Task<SyncResult> ReplaceRemoteAsync(ICloudSyncProvider provider, string newPassphrase, CancellationToken ct = default)
         {
             Log.Add($"replace:{newPassphrase}");
+            if (ReplaceResult is { } failure)
+                return failure;
             await secrets.SetPassphraseAsync(newPassphrase);
             state.Value.ProviderId = provider.Id;
             state.Value.IsConnected = true;

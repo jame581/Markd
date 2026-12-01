@@ -419,6 +419,8 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Sync_ConnectFailed" xml:space="preserve"><value>Nepodařilo se připojit ke cloudu</value></data>
   <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Heslo synchronizace změněno</value></data>
   <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>Cloud teď používá nové heslo. Zadejte ho v tomto zařízení znovu.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Heslo synchronizace se nepodařilo změnit</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Data v cloudu se nepodařilo nahradit</value></data>
   <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Nahradit data v cloudu tímto zařízením?</value></data>
   <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>Cloud dostane události z tohoto zařízení pod novým heslem synchronizace. Vaše ostatní zařízení budou potřebovat nové heslo a pak přidají zpět své vlastní události, takže se události smazané zde mohou vrátit.</value></data>
   <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Odpojit toto zařízení?</value></data>

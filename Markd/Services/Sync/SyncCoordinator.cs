@@ -373,6 +373,11 @@ public sealed class SyncCoordinator(
                 await ShowFeedbackAsync(Strings.Sync_PassphraseChanged);
             else if (result.Outcome == SyncOutcome.NeedsConflictResolution)
                 await ResolveConflictsAsync();
+            else
+            {
+                logger.LogWarning("Changing the passphrase failed: {Outcome} {Detail}", result.Outcome, result.Detail);
+                await ShowFeedbackAsync(Strings.Sync_PassphraseChangeFailed, FailureDetail(result.Outcome));
+            }
         }
         catch (Exception ex)
         {
@@ -591,7 +596,13 @@ public sealed class SyncCoordinator(
 
         if (connectingTo is not null)
             _connecting = connectingTo;
-        await RunAsync((sync, provider) => sync.ReplaceRemoteAsync(provider, passphrase));
+        var (result, abandoned) = await RunUnderGateAsync((sync, provider) => sync.ReplaceRemoteAsync(provider, passphrase));
+        if (result is null || result.Outcome is SyncOutcome.Synced or SyncOutcome.NoChanges)
+            return true;
+
+        logger.LogWarning("Replacing the cloud data failed: {Outcome} {Detail}", result.Outcome, result.Detail);
+        // An abandoned connect says the connect failed; otherwise the link stays and the replace is what failed.
+        await ShowFeedbackAsync(abandoned ? Strings.Sync_ConnectFailed : Strings.Sync_ReplaceFailed, FailureDetail(result.Outcome));
         return true;
     }
 

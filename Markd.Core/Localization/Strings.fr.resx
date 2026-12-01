@@ -419,6 +419,8 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Sync_ConnectFailed" xml:space="preserve"><value>Impossible de se connecter au cloud</value></data>
   <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Phrase secrète de synchronisation modifiée</value></data>
   <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>Le cloud utilise désormais la nouvelle phrase secrète. Saisissez-la à nouveau sur cet appareil.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Impossible de modifier la phrase secrète de synchronisation</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Impossible de remplacer les données du cloud</value></data>
   <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Remplacer les données du cloud par cet appareil ?</value></data>
   <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>Le cloud reçoit les événements de cet appareil sous une nouvelle phrase secrète de synchronisation. Vos autres appareils auront besoin de la nouvelle phrase secrète, puis rajouteront leurs propres événements : des événements supprimés ici peuvent donc revenir.</value></data>
   <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Déconnecter cet appareil ?</value></data>

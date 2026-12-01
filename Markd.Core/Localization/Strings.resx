@@ -419,6 +419,8 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Sync_ConnectFailed" xml:space="preserve"><value>Couldn't connect to the cloud</value></data>
   <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Sync passphrase changed</value></data>
   <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>The cloud now uses the new passphrase. Enter it again on this device.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Couldn't change the sync passphrase</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Couldn't replace the cloud data</value></data>
   <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Replace cloud data with this device?</value></data>
   <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>The cloud gets this device's events under a new sync passphrase. Your other devices need the new passphrase and then add their own events back, so events deleted here may return.</value></data>
   <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Disconnect this device?</value></data>
