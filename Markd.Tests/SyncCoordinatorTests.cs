@@ -100,6 +100,39 @@ public class SyncCoordinatorTests
     }
 
     [Fact]
+    public async Task Init_WithoutALink_ForgetsAPassphraseLeftByAConnectThatStoppedAtConflicts()
+    {
+        _secrets.Value = "left behind";   // a connect answered "Later" at its conflicts, then the app closed
+        var coordinator = Create();
+
+        await coordinator.InitializeAsync();
+
+        Assert.Null(_secrets.Value);
+        Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
+    }
+
+    [Fact]
+    public async Task Init_Linked_KeepsThePassphrase()
+    {
+        _secrets.Value = "kept";
+
+        await CreateLinkedAsync();
+
+        Assert.Equal("kept", _secrets.Value);
+        Assert.Equal(0, _secrets.Sets);
+    }
+
+    [Fact]
+    public async Task Init_WithoutALinkOrAPassphrase_WritesNothing()
+    {
+        var coordinator = Create();
+
+        await coordinator.InitializeAsync();
+
+        Assert.Equal(0, _secrets.Sets);
+    }
+
+    [Fact]
     public async Task Init_LastAttemptFailed_ShowsThatStatus()
     {
         var coordinator = await CreateLinkedAsync("Offline");

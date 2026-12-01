@@ -65,7 +65,8 @@ public sealed class SyncCoordinator(
 
     /// <summary>
     /// Reads every provider's stored sign-in, then builds <see cref="Status"/> from the stored sync state, without
-    /// touching the network. No run starts before the accounts are read. Never throws.
+    /// touching the network. No run starts before the accounts are read. A device that is not linked keeps no
+    /// passphrase: one left by a connect that stopped at its conflicts and was never finished is forgotten. Never throws.
     /// </summary>
     public async Task InitializeAsync()
     {
@@ -76,6 +77,8 @@ public sealed class SyncCoordinator(
             var state = await LoadStateAsync();
             _isLinked = state.IsConnected;
             _pendingConflicts = [];
+            if (!state.IsConnected)
+                await ForgetUnlinkedPassphraseAsync();
             await SetStatusAsync(StatusFromStoredState(state));
         }
         catch (Exception ex)
@@ -748,6 +751,23 @@ public sealed class SyncCoordinator(
         finally
         {
             _gate.Release();
+        }
+    }
+
+    private async Task ForgetUnlinkedPassphraseAsync()
+    {
+        try
+        {
+            if (await secrets.GetPassphraseAsync() is not null)
+            {
+                logger.LogInformation("Forgetting the passphrase of a connect that was never finished");
+                await secrets.SetPassphraseAsync(null);
+            }
+        }
+        catch (Exception ex)
+        {
+            // Tried again on the next start; the status must still show.
+            logger.LogWarning("Forgetting the passphrase failed: {Error}", ex.GetType().Name);
         }
     }
 
