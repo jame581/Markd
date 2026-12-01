@@ -68,7 +68,9 @@ public sealed class SyncCoordinator(
     /// <summary>
     /// Reads every provider's stored sign-in, then builds <see cref="Status"/> from the stored sync state, without
     /// touching the network. No run starts before the accounts are read. A device that is not linked keeps no
-    /// passphrase: one left by a connect that stopped at its conflicts and was never finished is forgotten. Never throws.
+    /// passphrase: one left by a connect that stopped at its conflicts and was never finished is forgotten. Start it
+    /// before anything else at startup: it takes the gate before its first await, and a connect stores a passphrase only
+    /// after taking the gate, so the forget never hits a connect of this session. Never throws.
     /// </summary>
     public async Task InitializeAsync()
     {

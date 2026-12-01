@@ -51,6 +51,9 @@ namespace Markd
         protected override async void OnStart()
         {
             base.OnStart();
+            // Started first: it takes the coordinator's gate before anything yields, and a connect only stores its
+            // passphrase after taking that gate, so forgetting an unlinked passphrase can never hit a new connect.
+            var syncInitialized = InitializeSyncAsync();
             ShareSheet.ClearStaged();
 #if WINDOWS
             // A toast click that launched the app is delivered here, once the shell exists to navigate.
@@ -59,15 +62,27 @@ namespace Markd
             _notificationService.StartClock();
             await _notificationService.CheckOnOpenAsync();
             await _notificationService.RescheduleAsync();
-            await StartSyncAsync();
+            await StartSyncAsync(syncInitialized);
         }
 
-        /// <summary>Reads the stored sync state, starts the triggers and runs the start-up sync. Never breaks startup.</summary>
-        private async Task StartSyncAsync()
+        private Task InitializeSyncAsync()
         {
             try
             {
-                await _services.GetRequiredService<SyncCoordinator>().InitializeAsync();
+                return _services.GetRequiredService<SyncCoordinator>().InitializeAsync();
+            }
+            catch (Exception ex)
+            {
+                return Task.FromException(ex);
+            }
+        }
+
+        /// <summary>Waits for the stored sync state, starts the triggers and runs the start-up sync. Never breaks startup.</summary>
+        private async Task StartSyncAsync(Task initialized)
+        {
+            try
+            {
+                await initialized;
                 var scheduler = _services.GetRequiredService<SyncScheduler>();
                 scheduler.Start();
                 _syncStarted = true;
