@@ -119,6 +119,39 @@ public class SyncSchedulerTests : IDisposable
         Assert.Single(_controller.Triggers);
     }
 
+    [Fact]
+    public async Task Flush_runs_a_pending_change_at_once_and_only_once()
+    {
+        Change();
+        _time.Advance(TimeSpan.FromSeconds(3));
+
+        await _scheduler.FlushPendingAsync();
+        Assert.Equal([SyncTrigger.LocalChange], _controller.Triggers);
+
+        _time.Advance(SyncScheduler.LocalChangeDebounce);
+        await _scheduler.FlushPendingAsync();
+        Assert.Single(_controller.Triggers);
+    }
+
+    [Fact]
+    public async Task Flush_without_a_pending_change_does_nothing()
+    {
+        await _scheduler.FlushPendingAsync();
+        Change();
+        _time.Advance(SyncScheduler.LocalChangeDebounce);   // the debounce ran it already
+        await _scheduler.FlushPendingAsync();
+        Assert.Equal([SyncTrigger.LocalChange], _controller.Triggers);
+    }
+
+    [Fact]
+    public async Task Flush_after_stop_does_nothing()
+    {
+        Change();
+        _scheduler.Stop();
+        await _scheduler.FlushPendingAsync();
+        Assert.Empty(_controller.Triggers);
+    }
+
     private sealed class InlineDispatcher : IUiDispatcher
     {
         public Task InvokeAsync(Func<Task> action) => action();

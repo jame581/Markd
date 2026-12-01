@@ -21,6 +21,7 @@ public sealed class SyncScheduler(
     private ITimer? _debounce;
     private ITimer? _periodic;
     private bool _running;
+    private bool _changePending;   // a local change waits for the debounce
 
     public void Start()
     {
@@ -32,7 +33,7 @@ public sealed class SyncScheduler(
             }
 
             _running = true;
-            _debounce = time.CreateTimer(_ => Fire(SyncTrigger.LocalChange), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            _debounce = time.CreateTimer(_ => OnDebounceElapsed(), null, Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
             _periodic = time.CreateTimer(_ => Fire(SyncTrigger.Timer), null, TimerInterval, TimerInterval);
         }
 
@@ -49,6 +50,7 @@ public sealed class SyncScheduler(
         lock (_gate)
         {
             _running = false;
+            _changePending = false;
             _debounce?.Dispose();
             _periodic?.Dispose();
             _debounce = null;
@@ -82,8 +84,39 @@ public sealed class SyncScheduler(
 
         lock (_gate)
         {
-            _debounce?.Change(LocalChangeDebounce, Timeout.InfiniteTimeSpan);
+            if (_debounce?.Change(LocalChangeDebounce, Timeout.InfiniteTimeSpan) == true)
+                _changePending = true;
         }
+    }
+
+    private void OnDebounceElapsed()
+    {
+        lock (_gate)
+        {
+            if (!_changePending)
+                return;   // flushed meanwhile
+            _changePending = false;
+        }
+
+        Fire(SyncTrigger.LocalChange);
+    }
+
+    /// <summary>
+    /// Runs a local change still waiting for its debounce now, so an edit made just before the app goes to the
+    /// background or closes is not left unsynced. Does nothing when no change is pending or the scheduler is stopped.
+    /// </summary>
+    public Task FlushPendingAsync()
+    {
+        lock (_gate)
+        {
+            if (!_running || !_changePending)
+                return Task.CompletedTask;
+
+            _changePending = false;
+            _debounce?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+        }
+
+        return RunAsync(SyncTrigger.LocalChange);
     }
 
     private void OnBecameOnline(object? sender, EventArgs e) => Fire(SyncTrigger.Connectivity);

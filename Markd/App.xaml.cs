@@ -37,7 +37,14 @@ namespace Markd
             var window = new Window(_services.GetRequiredService<AppShell>());
 #endif
             window.Resumed += OnWindowResumed;
-            window.Destroying += (_, _) => StopSync();
+            // An edit still inside the sync debounce is sent now: the app may not come back (or not soon).
+            window.Stopped += (_, _) => FlushSync();
+            window.Deactivated += (_, _) => FlushSync();
+            window.Destroying += (_, _) =>
+            {
+                FlushSync();
+                StopSync();
+            };
             return window;
         }
 
@@ -69,6 +76,22 @@ namespace Markd
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"Starting sync failed: {ex}");
+            }
+        }
+
+        /// <summary>Starts the run of a pending local change; never waits for it and never throws.</summary>
+        private async void FlushSync()
+        {
+            if (!_syncStarted)
+                return;
+
+            try
+            {
+                await _services.GetRequiredService<SyncScheduler>().FlushPendingAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Flushing the pending sync failed: {ex}");
             }
         }
 
