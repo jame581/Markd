@@ -8,6 +8,9 @@ namespace Markd.Core.Data
     /// tombstones past <see cref="SyncMerger.TombstoneRetention"/>, and on a device without sync state every one: no
     /// other device needs to learn of those deletes. A sync purges past the retention as well; this covers a device
     /// that no longer syncs. Undo within a session is unaffected, it only needs the tombstones of that session.
+    /// Accepted trade-off: a device without sync state that later connects to a cloud file still holding a record it
+    /// deleted locally (its delete never reached the cloud) gets that record back without a prompt. A resurrection,
+    /// never a loss.
     /// </summary>
     public static class TombstonePurge
     {
