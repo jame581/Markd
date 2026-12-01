@@ -90,16 +90,18 @@ namespace Markd
             builder.Services.AddSingleton<SyncCoordinator>();
             builder.Services.AddSingleton<ISyncController>(sp => sp.GetRequiredService<SyncCoordinator>());
             builder.Services.AddSingleton<ISyncLink>(sp => sp.GetRequiredService<SyncCoordinator>());
-            // Changes a sync applied, and the notification service's own reschedule messages, are not local edits.
+            // Changes a sync applied, the notification service's own reschedule messages and a time-zone realignment
+            // are not local edits.
             builder.Services.AddSingleton(sp => new SyncScheduler(
                 sp.GetRequiredService<ISyncController>(),
                 sp.GetRequiredService<INetworkStatus>(),
                 sp.GetRequiredService<TimeProvider>(),
                 sp.GetRequiredService<IUiDispatcher>(),
-                source => source is MauiSyncDataRefresher or NotificationService));
+                source => source is MauiSyncDataRefresher or NotificationService or TimeZoneRealigner));
             builder.Services.AddTransient<SyncSettingsViewModel>();
 
             builder.Services.AddSingleton<NotificationService>();
+            builder.Services.AddSingleton<TimeZoneRealigner>();
             builder.Services.AddSingleton<IShareService, ShareService>();
 
             builder.Services.AddTransient<OccasionListViewModel>();
@@ -138,6 +140,8 @@ namespace Markd
 
             var app = builder.Build();
             app.Services.InitializeMarkdDatabase();
+            // The zone startup just aligned every occasion to, so a resume can tell when it changed.
+            app.Services.GetRequiredService<TimeZoneRealigner>().Start();
 
             return app;
         }

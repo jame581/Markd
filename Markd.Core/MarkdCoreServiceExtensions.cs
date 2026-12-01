@@ -43,6 +43,7 @@ namespace Markd.Core
             var db = scope.ServiceProvider.GetRequiredService<MarkdDbContext>();
             db.Database.Migrate();
             AnchorDayBackfill.Run(db);
+            AnchorRealignment.Run(db);
             TombstonePurge.Run(db, scope.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow().UtcDateTime);
             DatabaseBackups.DeleteStale(db.Database.GetDbConnection().DataSource, TimeSpan.FromHours(24));
         }

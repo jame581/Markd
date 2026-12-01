@@ -129,6 +129,16 @@ namespace Markd
 
         private async void OnWindowResumed(object? sender, EventArgs e)
         {
+            try
+            {
+                // First: the milestone check and the sync below count days in the zone the device is in now.
+                await _services.GetRequiredService<TimeZoneRealigner>().OnResumedAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Realigning to the new time zone failed: {ex}");
+            }
+
             await _notificationService.CheckOnOpenAsync();
             try
             {

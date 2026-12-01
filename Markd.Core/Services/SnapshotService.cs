@@ -8,12 +8,11 @@ namespace Markd.Core.Services
     /// <param name="zone">The device's time zone, which turns stored anchors into calendar days and back. Defaults to local.</param>
     public class SnapshotService(MarkdDbContext db, TimeZoneInfo? zone = null) : ISnapshotService
     {
-        private readonly TimeZoneInfo _zone = zone ?? TimeZoneInfo.Local;
-
-        public TimeZoneInfo Zone => _zone;
+        // Read each time, not kept: the device may change zone while this service lives.
+        public TimeZoneInfo Zone => zone ?? TimeZoneInfo.Local;
 
         public Task<ExportModel> ReadForSyncAsync() =>
-            SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, _zone);
+            SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, Zone);
 
         public async Task ApplyAsync(ExportModel target, SnapshotApplyOptions options)
         {
@@ -25,7 +24,7 @@ namespace Markd.Core.Services
 
                 if (options.ExpectedLocalFingerprint is { } expected)
                 {
-                    var current = await SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, _zone);
+                    var current = await SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, Zone);
                     if (Markd.Core.Sync.SyncContent.Fingerprint(current) != expected)
                         throw new SnapshotChangedException();
                 }
@@ -44,7 +43,7 @@ namespace Markd.Core.Services
                 if (options.Additive)
                 {
                     if (options.PrepareAdditions is { } prepare)
-                        target = prepare(await SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, _zone));
+                        target = prepare(await SnapshotReader.ReadAsync(db, includeTombstones: true, includeNotified: false, Zone));
                     await ApplyAdditionsAsync(target, options, categories, occasions, milestones, now);
                     await transaction.CommitAsync();
                     db.ChangeTracker.Clear();
@@ -101,11 +100,11 @@ namespace Markd.Core.Services
                     // Compare calendar days: the same day stored at another device's midnight (or read after this device
                     // changed time zone) is not a move, so the instant and the Notified flags stay.
                     var dayMoved = occasion.Id == 0
-                        || (occasion.AnchorDay ?? OccasionDates.ToLocalDay(occasion.AnchorDate, _zone)) != dto.AnchorDay;
+                        || (occasion.AnchorDay ?? OccasionDates.ToLocalDay(occasion.AnchorDate, Zone)) != dto.AnchorDay;
                     if (occasion.Id != 0 && (dayMoved || occasion.Direction != newDirection))
                         datesMoved.Add(dto.SyncId);
                     if (dayMoved)
-                        occasion.AnchorDate = OccasionDates.LocalMidnightUtc(dto.AnchorDay, _zone);
+                        occasion.AnchorDate = OccasionDates.LocalMidnightUtc(dto.AnchorDay, Zone);
                     occasion.AnchorDay = dto.AnchorDay;
                     occasion.Direction = newDirection;
                     occasion.Notes = dto.Notes;
@@ -242,8 +241,8 @@ namespace Markd.Core.Services
                 occasion.Title = dto.Title;
                 occasion.Emoji = dto.Emoji;
                 occasion.ColorHex = dto.ColorHex;
-                if (occasion.Id == 0 || (occasion.AnchorDay ?? OccasionDates.ToLocalDay(occasion.AnchorDate, _zone)) != dto.AnchorDay)
-                    occasion.AnchorDate = OccasionDates.LocalMidnightUtc(dto.AnchorDay, _zone);
+                if (occasion.Id == 0 || (occasion.AnchorDay ?? OccasionDates.ToLocalDay(occasion.AnchorDate, Zone)) != dto.AnchorDay)
+                    occasion.AnchorDate = OccasionDates.LocalMidnightUtc(dto.AnchorDay, Zone);
                 occasion.AnchorDay = dto.AnchorDay;
                 occasion.Direction = Enum.TryParse<OccasionDirection>(dto.Direction, true, out var direction) ? direction : OccasionDirection.Since;
                 occasion.Notes = dto.Notes;
@@ -308,8 +307,8 @@ namespace Markd.Core.Services
         private bool AlreadyReached(Occasion occasion, MilestoneDto dto, DateTime nowUtc)
         {
             var milestone = new Milestone { ThresholdDays = dto.ThresholdDays };
-            var today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(nowUtc, DateTimeKind.Utc), _zone);
-            return OccasionDates.IsMilestoneReached(occasion, milestone, OccasionDates.GetDays(occasion, today, _zone));
+            var today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(nowUtc, DateTimeKind.Utc), Zone);
+            return OccasionDates.IsMilestoneReached(occasion, milestone, OccasionDates.GetDays(occasion, today, Zone));
         }
 
         private async Task ApplySettingsAsync(AppSettingsDto dto)

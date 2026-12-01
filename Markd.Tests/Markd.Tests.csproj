@@ -71,6 +71,7 @@
     <Compile Include="..\Markd\ViewModels\SyncSettingsViewModel.cs" Link="ViewModels\SyncSettingsViewModel.cs" />
     <Compile Include="..\Markd\Services\Sync\SyncScheduler.cs" Link="Services\Sync\SyncScheduler.cs" />
     <Compile Include="..\Markd\ViewModels\OccasionEdit.cs" Link="ViewModels\OccasionEdit.cs" />
+    <Compile Include="..\Markd\Services\TimeZoneRealigner.cs" Link="Services\TimeZoneRealigner.cs" />
   </ItemGroup>
 
 </Project>

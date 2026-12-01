@@ -8,12 +8,13 @@ namespace Markd.Core.Services
     /// <param name="zone">The device's time zone, which fixes the calendar day of a chosen anchor. Defaults to local.</param>
     public class OccasionService(MarkdDbContext db, TimeZoneInfo? zone = null) : IOccasionService
     {
-        private readonly TimeZoneInfo _zone = zone ?? TimeZoneInfo.Local;
+        // Read each time, not kept: the app holds this service for its lifetime and the device may change zone.
+        private TimeZoneInfo Zone => zone ?? TimeZoneInfo.Local;
 
         public async Task<Occasion> CreateAsync(Occasion occasion)
         {
             occasion.CreatedAt = DateTime.UtcNow;
-            occasion.AnchorDay = OccasionDates.ToLocalDay(occasion.AnchorDate, _zone);
+            occasion.AnchorDay = OccasionDates.ToLocalDay(occasion.AnchorDate, Zone);
 
             db.Occasions.Add(occasion);
             await SaveAsync(occasion);
@@ -39,7 +40,7 @@ namespace Markd.Core.Services
                 ColorHex = snapshot.ColorHex,
                 IsPinned = snapshot.IsPinned,
                 AnchorDate = snapshot.AnchorDate,
-                AnchorDay = snapshot.AnchorDay ?? OccasionDates.ToLocalDay(snapshot.AnchorDate, _zone),
+                AnchorDay = snapshot.AnchorDay ?? OccasionDates.ToLocalDay(snapshot.AnchorDate, Zone),
                 Direction = snapshot.Direction,
                 Notes = snapshot.Notes,
                 CreatedAt = snapshot.CreatedAt == default ? DateTime.UtcNow : snapshot.CreatedAt,
@@ -288,7 +289,7 @@ namespace Markd.Core.Services
             // The day is fixed when the date is chosen. An edit that keeps the instant keeps the day, even if this
             // device has since moved to a zone where that instant falls on another day.
             if (anchorChanged || existing.AnchorDay is null)
-                existing.AnchorDay = OccasionDates.ToLocalDay(occasion.AnchorDate, _zone);
+                existing.AnchorDay = OccasionDates.ToLocalDay(occasion.AnchorDate, Zone);
 
             existing.Title = occasion.Title;
             existing.Emoji = occasion.Emoji;
