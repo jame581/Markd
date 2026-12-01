@@ -20,6 +20,9 @@ public partial class SyncPassphrasePage : ContentPage, IAbandonablePrompt
     public SyncPassphrasePage(PassphrasePromptKind kind, bool previousAttemptFailed)
     {
         InitializeComponent();
+#if ANDROID
+        Platforms.Android.KeyboardAwareDialog.Attach(this);
+#endif
         _choosing = kind is PassphrasePromptKind.CreateNew or PassphrasePromptKind.ChangeOwn;
 
         (TitleLabel.Text, MessageLabel.Text) = kind switch

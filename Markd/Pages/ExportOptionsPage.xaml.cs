@@ -12,6 +12,9 @@ public partial class ExportOptionsPage : ContentPage
     public ExportOptionsPage()
     {
         InitializeComponent();
+#if ANDROID
+        Platforms.Android.KeyboardAwareDialog.Attach(this);
+#endif
         BindingContext = _form;
     }
 
