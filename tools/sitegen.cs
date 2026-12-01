@@ -208,9 +208,9 @@ static class SiteGen
                 break;
             case JsonValueKind.String:
                 var s = element.GetString()!;
-                if (s.Contains('—'))
+                if (s.Contains('\u2014'))
                     errors.Add(new(lang, path, "contains an em dash"));
-                if (s.Contains(" – ", StringComparison.Ordinal))
+                if (s.Contains(" \u2013 ", StringComparison.Ordinal))
                     errors.Add(new(lang, path, "contains a spaced en dash"));
                 if (lang == "cs" && s.Contains(';'))
                     errors.Add(new(lang, path, "Czech text contains a semicolon"));
@@ -456,9 +456,9 @@ static class SelfTest
 
     static void NoDashes()
     {
-        var em = """{"lang":"de","languageName":"Deutsch","hero":{"title":"a — b"}}""";
+        var em = """{"lang":"de","languageName":"Deutsch","hero":{"title":"a \u2014 b"}}""";
         HasError(SiteGen.ValidateStrings(Languages(("en", Base), ("de", em)), Config), "de", "hero.title");
-        var en = """{"lang":"de","languageName":"Deutsch","hero":{"title":"a – b"}}""";
+        var en = """{"lang":"de","languageName":"Deutsch","hero":{"title":"a \u2013 b"}}""";
         HasError(SiteGen.ValidateStrings(Languages(("en", Base), ("de", en)), Config), "de", "hero.title");
     }
 
