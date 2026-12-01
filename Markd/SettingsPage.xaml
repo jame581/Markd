@@ -178,7 +178,8 @@
                         </Grid.GestureRecognizers>
                         <VerticalStackLayout Spacing="3">
                             <Label Text="{loc:Tr Settings_Import}" FontSize="16" />
-                            <Label Text="{loc:Tr Settings_ImportSub}" Style="{StaticResource M3RowSub}" />
+                            <Label Text="{loc:Tr Settings_ImportSub}" Style="{StaticResource M3RowSub}" IsVisible="{Binding Sync.IsOff}" />
+                            <Label Text="{loc:Tr Settings_ImportSubSynced}" Style="{StaticResource M3RowSub}" IsVisible="{Binding Sync.IsConnected}" />
                         </VerticalStackLayout>
                     </Grid>
                     <Grid Style="{StaticResource RowGrid}">

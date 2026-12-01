@@ -30,6 +30,7 @@
   <data name="Settings_YourData" xml:space="preserve"><value>Ihre Daten</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>In einem Ordner, in Google Drive oder OneDrive speichern oder teilen.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Ersetzt alles auf diesem Smartphone</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Ergänzt, was Ihre Geräte bereits haben</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Alle Anlässe löschen</value></data>
   <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd speichert eine einzige SQLite-Datei auf diesem Gerät. Nichts wird hochgeladen, also wird nichts synchronisiert. Exportieren Sie Ihre Daten, bevor Sie das Smartphone wechseln.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>Über Markd</value></data>

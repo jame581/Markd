@@ -30,6 +30,7 @@
   <data name="Settings_YourData" xml:space="preserve"><value>Vaše data</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk nebo OneDrive, nebo ji nasdílejte.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Nahradí vše v telefonu</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Přidá se k tomu, co už vaše zařízení mají</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Smazat všechny události</value></data>
   <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto zařízení. Nic se nenahrává, takže se nic nesynchronizuje. Před výměnou telefonu proveďte export.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>O aplikaci Markd</value></data>
