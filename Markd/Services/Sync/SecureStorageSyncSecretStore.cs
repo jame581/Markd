@@ -34,8 +34,10 @@ public sealed class SecureStorageSyncSecretStore(ILogger<SecureStorageSyncSecret
         }
         catch (Exception ex)
         {
-            // Never crash a sync or a cancel over the secure store: a passphrase that was not kept is asked for again.
+            // Rethrown, as the contract asks: a passphrase the cloud already uses but this device did not keep must
+            // be reported (the sync service asks for it again), and a clear that failed must not pass as done.
             logger.LogWarning(ex, "Writing the sync passphrase to secure storage failed");
+            throw;
         }
     }
 }
