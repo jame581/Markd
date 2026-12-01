@@ -1,0 +1,24 @@
+{
+  "lang": "en",
+  "languageName": "English",
+  "languageSwitcherLabel": "Language",
+  "meta": {
+    "title": "Markd",
+    "description": "Markd counts the days since or until the dates that matter, on Windows and Android."
+  },
+  "hero": {
+    "iconAlt": "Markd icon",
+    "title": "Markd",
+    "text": "Markd counts the days that matter. Mark a date and it counts since it or until it, with milestones along the way.",
+    "privacy": "No ads and no analytics. Your data stays on your device, with optional encrypted sync through your own OneDrive or Google Drive.",
+    "shotAlt": "Markd showing occasions and their day counts"
+  },
+  "stores": {
+    "microsoft": "Get it on Microsoft Store",
+    "google": "Get it on Google Play"
+  },
+  "footer": {
+    "privacy": "Privacy policy",
+    "source": "Source on GitHub"
+  }
+}
