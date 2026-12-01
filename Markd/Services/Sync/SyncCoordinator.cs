@@ -8,8 +8,10 @@ namespace Markd.Services.Sync;
 /// <summary>
 /// What asked for a sync. <see cref="Apply"/> stands for the run that applies conflict answers, which only the
 /// coordinator makes from its conflict list: <see cref="SyncCoordinator.SyncNowAsync"/> ignores it.
+/// <see cref="Background"/> is a pending local change sent because the window is going away: like
+/// <see cref="LocalChange"/>, except that conflicts it finds only show in the status, never as the conflict list.
 /// </summary>
-public enum SyncTrigger { Start, Resume, LocalChange, Timer, Manual, Connectivity, Apply }
+public enum SyncTrigger { Start, Resume, LocalChange, Timer, Manual, Connectivity, Apply, Background }
 
 /// <summary>
 /// Runs syncs for the whole app (singleton): one at a time, triggers during a run coalesce into one follow-up.
@@ -533,7 +535,7 @@ public sealed class SyncCoordinator(
             try
             {
                 if (ShouldRun(current))
-                    await SyncAndResolveAsync();
+                    await SyncAndResolveAsync(openConflicts: current != SyncTrigger.Background);
             }
             catch (Exception ex)
             {
@@ -579,10 +581,11 @@ public sealed class SyncCoordinator(
         }
     }
 
-    private async Task SyncAndResolveAsync()
+    /// <summary>Without <paramref name="openConflicts"/>, conflicts stay in the status for the user to open later.</summary>
+    private async Task SyncAndResolveAsync(bool openConflicts = true)
     {
         var result = await RunAsync((sync, provider) => sync.SyncAsync(provider));
-        if (result?.Outcome == SyncOutcome.NeedsConflictResolution)
+        if (openConflicts && result?.Outcome == SyncOutcome.NeedsConflictResolution)
             await ResolveConflictsAsync();
     }
 

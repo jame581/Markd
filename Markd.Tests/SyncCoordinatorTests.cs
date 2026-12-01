@@ -586,6 +586,32 @@ public class SyncCoordinatorTests
     }
 
     [Fact]
+    public async Task Background_RecordsConflictsWithoutOpeningTheList()
+    {
+        var coordinator = await CreateLinkedAsync();
+        var conflict = Conflict("a");
+        _sync.Results.Enqueue(ConflictResult(conflict));
+
+        await coordinator.SyncNowAsync(SyncTrigger.Background);
+
+        Assert.Single(_sync.SyncCalls);
+        Assert.Empty(_resolver.Calls);
+        Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
+        Assert.Equal(1, coordinator.Status.ConflictCount);
+        Assert.Equal([conflict], coordinator.PendingConflicts);
+    }
+
+    [Fact]
+    public async Task Background_IsIgnoredWhileWaitingForTheUser()
+    {
+        var coordinator = await CreateLinkedAsync("NeedsPassphrase");
+
+        await coordinator.SyncNowAsync(SyncTrigger.Background);
+
+        Assert.Empty(_sync.SyncCalls);
+    }
+
+    [Fact]
     public async Task OpenConflicts_ShowsPendingConflicts()
     {
         var coordinator = await CreateLinkedAsync();

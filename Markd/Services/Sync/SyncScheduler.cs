@@ -103,7 +103,8 @@ public sealed class SyncScheduler(
 
     /// <summary>
     /// Runs a local change still waiting for its debounce now, so an edit made just before the app goes to the
-    /// background or closes is not left unsynced. Does nothing when no change is pending or the scheduler is stopped.
+    /// background or closes is not left unsynced. The run is a <see cref="SyncTrigger.Background"/> one, so it never opens
+    /// the conflict list on a window going away. Does nothing when no change is pending or the scheduler is stopped.
     /// </summary>
     public Task FlushPendingAsync()
     {
@@ -116,7 +117,7 @@ public sealed class SyncScheduler(
             _debounce?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
         }
 
-        return RunAsync(SyncTrigger.LocalChange);
+        return RunAsync(SyncTrigger.Background);
     }
 
     private void OnBecameOnline(object? sender, EventArgs e) => Fire(SyncTrigger.Connectivity);

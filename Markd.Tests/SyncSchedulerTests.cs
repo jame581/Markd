@@ -126,7 +126,7 @@ public class SyncSchedulerTests : IDisposable
         _time.Advance(TimeSpan.FromSeconds(3));
 
         await _scheduler.FlushPendingAsync();
-        Assert.Equal([SyncTrigger.LocalChange], _controller.Triggers);
+        Assert.Equal([SyncTrigger.Background], _controller.Triggers);
 
         _time.Advance(SyncScheduler.LocalChangeDebounce);
         await _scheduler.FlushPendingAsync();
