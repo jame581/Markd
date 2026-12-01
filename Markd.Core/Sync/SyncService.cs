@@ -29,6 +29,11 @@ namespace Markd.Core.Sync
         private async Task<SyncResult> SyncCoreAsync(
             ICloudSyncProvider provider, IReadOnlyCollection<ConflictResolution>? resolutions, CallScope call, CancellationToken ct)
         {
+            // Signed out comes first: a restored database brings the link without the sign-in or the passphrase, and
+            // asking for the passphrase there would loop, since proving it needs the sign-in.
+            if (IsSignedOut(await store.LoadAsync(), provider))
+                return new SyncResult(SyncOutcome.AuthExpired);
+
             var passphrase = await secrets.GetPassphraseAsync();
             if (string.IsNullOrEmpty(passphrase))
                 return new SyncResult(SyncOutcome.NeedsPassphrase);

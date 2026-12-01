@@ -285,6 +285,40 @@ public class SyncCoordinatorSignInTests
         Assert.True(loadedWhenShown);
     }
 
+    // ---- Enter passphrase while signed out ----
+
+    [Fact]
+    public async Task EnterPassphrase_SignedOut_SignsInAgainInsteadOfAsking()
+    {
+        // A restored database: linked, but neither the sign-in nor the passphrase came along.
+        var coordinator = await CreateLinkedAsync(signedIn: false, lastAttempt: "NeedsPassphrase");
+        _secrets.Value = null;
+        _auth.OnSignIn = Returns("A", "a@x.com");
+
+        await coordinator.EnterPassphraseAsync();
+
+        Assert.Empty(_prompt.Calls);
+        Assert.Equal(["a@x.com"], _auth.SignInHints);
+        Assert.Equal(["sync"], _sync.Log);
+        Assert.Empty(_feedback.Titles);
+    }
+
+    [Fact]
+    public async Task EnterPassphrase_SignInRefusedByTheCloud_SignsInAgain()
+    {
+        var coordinator = await CreateLinkedAsync(signedIn: true, lastAttempt: "NeedsPassphrase");
+        _sync.UnlockResults.Enqueue(new SyncResult(SyncOutcome.AuthExpired));
+        _prompt.Results.Enqueue(Typed("pw-a"));
+        _auth.OnSignIn = Returns("A", "a@x.com");
+
+        await coordinator.EnterPassphraseAsync();
+
+        Assert.Single(_prompt.Calls);
+        Assert.Equal(["a@x.com"], _auth.SignInHints);
+        Assert.Equal(["unlock:pw-a", "sync"], _sync.Log);
+        Assert.Empty(_feedback.Titles);
+    }
+
     // ---- Sign in again ----
 
     [Fact]

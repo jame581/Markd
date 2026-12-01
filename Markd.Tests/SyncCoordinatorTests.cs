@@ -1264,7 +1264,9 @@ public class SyncCoordinatorTests
         public async Task<SyncResult> UnlockAsync(ICloudSyncProvider provider, string passphrase, CancellationToken ct = default)
         {
             Log.Add($"unlock:{passphrase}");
-            var result = UnlockResults.TryDequeue(out var r) ? r : new SyncResult(SyncOutcome.NoChanges);
+            var result = IsSignedOut(provider)
+                ? new SyncResult(SyncOutcome.AuthExpired)
+                : UnlockResults.TryDequeue(out var r) ? r : new SyncResult(SyncOutcome.NoChanges);
             if (result.Outcome == SyncOutcome.NoChanges)
                 await secrets.SetPassphraseAsync(passphrase);
             return result;

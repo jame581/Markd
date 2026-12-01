@@ -30,7 +30,7 @@ public sealed class SyncCoordinator(
     IFeedbackService feedback,
     ILogger<SyncCoordinator> logger) : ISyncController, ISyncLink
 {
-    private enum UnlockResult { Unlocked, Cancelled, ForgotIt, Failed }
+    private enum UnlockResult { Unlocked, Cancelled, ForgotIt, SignedOut, Failed }
 
     private static readonly SyncStatus OffStatus = new(SyncStatusKind.Off, null, 0, null, null);
 
@@ -204,6 +204,11 @@ public sealed class SyncCoordinator(
                         if (!await ReplaceCloudCoreAsync(provider))
                             await CancelConnectAsync();
                         return;
+                    case UnlockResult.SignedOut:
+                        await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(SyncOutcome.AuthExpired));
+                        if (!_isLinked)
+                            await CancelConnectAsync();
+                        return;
                     case UnlockResult.Failed:
                         if (!_isLinked)
                             await CancelConnectAsync();
@@ -246,7 +251,9 @@ public sealed class SyncCoordinator(
     }
 
     /// <summary>
-    /// For a passphrase changed on another device: asks for it until it opens the cloud file, then syncs. Never throws.
+    /// For a passphrase changed on another device: asks for it until it opens the cloud file, then syncs. A device
+    /// that is signed out (a restored database brings the link without the sign-in) cannot prove a passphrase, so it
+    /// goes to <see cref="SignInAgainAsync"/> instead, before asking or when the cloud refuses the sign-in. Never throws.
     /// </summary>
     public async Task EnterPassphraseAsync()
     {
@@ -255,10 +262,19 @@ public sealed class SyncCoordinator(
             if (await LinkedProviderAsync() is not { } provider)
                 return;
 
+            if (catalog.AuthFor(provider.Id) is { Account: null })
+            {
+                await SignInAgainAsync();
+                return;
+            }
+
             switch (await UnlockWithPromptAsync(provider, PassphrasePromptKind.EnterChanged))
             {
                 case UnlockResult.ForgotIt:
                     await ReplaceCloudCoreAsync(null);
+                    return;
+                case UnlockResult.SignedOut:
+                    await SignInAgainAsync();
                     return;
                 case UnlockResult.Unlocked:
                     break;
@@ -581,7 +597,8 @@ public sealed class SyncCoordinator(
 
     /// <summary>
     /// Asks for the passphrase of an existing cloud file until <see cref="ISyncService.UnlockAsync"/> accepts it,
-    /// showing the previous failure on each retry. Any outcome other than a wrong passphrase ends the loop. When the
+    /// showing the previous failure on each retry. Any outcome other than a wrong passphrase ends the loop, a refused
+    /// sign-in without feedback (the caller decides). When the
     /// file is gone (<see cref="SyncOutcome.NoCloudFile"/>), the typed passphrase proved nothing: asks for a new one
     /// typed twice and stores that.
     /// </summary>
@@ -619,6 +636,9 @@ public sealed class SyncCoordinator(
                 case SyncOutcome.WrongPassphrase:
                     failed = true;
                     continue;
+                case SyncOutcome.AuthExpired:
+                    logger.LogInformation("Unlocking needs a new sign-in");
+                    return UnlockResult.SignedOut;
                 default:
                     logger.LogWarning("Unlocking failed: {Outcome} {Detail}", result.Outcome, result.Detail);
                     await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(result.Outcome));

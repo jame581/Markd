@@ -274,6 +274,35 @@ public class SyncReconnectTests
     }
 
     [Fact]
+    public async Task Sync_SignedOutWithoutAPassphrase_IsAuthExpired_NotNeedsPassphrase()
+    {
+        // A restored database (Android device transfer) brings the link but not the passphrase or the sign-in:
+        // asking for the passphrase first would loop, since unlocking needs the sign-in.
+        var (a, cloud, before) = await LinkedThenSignedOutAsync();
+        using var _ = a;
+        a.Secrets.Passphrase = null;
+        var (i, d, u) = (cloud.GetInfoCalls, cloud.Downloads, cloud.Uploads);
+
+        var result = await a.Sync.SyncAsync(cloud);
+
+        Assert.Equal(SyncOutcome.AuthExpired, result.Outcome);
+        await AssertUntouchedAsync(a, cloud, before, i, d, u);
+    }
+
+    [Fact]
+    public async Task ChangePassphrase_SignedOut_IsAuthExpired()
+    {
+        var (a, cloud, before) = await LinkedThenSignedOutAsync();
+        using var _ = a;
+        var (i, d, u) = (cloud.GetInfoCalls, cloud.Downloads, cloud.Uploads);
+
+        var result = await a.Sync.ChangePassphraseAsync(cloud, "new");
+
+        Assert.Equal(SyncOutcome.AuthExpired, result.Outcome);
+        await AssertUntouchedAsync(a, cloud, before, i, d, u);
+    }
+
+    [Fact]
     public async Task Unlock_ProviderWithoutAccountId_IsAuthExpired_AndTouchesNothing()
     {
         var (a, cloud, before) = await LinkedThenSignedOutAsync();
