@@ -46,7 +46,12 @@ static class SiteGen
                 sb.Append(Fill(block.Groups[2].Value, strings, item, lang, config, errors));
             return sb.ToString();
         });
-        return Fill(withBlocks, strings, null, lang, config, errors);
+        var html = Fill(withBlocks, strings, null, lang, config, errors);
+        // A "{{" left after rendering is a placeholder or block the template never closed. CSS has "}}" but never "{{".
+        var stray = html.IndexOf("{{", StringComparison.Ordinal);
+        if (stray >= 0)
+            errors.Add(new(lang, html.Substring(stray, Math.Min(30, html.Length - stray)), "unclosed {{ in the template"));
+        return html;
     }
 
     static string Fill(string text, JsonElement strings, JsonElement? item, string lang, SiteConfig config, List<SiteError> errors)
@@ -468,6 +473,16 @@ static class SelfTest
         HasError(SiteGen.ValidateStrings(Languages(("en", Base), ("cs", cs)), Config), "cs", "hero.title");
     }
 
+    static void UnbalancedSyntaxFails()
+    {
+        foreach (var template in new[] { "<p>{{hero.title</p>", "{{#each features}}<li>{{item.title}}</li>{{/eac}}" })
+        {
+            var errors = new List<SiteError>();
+            SiteGen.Render(template, Json("""{"hero":{"title":"x"},"features":[{"title":"a"}]}"""), "de", Config, errors);
+            HasError(errors, "de");
+        }
+    }
+
     static void NoExternalResources()
     {
         string[] bad =
@@ -513,6 +528,7 @@ static class SelfTest
             (nameof(LanguageSwitcherMarksTheCurrentPage), LanguageSwitcherMarksTheCurrentPage),
             (nameof(KeyParity), KeyParity),
             (nameof(UnknownPlaceholderFails), UnknownPlaceholderFails),
+            (nameof(UnbalancedSyntaxFails), UnbalancedSyntaxFails),
             (nameof(NoDashes), NoDashes),
             (nameof(NoCzechSemicolons), NoCzechSemicolons),
             (nameof(NoExternalResources), NoExternalResources),
