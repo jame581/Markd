@@ -115,6 +115,8 @@ p{margin:0}
 .site-footer .brand{font-size:15px;font-weight:600;color:var(--text)}
 .site-footer .brand img{width:22px;height:22px}
 .site-footer a:hover{color:var(--text)}
+.site-footer .lang-switcher{margin-left:auto}
+.badges picture{display:block}
 
 @media (max-width:640px){
   .hero{padding-top:24px}
@@ -144,7 +146,7 @@ p{margin:0}
 <p class="lead">Marquez une date et Markd compte les jours depuis ou jusqu'à elle : un premier jour, une série, un anniversaire, un voyage. Les étapes en chemin vous disent quand il est temps de célébrer.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-fr.png" alt="Disponible sur Google Play" width="161" height="48"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-fr.svg" alt="Télécharger à partir de Microsoft Store" width="176" height="48"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-fr-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-fr.svg" alt="Télécharger à partir de Microsoft Store" height="48"></picture></a>
 </div>
 <p class="small">Gratuit · Sans publicité · Sans compte Markd</p>
 </div>
@@ -250,7 +252,7 @@ p{margin:0}
 <p>Gratuit sur Windows et Android.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-fr.png" alt="Disponible sur Google Play" width="161" height="48" loading="lazy"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-fr.svg" alt="Télécharger à partir de Microsoft Store" width="176" height="48" loading="lazy"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-fr-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-fr.svg" alt="Télécharger à partir de Microsoft Store" height="48" loading="lazy"></picture></a>
 </div>
 </section>
 </main>
@@ -260,6 +262,7 @@ p{margin:0}
 <span class="brand"><img src="../assets/markd-icon.svg" alt="" width="22" height="22">Markd</span>
 <a href="../privacy.html">Politique de confidentialité (en anglais)</a>
 <a href="https://github.com/jame581/Markd">Code source sur GitHub</a>
+<nav class="lang-switcher" aria-label="Langue"><a href="../" hreflang="en" lang="en">English</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr" aria-current="page">Français</a></nav>
 </div>
 </footer>
 </body>

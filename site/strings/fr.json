@@ -27,6 +27,7 @@
     },
     "microsoftStore": {
       "src": "assets/badges/microsoft-store-fr.svg",
+      "srcDark": "assets/badges/microsoft-store-fr-light.svg",
       "alt": "Télécharger à partir de Microsoft Store"
     }
   },

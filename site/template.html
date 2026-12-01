@@ -111,6 +111,8 @@ p{margin:0}
 .site-footer .brand{font-size:15px;font-weight:600;color:var(--text)}
 .site-footer .brand img{width:22px;height:22px}
 .site-footer a:hover{color:var(--text)}
+.site-footer .lang-switcher{margin-left:auto}
+.badges picture{display:block}
 
 @media (max-width:640px){
   .hero{padding-top:24px}
@@ -140,7 +142,7 @@ p{margin:0}
 <p class="lead">{{hero.text}}</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="{{root}}{{badges.googlePlay.src}}" alt="{{badges.googlePlay.alt}}" width="161" height="48"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="{{root}}{{badges.microsoftStore.src}}" alt="{{badges.microsoftStore.alt}}" width="176" height="48"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="{{root}}{{badges.microsoftStore.srcDark}}" media="(prefers-color-scheme: dark)"><img src="{{root}}{{badges.microsoftStore.src}}" alt="{{badges.microsoftStore.alt}}" height="48"></picture></a>
 </div>
 <p class="small">{{hero.small}}</p>
 </div>
@@ -246,7 +248,7 @@ p{margin:0}
 <p>{{cta.text}}</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="{{root}}{{badges.googlePlay.src}}" alt="{{badges.googlePlay.alt}}" width="161" height="48" loading="lazy"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="{{root}}{{badges.microsoftStore.src}}" alt="{{badges.microsoftStore.alt}}" width="176" height="48" loading="lazy"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="{{root}}{{badges.microsoftStore.srcDark}}" media="(prefers-color-scheme: dark)"><img src="{{root}}{{badges.microsoftStore.src}}" alt="{{badges.microsoftStore.alt}}" height="48" loading="lazy"></picture></a>
 </div>
 </section>
 </main>
@@ -256,6 +258,7 @@ p{margin:0}
 <span class="brand"><img src="{{root}}assets/markd-icon.svg" alt="" width="22" height="22">Markd</span>
 <a href="{{root}}privacy.html">{{footer.privacy}}</a>
 <a href="https://github.com/jame581/Markd">{{footer.source}}</a>
+{{languageSwitcher}}
 </div>
 </footer>
 </body>

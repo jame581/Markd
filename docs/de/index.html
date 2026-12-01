@@ -115,6 +115,8 @@ p{margin:0}
 .site-footer .brand{font-size:15px;font-weight:600;color:var(--text)}
 .site-footer .brand img{width:22px;height:22px}
 .site-footer a:hover{color:var(--text)}
+.site-footer .lang-switcher{margin-left:auto}
+.badges picture{display:block}
 
 @media (max-width:640px){
   .hero{padding-top:24px}
@@ -144,7 +146,7 @@ p{margin:0}
 <p class="lead">Markieren Sie ein Datum, und Markd zählt die Tage seitdem oder bis dahin: ein erster Tag, eine Serie, ein Geburtstag, eine Reise. Meilensteine auf dem Weg sagen Ihnen, wann es Zeit zum Feiern ist.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-de.png" alt="Jetzt bei Google Play" width="161" height="48"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" width="176" height="48"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-de-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" height="48"></picture></a>
 </div>
 <p class="small">Kostenlos · Keine Werbung · Kein Markd-Konto</p>
 </div>
@@ -250,7 +252,7 @@ p{margin:0}
 <p>Kostenlos für Windows und Android.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-de.png" alt="Jetzt bei Google Play" width="161" height="48" loading="lazy"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" width="176" height="48" loading="lazy"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-de-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-de.svg" alt="Vom Microsoft Store herunterladen" height="48" loading="lazy"></picture></a>
 </div>
 </section>
 </main>
@@ -260,6 +262,7 @@ p{margin:0}
 <span class="brand"><img src="../assets/markd-icon.svg" alt="" width="22" height="22">Markd</span>
 <a href="../privacy.html">Datenschutzerklärung (auf Englisch)</a>
 <a href="https://github.com/jame581/Markd">Quellcode auf GitHub</a>
+<nav class="lang-switcher" aria-label="Sprache"><a href="../" hreflang="en" lang="en">English</a><a href="../cs/" hreflang="cs" lang="cs">Čeština</a><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a></nav>
 </div>
 </footer>
 </body>

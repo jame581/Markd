@@ -115,6 +115,8 @@ p{margin:0}
 .site-footer .brand{font-size:15px;font-weight:600;color:var(--text)}
 .site-footer .brand img{width:22px;height:22px}
 .site-footer a:hover{color:var(--text)}
+.site-footer .lang-switcher{margin-left:auto}
+.badges picture{display:block}
 
 @media (max-width:640px){
   .hero{padding-top:24px}
@@ -144,7 +146,7 @@ p{margin:0}
 <p class="lead">Označte datum a Markd spočítá dny od něj nebo do něj: první den, sérii, narozeniny, cestu. Milníky po cestě vám řeknou, kdy je čas slavit.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-cs.png" alt="Rozjeďte to Google Play" width="161" height="48"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-cs.svg" alt="Stáhněte si z obchodu Microsoft Store" width="176" height="48"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-cs-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-cs.svg" alt="Stáhněte si z obchodu Microsoft Store" height="48"></picture></a>
 </div>
 <p class="small">Zdarma · Bez reklam · Bez účtu Markd</p>
 </div>
@@ -250,7 +252,7 @@ p{margin:0}
 <p>Zdarma pro Windows a Android.</p>
 <div class="badges">
 <a href="https://play.google.com/store/apps/details?id=com.janmesarc.markd"><img src="../assets/badges/google-play-cs.png" alt="Rozjeďte to Google Play" width="161" height="48" loading="lazy"></a>
-<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><img src="../assets/badges/microsoft-store-cs.svg" alt="Stáhněte si z obchodu Microsoft Store" width="176" height="48" loading="lazy"></a>
+<a href="https://apps.microsoft.com/detail/9N05867SQCN8"><picture><source srcset="../assets/badges/microsoft-store-cs-light.svg" media="(prefers-color-scheme: dark)"><img src="../assets/badges/microsoft-store-cs.svg" alt="Stáhněte si z obchodu Microsoft Store" height="48" loading="lazy"></picture></a>
 </div>
 </section>
 </main>
@@ -260,6 +262,7 @@ p{margin:0}
 <span class="brand"><img src="../assets/markd-icon.svg" alt="" width="22" height="22">Markd</span>
 <a href="../privacy.html">Zásady ochrany osobních údajů (anglicky)</a>
 <a href="https://github.com/jame581/Markd">Zdrojový kód na GitHubu</a>
+<nav class="lang-switcher" aria-label="Jazyk"><a href="../" hreflang="en" lang="en">English</a><a href="../cs/" hreflang="cs" lang="cs" aria-current="page">Čeština</a><a href="../de/" hreflang="de" lang="de">Deutsch</a><a href="../fr/" hreflang="fr" lang="fr">Français</a></nav>
 </div>
 </footer>
 </body>

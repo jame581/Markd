@@ -27,6 +27,7 @@
     },
     "microsoftStore": {
       "src": "assets/badges/microsoft-store-cs.svg",
+      "srcDark": "assets/badges/microsoft-store-cs-light.svg",
       "alt": "Stáhněte si z obchodu Microsoft Store"
     }
   },
