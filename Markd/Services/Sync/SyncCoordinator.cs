@@ -212,7 +212,7 @@ public sealed class SyncCoordinator(
                             await CancelConnectAsync();
                         return;
                     case UnlockResult.SignedOut:
-                        await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(SyncOutcome.AuthExpired));
+                        await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(SyncOutcome.AuthExpired));
                         if (!_isLinked)
                             await CancelConnectAsync();
                         return;
@@ -246,14 +246,14 @@ public sealed class SyncCoordinator(
             logger.LogWarning("Signing in to {Provider} failed: {Error}", providerId, ex.InnerException?.GetType().Name);
             if (!_isLinked)
                 _connecting = null;
-            await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
         }
         catch (Exception ex)
         {
             logger.LogWarning("Connecting to {Provider} failed: {Error}", providerId, ex.GetType().Name);
             if (!_isLinked)
                 _connecting = null;
-            await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
         }
     }
 
@@ -336,7 +336,7 @@ public sealed class SyncCoordinator(
                 logger.LogWarning("Disconnecting the previous account failed: {Outcome} {Detail}", result.Outcome, result.Detail);
                 // Still linked to the previous account: its runs must not go to the new one.
                 await SignOutQuietlyAsync(auth);
-                await ShowFeedbackAsync(Strings.Sync_ConnectFailed, Strings.Backup_UnexpectedError);
+                await ShowErrorAsync(Strings.Sync_ConnectFailed, Strings.Backup_UnexpectedError);
                 return;
             }
 
@@ -351,7 +351,7 @@ public sealed class SyncCoordinator(
         catch (SignInFailedException ex)
         {
             logger.LogWarning("Signing in again failed: {Error}", ex.InnerException?.GetType().Name);
-            await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
         }
         catch (Exception ex)
         {
@@ -375,7 +375,7 @@ public sealed class SyncCoordinator(
                 return;
 
             if (IsPassphraseNotStored(result))
-                await ShowFeedbackAsync(Strings.Sync_StatusNeedsPassphrase, Strings.Sync_PassphraseNotStored);
+                await ShowErrorAsync(Strings.Sync_StatusNeedsPassphrase, Strings.Sync_PassphraseNotStored);
             else if (result.Outcome is SyncOutcome.Synced or SyncOutcome.NoChanges)
                 await ShowFeedbackAsync(Strings.Sync_PassphraseChanged);
             else if (result.Outcome == SyncOutcome.NeedsConflictResolution)
@@ -383,7 +383,7 @@ public sealed class SyncCoordinator(
             else
             {
                 logger.LogWarning("Changing the passphrase failed: {Outcome} {Detail}", result.Outcome, result.Detail);
-                await ShowFeedbackAsync(Strings.Sync_PassphraseChangeFailed, FailureDetail(result.Outcome));
+                await ShowErrorAsync(Strings.Sync_PassphraseChangeFailed, FailureDetail(result.Outcome));
             }
         }
         catch (Exception ex)
@@ -437,13 +437,13 @@ public sealed class SyncCoordinator(
 
             logger.LogWarning("Disconnecting failed: {Outcome} {Detail}", result.Outcome, result.Detail);
             // Signed out, so the cloud file cannot be deleted: the link stays until the user signs in or keeps the file.
-            await ShowFeedbackAsync(Strings.Sync_DisconnectFailed,
+            await ShowErrorAsync(Strings.Sync_DisconnectFailed,
                 result.Outcome == SyncOutcome.AuthExpired ? Strings.Sync_DisconnectSignInFirst : null);
         }
         catch (Exception ex)
         {
             logger.LogError("Disconnecting failed: {Error}", ex.GetType().Name);
-            await ShowFeedbackAsync(Strings.Sync_DisconnectFailed);
+            await ShowErrorAsync(Strings.Sync_DisconnectFailed);
         }
     }
 
@@ -613,13 +613,13 @@ public sealed class SyncCoordinator(
         // The cloud holds the replacement, but this device could not keep its passphrase: linked, and it asks for it.
         if (!abandoned && IsPassphraseNotStored(result))
         {
-            await ShowFeedbackAsync(Strings.Sync_StatusNeedsPassphrase, Strings.Sync_PassphraseNotStored);
+            await ShowErrorAsync(Strings.Sync_StatusNeedsPassphrase, Strings.Sync_PassphraseNotStored);
             return true;
         }
 
         logger.LogWarning("Replacing the cloud data failed: {Outcome} {Detail}", result.Outcome, result.Detail);
         // An abandoned connect says the connect failed; otherwise the link stays and the replace is what failed.
-        await ShowFeedbackAsync(abandoned ? Strings.Sync_ConnectFailed : Strings.Sync_ReplaceFailed, FailureDetail(result.Outcome));
+        await ShowErrorAsync(abandoned ? Strings.Sync_ConnectFailed : Strings.Sync_ReplaceFailed, FailureDetail(result.Outcome));
         return true;
     }
 
@@ -669,7 +669,7 @@ public sealed class SyncCoordinator(
                     return UnlockResult.SignedOut;
                 default:
                     logger.LogWarning("Unlocking failed: {Outcome} {Detail}", result.Outcome, result.Detail);
-                    await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(result.Outcome));
+                    await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(result.Outcome));
                     return UnlockResult.Failed;
             }
         }
@@ -881,6 +881,9 @@ public sealed class SyncCoordinator(
     private Task ShowFeedbackAsync(string title, string? detail = null) =>
         dispatcher.InvokeAsync(() => feedback.ShowAsync(title, detail));
 
+    private Task ShowErrorAsync(string title, string? detail = null) =>
+        dispatcher.InvokeAsync(() => feedback.ShowErrorAsync(title, detail));
+
     /// <summary>The link is gone; a passphrase left in the store is forgotten at the next start (InitializeAsync).</summary>
     private void LogPassphraseNotCleared(SyncResult result)
     {
@@ -936,7 +939,7 @@ public sealed class SyncCoordinator(
     {
         var result = await RunUnderGateAsync(operation);
         if (result is { Abandoned: true, Result: { } failed })
-            await ShowFeedbackAsync(Strings.Sync_ConnectFailed, FailureDetail(failed.Outcome));
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(failed.Outcome));
         return result.Result;
     }
 

@@ -117,6 +117,12 @@ public sealed class DesktopFeedbackService(IServiceProvider services) : IFeedbac
         return Task.CompletedTask;
     }
 
+    public Task ShowErrorAsync(string title, string? detail = null)
+    {
+        services.GetRequiredService<DesktopShellPage>().ShowToast(title, detail, isError: true);
+        return Task.CompletedTask;
+    }
+
     public Task<bool> ShowUndoAsync(string message)
     {
         services.GetRequiredService<DesktopShellPage>().ShowToast(message, null);

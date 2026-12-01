@@ -24,6 +24,13 @@ public sealed class SnackbarFeedbackService : IFeedbackService
         await ShowCoreAsync(text, null, null, TimeSpan.FromSeconds(4));
     }
 
+    /// <summary>Material keeps snackbars neutral for errors too; a failure stays up longer, since it usually says what to do.</summary>
+    public async Task ShowErrorAsync(string title, string? detail = null)
+    {
+        var text = string.IsNullOrWhiteSpace(detail) ? title : $"{title} · {detail}";
+        await ShowCoreAsync(text, null, null, TimeSpan.FromSeconds(6));
+    }
+
     public async Task<bool> ShowUndoAsync(string message)
     {
         var result = new TaskCompletionSource<bool>();

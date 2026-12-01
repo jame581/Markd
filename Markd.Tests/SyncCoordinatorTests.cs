@@ -867,7 +867,7 @@ public class SyncCoordinatorTests
 
         await coordinator.ConnectAsync(ProviderId);
 
-        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
         Assert.Equal(Strings.Sync_FailOffline, Assert.Single(_feedback.Details));
         Assert.Empty(_prompt.Calls);
         Assert.Empty(_sync.Log);
@@ -882,7 +882,7 @@ public class SyncCoordinatorTests
 
         await coordinator.ConnectAsync(ProviderId);
 
-        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
         Assert.Equal(Strings.Sync_StatusUnreadable, Assert.Single(_feedback.Details));
         Assert.Equal(["unlock:right"], _sync.Log);
         Assert.Null(_secrets.Value);
@@ -913,7 +913,7 @@ public class SyncCoordinatorTests
         Assert.Null(_secrets.Value);
         Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
         Assert.False(coordinator.IsLinked);
-        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
         Assert.Equal(detail, Assert.Single(_feedback.Details));
 
         // Nothing keeps running for the abandoned connect.
@@ -1051,6 +1051,7 @@ public class SyncCoordinatorTests
         Assert.Equal([(PassphrasePromptKind.ChangeOwn, false)], _prompt.Calls);
         Assert.Equal(["change:new one"], _sync.Log);
         Assert.Equal(Strings.Sync_PassphraseChanged, Assert.Single(_feedback.Titles));
+        Assert.Empty(_feedback.Errors);
         Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);
     }
 
@@ -1065,6 +1066,7 @@ public class SyncCoordinatorTests
 
         Assert.Equal(SyncStatusKind.NeedsPassphrase, coordinator.Status.Kind);
         Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
+        Assert.Single(_feedback.Errors);
     }
 
     [Theory]
@@ -1079,7 +1081,7 @@ public class SyncCoordinatorTests
 
         await coordinator.ChangePassphraseAsync();
 
-        Assert.Equal(Strings.Sync_PassphraseChangeFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_PassphraseChangeFailed, Assert.Single(_feedback.Errors));
         Assert.Equal(FailureDetailFor(outcome), Assert.Single(_feedback.Details));
     }
 
@@ -1145,7 +1147,7 @@ public class SyncCoordinatorTests
 
         await coordinator.ReplaceCloudAsync();
 
-        Assert.Equal(Strings.Sync_ReplaceFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_ReplaceFailed, Assert.Single(_feedback.Errors));
         Assert.Equal(FailureDetailFor(outcome), Assert.Single(_feedback.Details));
     }
 
@@ -1160,6 +1162,7 @@ public class SyncCoordinatorTests
 
         Assert.Equal(Strings.Sync_StatusNeedsPassphrase, Assert.Single(_feedback.Titles));
         Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
+        Assert.Single(_feedback.Errors);
         Assert.Equal(SyncStatusKind.NeedsPassphrase, coordinator.Status.Kind);
     }
 
@@ -1175,6 +1178,7 @@ public class SyncCoordinatorTests
 
         Assert.Equal(Strings.Sync_StatusNeedsPassphrase, Assert.Single(_feedback.Titles));
         Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
+        Assert.Single(_feedback.Errors);
         Assert.True(coordinator.IsLinked);
         Assert.Equal(SyncStatusKind.NeedsPassphrase, coordinator.Status.Kind);
     }
@@ -1622,11 +1626,20 @@ public class SyncCoordinatorTests
         public List<string> Titles { get; } = [];
         public List<string?> Details { get; } = [];
 
+        /// <summary>The titles shown as failures, also listed in <see cref="Titles"/>.</summary>
+        public List<string> Errors { get; } = [];
+
         public Task ShowAsync(string title, string? detail = null)
         {
             Titles.Add(title);
             Details.Add(detail);
             return Task.CompletedTask;
+        }
+
+        public Task ShowErrorAsync(string title, string? detail = null)
+        {
+            Errors.Add(title);
+            return ShowAsync(title, detail);
         }
 
         public Task<bool> ShowUndoAsync(string message) => Task.FromResult(false);

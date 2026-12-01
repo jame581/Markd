@@ -159,7 +159,7 @@ public class SyncCoordinatorSignInTests
 
         await coordinator.ConnectAsync(ProviderId);
 
-        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Titles);
+        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Errors);
         Assert.Equal([Strings.Sync_SignInFailedDetail], _feedback.Details);
         Assert.Empty(_prompt.Calls);
         Assert.False(_state.Value.IsConnected);
@@ -175,7 +175,7 @@ public class SyncCoordinatorSignInTests
 
         await coordinator.ConnectAsync(ProviderId);
 
-        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Titles);
+        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Errors);
         Assert.Equal([Strings.Sync_SignInMissingPermission], _feedback.Details);
         Assert.Empty(_prompt.Calls);
         Assert.False(_state.Value.IsConnected);
@@ -230,7 +230,7 @@ public class SyncCoordinatorSignInTests
         await coordinator.ConnectAsync(ProviderId);
 
         Assert.Equal(["info", "signin", "info"], _order);
-        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Titles);
+        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Errors);
         Assert.Empty(_prompt.Calls);
         Assert.False(_state.Value.IsConnected);
     }
@@ -404,7 +404,7 @@ public class SyncCoordinatorSignInTests
 
         await coordinator.SignInAgainAsync();
 
-        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Titles);
+        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Errors);
         Assert.Equal([Strings.Sync_SignInFailedDetail], _feedback.Details);
         Assert.Empty(_sync.Log);
         Assert.True(_state.Value.IsConnected);
@@ -464,7 +464,7 @@ public class SyncCoordinatorSignInTests
 
         await coordinator.DisconnectAsync();
 
-        Assert.Equal([Strings.Sync_DisconnectFailed], _feedback.Titles);
+        Assert.Equal([Strings.Sync_DisconnectFailed], _feedback.Errors);
         Assert.Equal([Strings.Sync_DisconnectSignInFirst], _feedback.Details);
         Assert.True(_state.Value.IsConnected);
         Assert.Equal("{}", _state.Value.BaseSnapshotJson);

@@ -71,6 +71,7 @@ public static class Icons
             Stroke("M20 14.5C18.9 15 17.7 15.2 16.5 15.2C11.9 15.2 8.8 12.1 8.8 7.5C8.8 6.3 9 5.1 9.5 4C6.2 5.2 4 8.3 4 11.9C4 16.4 7.6 20 12.1 20C15.7 20 18.8 17.8 20 14.5z", 2f)
         ]),
         ["WinCheck"] = G16(Stroke("M3.5 8.4l3 3 6-6.4", 1.8f)),
+        ["WinExclamation"] = G16(Stroke("M8 3.4v5.6M8 12v.2", 1.9f)),
         ["WinFlag"] = G16(Stroke("M4 14V2.6h7.6l-1.4 2.8 1.4 2.8H4", 1.4f)),
         ["WinPlus"] = G16(Stroke("M8 2.5v11M2.5 8h11", 1.6f)),
         ["WinClose"] = G16(Stroke("M3.5 3.5l9 9M12.5 3.5l-9 9", 1.4f)),

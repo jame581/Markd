@@ -151,12 +151,12 @@ public partial class DesktopShellPage : ContentPage
         return result;
     }
 
-    public void ShowToast(string title, string? detail)
+    public void ShowToast(string title, string? detail, bool isError = false)
     {
         if (_toast is { } previous)
             ToastHost.Children.Remove(previous);
 
-        var toast = new ToastCard(title, detail);
+        var toast = new ToastCard(title, detail, isError);
         toast.Closed += (_, _) =>
         {
             ToastHost.Children.Remove(toast);

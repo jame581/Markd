@@ -56,7 +56,7 @@ public sealed class BackupCoordinator(
         catch (Exception)
         {
             // Nothing an erase throws (a failed forget included) is useful to show verbatim.
-            await feedback.ShowAsync(Strings.Settings_EraseFailed, Strings.Backup_UnexpectedError);
+            await feedback.ShowErrorAsync(Strings.Settings_EraseFailed, Strings.Backup_UnexpectedError);
             return false;
         }
 
@@ -89,7 +89,7 @@ public sealed class BackupCoordinator(
         }
         catch (Exception ex)
         {
-            await feedback.ShowAsync(Strings.Export_Failed, DetailFor(ex));
+            await feedback.ShowErrorAsync(Strings.Export_Failed, DetailFor(ex));
         }
     }
 
@@ -128,7 +128,7 @@ public sealed class BackupCoordinator(
         }
         catch (Exception ex)
         {
-            await feedback.ShowAsync(Strings.Import_Failed, DetailFor(ex));
+            await feedback.ShowErrorAsync(Strings.Import_Failed, DetailFor(ex));
             return false;
         }
     }

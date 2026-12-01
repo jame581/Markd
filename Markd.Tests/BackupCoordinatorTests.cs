@@ -118,7 +118,7 @@ public class BackupCoordinatorTests
         Assert.False(await Create().EraseAllAsync());
 
         Assert.Equal(["forget"], _log);
-        Assert.Equal(Strings.Settings_EraseFailed, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Settings_EraseFailed, Assert.Single(_feedback.Errors));
     }
 
     // ---- Import with sync state ----
@@ -137,6 +137,7 @@ public class BackupCoordinatorTests
         Assert.False(_shell.LastDestructive);
         Assert.True(_import.Applied);
         Assert.Equal(Strings.Import_Complete, Assert.Single(_feedback.Titles));
+        Assert.Empty(_feedback.Errors);
         var detail = Assert.Single(_feedback.Details);
         var culture = LocalizationManager.Instance.Culture;
         Assert.Contains(Plural.Format("Import_Added", 3, culture), detail);
@@ -267,7 +268,7 @@ public class BackupCoordinatorTests
 
         await Create().ExportAsync();
 
-        Assert.Equal("Export failed", Assert.Single(_feedback.Titles));
+        Assert.Equal("Export failed", Assert.Single(_feedback.Errors));
         Assert.Equal("Something went wrong. Please try again.", Assert.Single(_feedback.Details));
     }
 
@@ -318,7 +319,7 @@ public class BackupCoordinatorTests
         Assert.False(await Create().ImportAsync());
 
         Assert.Empty(_prompts.PasswordRequests);
-        Assert.Equal("Import failed", Assert.Single(_feedback.Titles));
+        Assert.Equal("Import failed", Assert.Single(_feedback.Errors));
         Assert.False(_import.Applied);
     }
 
@@ -330,7 +331,7 @@ public class BackupCoordinatorTests
 
         Assert.False(await Create().ImportAsync());
 
-        Assert.Equal("Import failed", Assert.Single(_feedback.Titles));
+        Assert.Equal("Import failed", Assert.Single(_feedback.Errors));
         Assert.Equal("Could not write to the database.", Assert.Single(_feedback.Details));
         Assert.False(_import.Applied);
     }
@@ -354,7 +355,7 @@ public class BackupCoordinatorTests
 
         Assert.False(await Create().ImportAsync());
 
-        Assert.Equal("Import failed", Assert.Single(_feedback.Titles));
+        Assert.Equal("Import failed", Assert.Single(_feedback.Errors));
         Assert.False(_import.Applied);
     }
 
@@ -518,11 +519,20 @@ public class BackupCoordinatorTests
         public List<string> Titles { get; } = [];
         public List<string?> Details { get; } = [];
 
+        /// <summary>The titles shown as failures, also listed in <see cref="Titles"/>.</summary>
+        public List<string> Errors { get; } = [];
+
         public Task ShowAsync(string title, string? detail = null)
         {
             Titles.Add(title);
             Details.Add(detail);
             return Task.CompletedTask;
+        }
+
+        public Task ShowErrorAsync(string title, string? detail = null)
+        {
+            Errors.Add(title);
+            return ShowAsync(title, detail);
         }
 
         public Task<bool> ShowUndoAsync(string message) => Task.FromResult(false);

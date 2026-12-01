@@ -400,6 +400,8 @@ public static class OccasionDetailViewModelTests
             return Task.CompletedTask;
         }
 
+        public Task ShowErrorAsync(string title, string? detail = null) => ShowAsync(title, detail);
+
         public Task<bool> ShowUndoAsync(string message)
         {
             UndoOffers++;
