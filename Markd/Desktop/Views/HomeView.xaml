@@ -68,6 +68,7 @@
                                     </Border>
                                     <dc:DeskButton Grid.Column="4" Variant="Subtle" Glyph="WinPencil" GlyphSize="15" WidthRequest="32" HeightRequest="32"
                                                    CornerRadius="7" ContentKey="TextSecondary" ToolTipProperties.Text="{loc:Tr Detail_EditOccasion}"
+                                                   SemanticProperties.Description="{loc:Tr Detail_EditOccasion}"
                                                    AutomationId="detail-edit" Command="{Binding EditCommand}" />
                                 </Grid>
                                 <Label Text="{Binding AnchorLong}" FontSize="12.5" Margin="0,4,0,0" Style="{StaticResource SecondaryText}" />
@@ -149,7 +150,7 @@
                                                         <Label Grid.Column="2" Text="{Binding ThresholdText}" FontFamily="PlexMonoMedium" FontSize="13"
                                                                VerticalOptions="Center" Style="{StaticResource SecondaryText}" />
                                                         <dc:DeskButton Grid.Column="3" Variant="Subtle" Glyph="WinClose" GlyphSize="12" WidthRequest="28" HeightRequest="28"
-                                                                       CornerRadius="6" ContentKey="TextTertiary" HoverContentKey="Danger" ToolTipProperties.Text="{loc:Tr Detail_RemoveMilestone}"
+                                                                       CornerRadius="6" ContentKey="TextTertiary" HoverContentKey="Danger" ToolTipProperties.Text="{loc:Tr Detail_RemoveMilestone}" SemanticProperties.Description="{loc:Tr Detail_RemoveMilestone}"
                                                                        IsVisible="{Binding IsHovered, Source={x:Reference MilestoneRow}, x:DataType=dc:HoverSurface}"
                                                                        Clicked="OnRemoveMilestoneClicked" />
                                                     </Grid>

@@ -140,6 +140,7 @@
                                             </VerticalStackLayout>
                                             <Button Grid.Column="2" Text="{loc:Tr Sync_Connect}" Style="{StaticResource DeskTonalButton}" HeightRequest="32"
                                                     FontSize="12.5" Padding="13,0" VerticalOptions="Center"
+                                                    SemanticProperties.Description="{loc:Tr Sync_ConnectProvider, Arg={Binding DisplayName}}"
                                                     Command="{Binding Source={x:Reference Sections}, Path=BindingContext.Sync.ConnectCommand, x:DataType=VerticalStackLayout}"
                                                     CommandParameter="{Binding .}" />
                                         </Grid>
