@@ -187,6 +187,8 @@ public sealed class ConflictRowViewModel : ObservableObject
                     new(Strings.Sync_FieldDirection, dto.Direction == "Until" ? Strings.Occasion_Until : Strings.Occasion_Since),
                     new(Strings.Form_Notes, OrNone(dto.Notes)),
                     new(Strings.Form_Category, OrNone(local ? o.LocalCategoryName : o.RemoteCategoryName)),
+                    Colour(dto.ColorHex),
+                    new(Strings.Sync_FieldPinned, dto.IsPinned ? Strings.Sync_ValueYes : Strings.Sync_ValueNo),
                     changed,
                 ];
             case CategoryConflict c when (local ? c.Local : c.Remote) is { } dto:
@@ -194,6 +196,7 @@ public sealed class ConflictRowViewModel : ObservableObject
                 [
                     new(Strings.Category_Name, dto.Name),
                     new(Strings.Form_Emoji, OrNone(dto.Emoji)),
+                    Colour(dto.ColorHex),
                     changed,
                 ];
             case MilestoneConflict m when (local ? m.Local : m.Remote) is { } dto:
@@ -208,6 +211,11 @@ public sealed class ConflictRowViewModel : ObservableObject
         }
     }
 
+    /// <summary>Shown as a swatch, as colours are everywhere else in the app; "Not set" without one.</summary>
+    private static ConflictField Colour(string? hex) => string.IsNullOrWhiteSpace(hex)
+        ? new(Strings.Form_Colour, Strings.Sync_ValueNone)
+        : new(Strings.Form_Colour, string.Empty, hex);
+
     private static string OrNone(string? value) => string.IsNullOrWhiteSpace(value) ? Strings.Sync_ValueNone : value;
 
     private string ChangedText(DateTime updatedUtc, CultureInfo culture)
@@ -217,8 +225,8 @@ public sealed class ConflictRowViewModel : ObservableObject
     }
 }
 
-/// <summary>One label/value line of the compare view.</summary>
-public sealed record ConflictField(string Label, string Value);
+/// <summary>One label/value line of the compare view. With <paramref name="SwatchHex"/> the value is that colour's swatch.</summary>
+public sealed record ConflictField(string Label, string Value, string? SwatchHex = null);
 
 /// <summary>The two versions of one conflicting record side by side. An empty column means that device deleted it.</summary>
 public sealed record ConflictCompareViewModel(

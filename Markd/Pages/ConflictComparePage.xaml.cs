@@ -39,8 +39,8 @@ public partial class ConflictComparePage : ContentPage
             Grid.SetColumnSpan(caption, 2);
             row++;
 
-            AddRow(Value(i < compare.Local.Count ? compare.Local[i].Value : null),
-                Value(i < compare.Remote.Count ? compare.Remote[i].Value : null), ref row);
+            AddRow(Value(i < compare.Local.Count ? compare.Local[i] : null),
+                Value(i < compare.Remote.Count ? compare.Remote[i] : null), ref row);
         }
     }
 
@@ -59,7 +59,26 @@ public partial class ConflictComparePage : ContentPage
         Margin = new Thickness(0, 8, 0, 0),
     };
 
-    private static Label Value(string? text) => new() { Text = text ?? string.Empty, FontSize = 15.5, LineBreakMode = LineBreakMode.WordWrap };
+    /// <summary>The value's text, or its colour swatch (described by the hex code for screen readers).</summary>
+    private static View Value(ConflictField? field)
+    {
+        if (field?.SwatchHex is { } hex && Color.TryParse(hex, out var colour))
+        {
+            var swatch = new Border
+            {
+                BackgroundColor = colour,
+                StrokeThickness = 0,
+                StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 11 },
+                WidthRequest = 22,
+                HeightRequest = 22,
+                HorizontalOptions = LayoutOptions.Start,
+            };
+            SemanticProperties.SetDescription(swatch, hex);
+            return swatch;
+        }
+
+        return new Label { Text = field?.Value ?? string.Empty, FontSize = 15.5, LineBreakMode = LineBreakMode.WordWrap };
+    }
 
     private static T Resource<T>(string key) => (T)Application.Current!.Resources[key];
 

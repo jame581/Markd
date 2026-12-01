@@ -189,4 +189,42 @@ public class ConflictListViewModelTests
         Assert.Empty(requested!.Local);
         Assert.NotEmpty(requested.Remote);
     }
+
+    [Fact]
+    public void Compare_ShowsTheColourAsASwatchAndThePin()
+    {
+        using var _ = new CultureScope("en-GB");
+        var local = Occ("Trip"); local.ColorHex = "#5A4FB0"; local.IsPinned = true;
+        var remote = Occ("Trip");
+        var conflict = new OccasionConflict(Guid.NewGuid(), local, remote, null, null, Now, Now);
+        var row = Create(conflict).Rows[0];
+        ConflictCompareViewModel? requested = null;
+        row.CompareRequested += (_, vm) => requested = vm;
+
+        row.CompareCommand.Execute(null);
+
+        var localColour = requested!.Local.Single(f => f.Label == "Colour");
+        Assert.Equal("#5A4FB0", localColour.SwatchHex);
+        var remoteColour = requested.Remote.Single(f => f.Label == "Colour");
+        Assert.Null(remoteColour.SwatchHex);
+        Assert.Equal("Not set", remoteColour.Value);
+        Assert.Equal("Yes", requested.Local.Single(f => f.Label == "Pinned to Home").Value);
+        Assert.Equal("No", requested.Remote.Single(f => f.Label == "Pinned to Home").Value);
+    }
+
+    [Fact]
+    public void Compare_ShowsTheCategoryColour()
+    {
+        using var _ = new CultureScope("en-GB");
+        var conflict = new CategoryConflict(Guid.NewGuid(), new CategoryDto { Name = "Family", ColorHex = "#E5484D" },
+            new CategoryDto { Name = "Family", ColorHex = "#30A46C" }, Now, Now);
+        var row = Create(conflict).Rows[0];
+        ConflictCompareViewModel? requested = null;
+        row.CompareRequested += (_, vm) => requested = vm;
+
+        row.CompareCommand.Execute(null);
+
+        Assert.Equal("#E5484D", requested!.Local.Single(f => f.Label == "Colour").SwatchHex);
+        Assert.Equal("#30A46C", requested.Remote.Single(f => f.Label == "Colour").SwatchHex);
+    }
 }

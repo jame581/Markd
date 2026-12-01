@@ -363,6 +363,9 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Sync_FieldDirection" xml:space="preserve"><value>Direction</value></data>
   <data name="Sync_FieldChanged" xml:space="preserve"><value>Changed</value></data>
   <data name="Sync_ValueNone" xml:space="preserve"><value>Not set</value></data>
+  <data name="Sync_FieldPinned" xml:space="preserve"><value>Pinned to Home</value></data>
+  <data name="Sync_ValueYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Sync_ValueNo" xml:space="preserve"><value>No</value></data>
   <data name="Sync_ChangedToday" xml:space="preserve"><value>Today</value></data>
   <data name="Sync_ChangedDaysAgo_One" xml:space="preserve"><value>{0} day ago</value></data>
   <data name="Sync_ChangedDaysAgo_Few" xml:space="preserve"><value>{0} days ago</value></data>
