@@ -40,11 +40,11 @@ public class BackupCoordinatorTests
     // ---- Erase ----
 
     [Fact]
-    public async Task Erase_WithoutSyncState_DeletesAllWithTheUsualCopy()
+    public async Task Erase_WithoutSyncState_PurgesTheOccasionsWithTheUsualCopy()
     {
         Assert.True(await Create().EraseAllAsync());
 
-        Assert.Equal(["delete-all"], _log);
+        Assert.Equal(["purge-occasions"], _log);
         Assert.Equal(Strings.Settings_EraseConfirmMessage, _shell.LastMessage);
         Assert.True(_shell.LastDestructive);
     }
@@ -440,9 +440,9 @@ public class BackupCoordinatorTests
     /// <summary>Only the erase calls; nothing else is used by the coordinator.</summary>
     private sealed class FakeOccasions(List<string> log) : IOccasionService
     {
-        public Task DeleteAllAsync()
+        public Task PurgeOccasionsAsync()
         {
-            log.Add("delete-all");
+            log.Add("purge-occasions");
             return Task.CompletedTask;
         }
 

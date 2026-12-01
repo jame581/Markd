@@ -94,21 +94,18 @@ namespace Markd.Core.Services
             Forget(occasion, milestones);
         }
 
-        public async Task DeleteAllAsync()
+        public async Task PurgeOccasionsAsync()
         {
-            var now = DateTime.UtcNow;
-            var occasions = await db.Occasions.Include(o => o.Milestones).ToListAsync();
-            var forgotten = new List<(Occasion, List<Milestone>)>();
-            foreach (var occasion in occasions)
+            // One transaction: a failure part way must not leave events without their milestones.
+            await using (var transaction = await db.Database.BeginTransactionAsync())
             {
-                var milestones = occasion.Milestones.ToList();
-                Tombstone(occasion, milestones, now);
-                forgotten.Add((occasion, milestones));
+                await db.Milestones.IgnoreQueryFilters().ExecuteDeleteAsync();
+                await db.Occasions.IgnoreQueryFilters().ExecuteDeleteAsync();
+                await db.Categories.IgnoreQueryFilters().Where(c => c.DeletedAt != null).ExecuteDeleteAsync();
+                await transaction.CommitAsync();
             }
 
-            await db.SaveChangesAsync();
-            foreach (var (occasion, milestones) in forgotten)
-                Forget(occasion, milestones);
+            DetachPurged(includeLiveCategories: false);
         }
 
         public async Task PurgeAllAsync()
@@ -122,10 +119,19 @@ namespace Markd.Core.Services
                 await transaction.CommitAsync();
             }
 
-            // ExecuteDelete bypasses the change tracker: detach everything it removed, or the app's long-lived context
-            // would keep serving (and could save back) rows that no longer exist.
+            DetachPurged(includeLiveCategories: true);
+        }
+
+        /// <summary>
+        /// ExecuteDelete bypasses the change tracker: detach everything it removed, or the app's long-lived context
+        /// would keep serving (and could save back) rows that no longer exist.
+        /// </summary>
+        private void DetachPurged(bool includeLiveCategories)
+        {
             foreach (var entry in db.ChangeTracker.Entries()
-                         .Where(e => e.Entity is Milestone or Occasion or Category).ToList())
+                         .Where(e => e.Entity is Milestone or Occasion
+                                     || (e.Entity is Category c && (includeLiveCategories || c.DeletedAt != null)))
+                         .ToList())
                 entry.State = EntityState.Detached;
         }
 

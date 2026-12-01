@@ -50,7 +50,7 @@ public sealed class BackupCoordinator(
             }
             else
             {
-                await occasions.DeleteAllAsync();
+                await occasions.PurgeOccasionsAsync();
             }
         }
         catch (Exception)

@@ -272,7 +272,7 @@ public static class OccasionDetailViewModelTests
             return Task.FromResult(CloneOccasion(restored));
         }
 
-        public Task DeleteAllAsync()
+        public Task PurgeOccasionsAsync()
         {
             _occasions.Clear();
             return Task.CompletedTask;

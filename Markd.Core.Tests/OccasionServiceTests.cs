@@ -109,7 +109,7 @@ public class OccasionServiceTests
     }
 
     [Fact]
-    public async Task DeleteAllAsync_RemovesOccasionsAndMilestones()
+    public async Task PurgeOccasionsAsync_RemovesOccasionsAndMilestones()
     {
         using var tuple = CreateService();
 
@@ -128,7 +128,7 @@ public class OccasionServiceTests
         await tuple.Context.Occasions.AddAsync(occasion);
         await tuple.Context.SaveChangesAsync();
 
-        await tuple.Service.DeleteAllAsync();
+        await tuple.Service.PurgeOccasionsAsync();
 
         Assert.Empty(await tuple.Service.GetAllAsync());
         Assert.Empty(tuple.Context.Milestones);

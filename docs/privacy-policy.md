@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-11-09
+Last updated: 2026-12-01
 
 This policy covers Markd (listed in the Microsoft Store as Markd Day Counter) on Windows and
 Android. The part about cloud sync applies to Markd 1.1 and later.
@@ -81,7 +81,13 @@ to any server.
 
 ## Deleting your data
 
-Erase all occasions in Settings removes every occasion and milestone from the device. Uninstalling
+Erase all occasions in Settings removes every occasion and milestone from the device. On a device
+that does not sync, Erase all removes them at once, and anything you delete on its own is removed
+the next time Markd starts. On a device that syncs, or that was disconnected but kept the cloud
+file, a deleted occasion, milestone or category is kept, content included, for up to a year, so the
+delete can reach your other devices. It is kept on the device and in the encrypted sync file, then
+removed. Erase all on a synced device removes everything from that device at once and turns sync
+off there, while the cloud file and your other devices keep their data. Uninstalling
 Markd from the Microsoft Store or from Android removes all of its data on that device, including
 categories and settings. The portable Windows zip keeps its data in a `com.janmesarc.markd` folder
 under `%LOCALAPPDATA%`; delete that folder to remove it. If you used sync, disconnect and choose to

@@ -85,20 +85,28 @@ public class SoftDeleteServiceTests
     }
 
     [Fact]
-    public async Task DeleteAll_tombstones_everything_and_does_not_block_a_new_pin()
+    public async Task PurgeOccasions_removes_occasions_milestones_and_tombstones_but_keeps_live_categories()
     {
-        var (occasions, _, db, conn) = Create();
+        var (occasions, categories, db, conn) = Create();
         using var _ = conn; using var __ = db;
-        var a = NewOccasion("a"); a.IsPinned = true;
-        await occasions.CreateAsync(a);
-        await occasions.CreateAsync(NewOccasion("b"));
+        var family = await categories.CreateAsync(new Category { Name = "Family" });
+        var gone = await categories.CreateAsync(new Category { Name = "Gone" });
+        await categories.DeleteAsync(gone.Id);
+        var a = NewOccasion("a"); a.IsPinned = true; a.CategoryId = family.Id;
+        a = await occasions.CreateAsync(a);
+        await occasions.AddMilestoneAsync(a.Id, 3, "three");
+        var deleted = await occasions.CreateAsync(NewOccasion("deleted"));
+        await occasions.DeleteAsync(deleted.Id);
+        await occasions.GetAllAsync();   // the app's long-lived context keeps listed rows tracked
 
-        await occasions.DeleteAllAsync();
+        await occasions.PurgeOccasionsAsync();
 
         Assert.Empty(await occasions.GetAllAsync());
-        Assert.Equal(2, await db.Occasions.IgnoreQueryFilters().CountAsync(o => o.DeletedAt != null));
+        Assert.Empty(db.Occasions.IgnoreQueryFilters());
+        Assert.Empty(db.Milestones.IgnoreQueryFilters());
+        Assert.Equal("Family", (await db.Categories.IgnoreQueryFilters().SingleAsync()).Name);
         var c = NewOccasion("c"); c.IsPinned = true;
-        await occasions.CreateAsync(c);   // the tombstoned pin is outside the unique pin index
+        await occasions.CreateAsync(c);   // nothing stale is left tracked to clash with the new pin
     }
 
     [Fact]

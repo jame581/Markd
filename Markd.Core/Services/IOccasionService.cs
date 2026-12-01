@@ -15,7 +15,13 @@ namespace Markd.Core.Services
         /// Used by undo; milestone Notified flags are preserved so alerts do not repeat.
         /// </summary>
         Task<Occasion> RestoreAsync(Occasion snapshot);
-        Task DeleteAllAsync();
+
+        /// <summary>
+        /// Hard-deletes every occasion and milestone, tombstones included, and every deleted category. Live categories
+        /// and settings stay. The erase of a device without sync state: no other device needs to learn of these
+        /// deletes, so nothing of the erased data is kept.
+        /// </summary>
+        Task PurgeOccasionsAsync();
 
         /// <summary>
         /// Hard-deletes every occasion, milestone and category, tombstones included, so nothing is left for a sync to

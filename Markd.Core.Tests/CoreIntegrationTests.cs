@@ -140,7 +140,7 @@ public class CoreIntegrationTests
     }
 
     [Fact]
-    public async Task DeleteAllAsync_RemovesOccasionsAndMilestones_WithSqlite()
+    public async Task PurgeOccasionsAsync_RemovesOccasionsAndMilestones_WithSqlite()
     {
         using var scope = CreateScope();
         var service = new OccasionService(scope.Context);
@@ -154,7 +154,7 @@ public class CoreIntegrationTests
 
         await service.AddMilestoneAsync(occasion.Id, 5, "5 days");
 
-        await service.DeleteAllAsync();
+        await service.PurgeOccasionsAsync();
 
         Assert.Empty(await service.GetAllAsync());
         Assert.Empty(scope.Context.Milestones);
@@ -263,7 +263,7 @@ public class CoreIntegrationTests
         await occasions.CreateAsync(new Occasion { Title = "Wedding", AnchorDate = DateTime.UtcNow.Date, CategoryId = category.Id });
         await occasions.GetAllAsync();
 
-        await occasions.DeleteAllAsync();
+        await occasions.PurgeOccasionsAsync();
 
         var importer = new ImportService(scope.Context);
         await importer.ApplyImportAsync(new ExportModel
