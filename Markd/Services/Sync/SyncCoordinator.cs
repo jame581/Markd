@@ -457,6 +457,7 @@ public sealed class SyncCoordinator(
             if (provider is null)
                 deleteRemote = false;
             var result = await Task.Run(() => session.Sync.DisconnectAsync(provider, deleteRemote));
+            LogPassphraseNotCleared(result);
             _isLinked = (await LoadStateAsync()).IsConnected;
             if (result.Outcome == SyncOutcome.Disconnected)
             {
@@ -507,6 +508,7 @@ public sealed class SyncCoordinator(
             var result = await Task.Run(() => session.Sync.ForgetLinkAsync());
             if (result.Outcome != SyncOutcome.Disconnected)
                 throw new InvalidOperationException($"Forgetting the sync link failed: {result.Outcome} {result.Detail}");
+            LogPassphraseNotCleared(result);
 
             _isLinked = false;
             _connecting = null;
@@ -602,6 +604,13 @@ public sealed class SyncCoordinator(
         var (result, abandoned) = await RunUnderGateAsync((sync, provider) => sync.ReplaceRemoteAsync(provider, passphrase));
         if (result is null || result.Outcome is SyncOutcome.Synced or SyncOutcome.NoChanges)
             return true;
+
+        // The cloud holds the replacement, but this device could not keep its passphrase: linked, and it asks for it.
+        if (!abandoned && IsPassphraseNotStored(result))
+        {
+            await ShowFeedbackAsync(Strings.Sync_StatusNeedsPassphrase, Strings.Sync_PassphraseNotStored);
+            return true;
+        }
 
         logger.LogWarning("Replacing the cloud data failed: {Outcome} {Detail}", result.Outcome, result.Detail);
         // An abandoned connect says the connect failed; otherwise the link stays and the replace is what failed.
@@ -866,6 +875,13 @@ public sealed class SyncCoordinator(
 
     private Task ShowFeedbackAsync(string title, string? detail = null) =>
         dispatcher.InvokeAsync(() => feedback.ShowAsync(title, detail));
+
+    /// <summary>The link is gone; a passphrase left in the store is forgotten at the next start (InitializeAsync).</summary>
+    private void LogPassphraseNotCleared(SyncResult result)
+    {
+        if (result is { Outcome: SyncOutcome.Disconnected, Detail: SyncResult.PassphraseNotClearedDetail })
+            logger.LogWarning("Disconnected, but the sync passphrase could not be cleared from this device");
+    }
 
     private static bool IsPassphraseNotStored(SyncResult result) =>
         result is { Outcome: SyncOutcome.Failed, Detail: SyncResult.PassphraseNotStoredDetail };

@@ -1123,6 +1123,63 @@ public class SyncCoordinatorTests
         Assert.Equal(FailureDetailFor(outcome), Assert.Single(_feedback.Details));
     }
 
+    [Fact]
+    public async Task ReplaceCloud_PassphraseNotStored_AsksForItWithTheHint()
+    {
+        var coordinator = await CreateLinkedAsync(lastAttempt: "RemoteUnreadable");
+        _sync.ReplaceResult = new SyncResult(SyncOutcome.Failed, Detail: SyncResult.PassphraseNotStoredDetail);
+        _prompt.Results.Enqueue(new PassphrasePromptResult("fresh", false));
+
+        await coordinator.ReplaceCloudAsync();
+
+        Assert.Equal(Strings.Sync_StatusNeedsPassphrase, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
+        Assert.Equal(SyncStatusKind.NeedsPassphrase, coordinator.Status.Kind);
+    }
+
+    [Fact]
+    public async Task Connect_ForgotIt_ReplacedButPassphraseNotStored_StaysLinkedAndAsksForIt()
+    {
+        var coordinator = Create();
+        _sync.ReplaceResult = new SyncResult(SyncOutcome.Failed, Detail: SyncResult.PassphraseNotStoredDetail);
+        _prompt.Results.Enqueue(new PassphrasePromptResult(null, true));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("fresh", false));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(Strings.Sync_StatusNeedsPassphrase, Assert.Single(_feedback.Titles));
+        Assert.Equal(Strings.Sync_PassphraseNotStored, Assert.Single(_feedback.Details));
+        Assert.True(coordinator.IsLinked);
+        Assert.Equal(SyncStatusKind.NeedsPassphrase, coordinator.Status.Kind);
+    }
+
+    [Fact]
+    public async Task Disconnect_PassphraseNotCleared_IsStillOffWithoutAFailure()
+    {
+        var coordinator = await CreateLinkedAsync();
+        _sync.UnlinkDetail = SyncResult.PassphraseNotClearedDetail;
+        _shell.Answers.Enqueue(true);
+        _shell.Answers.Enqueue(false);
+
+        await coordinator.DisconnectAsync();
+
+        Assert.Empty(_feedback.Titles);
+        Assert.False(coordinator.IsLinked);
+        Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
+    }
+
+    [Fact]
+    public async Task ForgetLinkForErase_PassphraseNotCleared_DoesNotThrow()
+    {
+        var coordinator = await CreateLinkedAsync();
+        _sync.UnlinkDetail = SyncResult.PassphraseNotClearedDetail;
+
+        await coordinator.ForgetLinkForEraseAsync();
+
+        Assert.False(coordinator.IsLinked);
+        Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
+    }
+
     // ---- Disconnect ----
 
     [Fact]
@@ -1265,6 +1322,8 @@ public class SyncCoordinatorTests
         public SyncResult ChangeResult { get; set; } = new(SyncOutcome.Synced);
         /// <summary>When set, the replace returns it and changes nothing.</summary>
         public SyncResult? ReplaceResult { get; set; }
+        /// <summary>The detail of a disconnect or forget, such as a passphrase that could not be cleared.</summary>
+        public string? UnlinkDetail { get; set; }
         public Queue<SyncResult> Results { get; } = new();
         public List<IReadOnlyCollection<ConflictResolution>?> SyncCalls { get; } = [];
         public int ForgetCalls { get; private set; }
@@ -1316,12 +1375,21 @@ public class SyncCoordinatorTests
         {
             ForgetCalls++;
             state.Value = new SyncState();
-            return Task.FromResult(new SyncResult(SyncOutcome.Disconnected));
+            return Task.FromResult(new SyncResult(SyncOutcome.Disconnected, Detail: UnlinkDetail));
         }
 
         public async Task<SyncResult> ReplaceRemoteAsync(ICloudSyncProvider provider, string newPassphrase, CancellationToken ct = default)
         {
             Log.Add($"replace:{newPassphrase}");
+            if (ReplaceResult is { Detail: SyncResult.PassphraseNotStoredDetail } notStored)
+            {
+                // Like the real one: the cloud took the new lineage, so the device is linked without the passphrase.
+                state.Value.ProviderId = provider.Id;
+                state.Value.AccountName = provider.AccountName;
+                state.Value.IsConnected = true;
+                state.Value.LastAttemptResult = nameof(SyncOutcome.Failed);
+                return notStored;
+            }
             if (ReplaceResult is { } failure)
                 return failure;
             await secrets.SetPassphraseAsync(newPassphrase);
@@ -1347,7 +1415,7 @@ public class SyncCoordinatorTests
                 state.Value = new SyncState();
             else
                 state.Value.IsConnected = false;
-            return Task.FromResult(new SyncResult(SyncOutcome.Disconnected));
+            return Task.FromResult(new SyncResult(SyncOutcome.Disconnected, Detail: UnlinkDetail));
         }
 
         /// <summary>Like the real one: stores the passphrase only when it opens the cloud file.</summary>

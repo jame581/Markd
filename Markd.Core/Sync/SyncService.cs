@@ -330,21 +330,35 @@ namespace Markd.Core.Sync
                     var bytes = await Task.Run(() => SyncSnapshotCodec.Encode(local, newPassphrase, options.KdfIterations), ct);
                     var revision = await provider.UploadAsync(bytes, info?.Revision, ct);
 
-                    await secrets.SetPassphraseAsync(newPassphrase);
+                    var stored = true;
+                    try
+                    {
+                        await secrets.SetPassphraseAsync(newPassphrase);
+                    }
+                    catch (Exception)
+                    {
+                        stored = false;
+                    }
+
                     var state = await store.LoadAsync();
                     var sameAccount = string.Equals(state.ProviderId, provider.Id, StringComparison.Ordinal)
                         && string.Equals(state.AccountName, provider.AccountName, StringComparison.Ordinal);
                     state.ProviderId = provider.Id;
                     state.AccountName = provider.AccountName;
                     state.AccountLabel = provider.AccountLabel ?? (sameAccount ? state.AccountLabel : null);
-                    state.RemoteRevision = revision;
+                    // The cloud now holds the new lineage, so the link follows it either way. Without the passphrase
+                    // stored, no revision is kept: the next sync downloads the file and asks for the passphrase instead
+                    // of uploading under whatever this device still has.
+                    state.RemoteRevision = stored ? revision : null;
                     state.LastSyncUtc = now;
                     state.LastResult = nameof(SyncOutcome.Synced);
                     state.IsConnected = true;
                     state.Epoch = local.SyncEpoch;
                     state.BaseSnapshotJson = ExportModelJson.Serialize(local, indented: false);
                     await store.SaveAsync(state);
-                    return new SyncResult(SyncOutcome.Synced);
+                    return stored
+                        ? new SyncResult(SyncOutcome.Synced)
+                        : new SyncResult(SyncOutcome.Failed, Detail: SyncResult.PassphraseNotStoredDetail);
                 }, ct);
                 await RecordAttemptAsync(replaceResult);
                 return replaceResult;
@@ -387,8 +401,7 @@ namespace Markd.Core.Sync
                         await store.SaveAsync(state);
                     }
 
-                    await secrets.SetPassphraseAsync(null);
-                    return new SyncResult(SyncOutcome.Disconnected);
+                    return await DisconnectedAfterClearingPassphraseAsync();
                 }, ct);
 
                 // The kept row would otherwise show the last sync attempt (say, Offline) next to a disconnected link.
@@ -449,13 +462,29 @@ namespace Markd.Core.Sync
                 return await RunAsync(async () =>
                 {
                     await store.ClearAsync();
-                    await secrets.SetPassphraseAsync(null);
-                    return new SyncResult(SyncOutcome.Disconnected);
+                    return await DisconnectedAfterClearingPassphraseAsync();
                 }, ct);
             }
             finally
             {
                 gate.Release();
+            }
+        }
+
+        /// <summary>
+        /// The link is already gone: a passphrase the store could not clear does not undo that, it is reported in the
+        /// detail and forgotten at the next start.
+        /// </summary>
+        private async Task<SyncResult> DisconnectedAfterClearingPassphraseAsync()
+        {
+            try
+            {
+                await secrets.SetPassphraseAsync(null);
+                return new SyncResult(SyncOutcome.Disconnected);
+            }
+            catch (Exception)
+            {
+                return new SyncResult(SyncOutcome.Disconnected, Detail: SyncResult.PassphraseNotClearedDetail);
             }
         }
 

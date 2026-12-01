@@ -16,11 +16,17 @@ namespace Markd.Core.Sync
     public sealed record SyncResult(SyncOutcome Outcome, IReadOnlyList<SyncConflict>? Conflicts = null, string? Detail = null)
     {
         /// <summary>
-        /// <see cref="Detail"/> of a <see cref="SyncOutcome.Failed"/> passphrase change whose upload succeeded but
+        /// <see cref="Detail"/> of a <see cref="SyncOutcome.Failed"/> passphrase change or replace whose upload succeeded but
         /// whose new passphrase could not be stored on this device: the cloud now uses the new passphrase, so the user
         /// has to enter it again.
         /// </summary>
         public const string PassphraseNotStoredDetail = "passphrase-not-stored";
+
+        /// <summary>
+        /// <see cref="Detail"/> of a <see cref="SyncOutcome.Disconnected"/> unlink whose passphrase could not be cleared
+        /// from this device. The link is gone all the same; the next start forgets the passphrase of an unlinked device.
+        /// </summary>
+        public const string PassphraseNotClearedDetail = "passphrase-not-cleared";
 
         /// <summary>
         /// True when the call wrote merged data into the local database, whatever its final outcome: an apply followed

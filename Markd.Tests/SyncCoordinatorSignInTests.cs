@@ -429,6 +429,20 @@ public class SyncCoordinatorSignInTests
     }
 
     [Fact]
+    public async Task Disconnect_PassphraseNotCleared_StillSignsOut()
+    {
+        var coordinator = await CreateLinkedAsync(signedIn: true);
+        _sync.UnlinkDetail = SyncResult.PassphraseNotClearedDetail;
+        _shell.Answers.Enqueue(true);
+        _shell.Answers.Enqueue(false);
+
+        await coordinator.DisconnectAsync();
+
+        Assert.Equal(["disconnect", "signout"], _order);
+        Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
+    }
+
+    [Fact]
     public async Task Disconnect_Cancelled_DoesNotSignOut()
     {
         var coordinator = await CreateLinkedAsync(signedIn: true);
