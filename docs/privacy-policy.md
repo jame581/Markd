@@ -46,17 +46,22 @@ passphrase, the cloud copy can no longer be read. Your data on your devices is n
 
 **Account details.** Markd reads the email address and account id of the account you sign in with
 (for Google through the openid and email scopes, for Microsoft through the User.Read permission).
-They are used only to show which account is connected and to recognise it again. They are kept in
-Markd's database on your device and are not sent anywhere else.
+They are used only to show which account is connected and to recognise it again. They are kept only
+on your device: in Markd's database, and with the sign-in data described below. They are not sent
+anywhere else.
 
-**Sign-in data.** On Windows, Markd keeps the Google refresh token and the Microsoft sign-in cache
+**Sign-in data.** On Windows, Markd keeps the Google refresh token, with the Google account id and
+email address, and the Microsoft sign-in cache, which includes the Microsoft account id and email address,
 in files that are encrypted for your Windows user (DPAPI) in Markd's data folder. On Android, Google
-sign-in is handled by Google Play services on your phone, and the Microsoft sign-in cache is kept
-by the Microsoft sign-in library inside Markd's private app storage. None of this is sent to the
-developer. There is no Markd server.
+sign-in is handled by Google Play services on your phone, and Markd keeps the Google account id and
+email address in its private app settings. The Microsoft sign-in cache, which includes the account id
+and email address, is kept by the Microsoft sign-in library inside Markd's private app storage. Neither
+is part of the Android device backup. None of this is sent to the developer. There is no Markd
+server.
 
 **Network.** Sync talks only to Google's or Microsoft's servers. On Android, Markd uses the
-network state permission to pause sync while the device is offline.
+network state permission to notice when the device is back online, so it can sync then, and to tell
+a lost connection apart from other sign-in errors.
 
 **Disconnecting.** Disconnecting removes the sign-in from that device and offers to delete the cloud
 file. A device that is still connected uploads its data again when it finds the cloud file gone, so
@@ -71,7 +76,8 @@ including the Limited Use requirements.
 - Accessed: the Markd file in your Drive app data folder, and your email address and account id.
 - Used: only to sync your occasions between your own devices and to show which account is connected.
 - Stored: the file stays in your Drive, encrypted with your passphrase. The email address and account
-  id stay in Markd's database on your device.
+  id stay on your device, in Markd's database and with its Google sign-in data (Markd's private app
+  settings on Android, an encrypted file on Windows).
 - Shared: not shared with anyone and not sold. Not used for advertising, profiling or for training
   AI models. No human at the developer reads it.
 
