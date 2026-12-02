@@ -954,6 +954,23 @@ public class SyncCoordinatorTests
     };
 
     [Fact]
+    public async Task Connect_FileDeletedWhileUnlocking_NewPassphraseLosesTheRace_SaysSo()
+    {
+        // The file was there, gone by the unlock (a new passphrase is chosen), then another device created one first.
+        var coordinator = Create();
+        _sync.UnlockResults.Enqueue(new SyncResult(SyncOutcome.NoCloudFile));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("old", false));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("new", false));
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.WrongPassphrase));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal([(PassphrasePromptKind.EnterExisting, false), (PassphrasePromptKind.CreateNew, false)], _prompt.Calls);
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
+        Assert.Equal(Strings.Sync_FailCreateRaceLost, Assert.Single(_feedback.Details));
+    }
+
+    [Fact]
     public async Task Connect_ExistingFile_FirstRunWrongPassphrase_KeepsTheWrongPassphraseMessage()
     {
         var coordinator = Create();
