@@ -34,6 +34,22 @@ jobs:
           fi
           echo "display=$display" >> "$GITHUB_OUTPUT"
           echo "code=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+      # A build without a cloud client id quietly leaves that sync provider out, so a release
+      # refuses to start until all three are set.
+      - name: Check cloud client secrets
+        env:
+          MARKD_GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_ID }}
+          MARKD_GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_SECRET }}
+          MARKD_MICROSOFT_CLIENT_ID: ${{ secrets.MARKD_MICROSOFT_CLIENT_ID }}
+        run: |
+          missing=0
+          for name in MARKD_GOOGLE_DESKTOP_CLIENT_ID MARKD_GOOGLE_DESKTOP_CLIENT_SECRET MARKD_MICROSOFT_CLIENT_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name is not set, so the release would ship without that sync provider."
+              missing=1
+            fi
+          done
+          exit $missing
 
   test:
     name: Tests
@@ -98,8 +114,8 @@ jobs:
           done
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/markd.keystore"
 
-      # Cloud client ids come from repository secrets and are never echoed. An empty value
-      # leaves that provider out of the build.
+      # Cloud client ids come from repository secrets and are never echoed. The version job has
+      # already checked that none is empty.
       - name: Write cloud client configuration
         shell: bash
         env:
@@ -158,8 +174,8 @@ jobs:
       - name: Install MAUI workloads
         run: dotnet workload install maui
 
-      # Cloud client ids come from repository secrets and are never echoed. An empty value
-      # leaves that provider out of the build.
+      # Cloud client ids come from repository secrets and are never echoed. The version job has
+      # already checked that none is empty.
       - name: Write cloud client configuration
         shell: bash
         env:
@@ -221,8 +237,8 @@ jobs:
             exit 1
           fi
 
-      # Cloud client ids come from repository secrets and are never echoed. An empty value
-      # leaves that provider out of the build.
+      # Cloud client ids come from repository secrets and are never echoed. The version job has
+      # already checked that none is empty.
       - name: Write cloud client configuration
         shell: bash
         env:
