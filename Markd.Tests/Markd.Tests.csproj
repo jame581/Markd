@@ -73,6 +73,7 @@
     <Compile Include="..\Markd\ViewModels\OccasionEdit.cs" Link="ViewModels\OccasionEdit.cs" />
     <Compile Include="..\Markd\Services\TimeZoneRealigner.cs" Link="Services\TimeZoneRealigner.cs" />
     <Compile Include="..\Markd\Localization\TrExtension.cs" Link="Localization\TrExtension.cs" />
+    <Compile Include="..\Markd\ViewModels\EmptyHomeFootnote.cs" Link="ViewModels\EmptyHomeFootnote.cs" />
   </ItemGroup>
 
 </Project>

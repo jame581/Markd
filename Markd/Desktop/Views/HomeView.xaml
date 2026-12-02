@@ -193,7 +193,7 @@
                     </VerticalStackLayout>
                     <Button Text="{loc:Tr Home_AddFirstDesktop}" Style="{StaticResource DeskPrimaryButton}" HeightRequest="40" FontSize="14"
                             HorizontalOptions="Center" Command="{Binding AddCommand}" />
-                    <Label Text="{loc:Tr Home_EmptyFootnoteDesktop}" FontSize="12.5" HorizontalTextAlignment="Center"
+                    <Label Text="{Binding EmptyFootnote}" FontSize="12.5" HorizontalTextAlignment="Center"
                            Style="{StaticResource TertiaryText}" />
                 </VerticalStackLayout>
             </Border>

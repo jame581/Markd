@@ -95,6 +95,7 @@
   <data name="Home_EmptyHint" xml:space="preserve"><value>Wählen Sie ein Datum, das zählt: einen ersten Tag, einen letzten Tag, einen Tag, auf den Sie hinfiebern. Markd behält die Zahl für Sie im Blick.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Ersten Anlass hinzufügen</value></data>
   <data name="Home_EmptyFootnote" xml:space="preserve"><value>Kein Markd-Konto. Keine Werbung. Ihre Anlässe bleiben auf diesem Smartphone, solange Sie die Synchronisierung nicht einschalten.</value></data>
+  <data name="Home_EmptyFootnoteNoSync" xml:space="preserve"><value>Kein Markd-Konto. Keine Werbung. Alles bleibt auf diesem Smartphone.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>Neuer Anlass</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>Über Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Meilensteine</value></data>
@@ -191,6 +192,7 @@
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Wählen Sie ein Datum, das zählt: einen ersten Tag, einen letzten Tag, einen Tag, auf den Sie warten. Markd zählt ab da.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Ersten Anlass erstellen</value></data>
   <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Kein Markd-Konto. Keine Werbung. Ihre Anlässe bleiben auf diesem PC, solange Sie die Synchronisierung nicht einschalten.</value></data>
+  <data name="Home_EmptyFootnoteDesktopNoSync" xml:space="preserve"><value>Kein Markd-Konto. Keine Werbung. Alles bleibt auf diesem PC.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>Alle Anlässe</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Darstellung, Benachrichtigungen und Ihre lokalen Daten</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Hinzufügen</value></data>

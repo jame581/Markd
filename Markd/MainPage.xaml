@@ -181,7 +181,7 @@
                            TextColor="{AppThemeBinding Light={StaticResource OnPrimaryLight}, Dark={StaticResource OnPrimaryDark}}" />
                 </HorizontalStackLayout>
             </Border>
-            <Label Text="{loc:Tr Home_EmptyFootnote}"
+            <Label Text="{Binding EmptyFootnote}"
                    Style="{StaticResource M3RowSub}"
                    Opacity="0.8"
                    HorizontalTextAlignment="Center" />
