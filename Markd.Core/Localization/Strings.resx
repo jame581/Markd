@@ -459,6 +459,7 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>The cloud already holds synced events. Enter the passphrase you chose on your other device.</value></data>
   <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Enter the new sync passphrase</value></data>
   <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>The passphrase was changed on another device. Enter the new one to keep syncing.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>This device needs the sync passphrase again. Enter the one you use on your other devices.</value></data>
   <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Change the sync passphrase</value></data>
   <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Your other devices will ask for the new passphrase on their next sync.</value></data>
   <data name="Sync_PassphraseField" xml:space="preserve"><value>Sync passphrase</value></data>

@@ -459,6 +459,7 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>Le cloud contient déjà des événements synchronisés. Saisissez la phrase secrète choisie sur votre autre appareil.</value></data>
   <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Saisissez la nouvelle phrase secrète de synchronisation</value></data>
   <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>La phrase secrète a été modifiée sur un autre appareil. Saisissez la nouvelle pour continuer la synchronisation.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>Cet appareil a de nouveau besoin de la phrase secrète de synchronisation. Saisissez celle que vous utilisez sur vos autres appareils.</value></data>
   <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Modifier la phrase secrète de synchronisation</value></data>
   <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Vos autres appareils demanderont la nouvelle phrase secrète à la prochaine synchronisation.</value></data>
   <data name="Sync_PassphraseField" xml:space="preserve"><value>Phrase secrète</value></data>

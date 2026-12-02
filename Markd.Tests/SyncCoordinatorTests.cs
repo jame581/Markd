@@ -1018,6 +1018,7 @@ public class SyncCoordinatorTests
     public async Task EnterPassphrase_UnlocksWithRetries_ThenSyncs()
     {
         var coordinator = await CreateLinkedAsync(lastAttempt: "WrongPassphrase");
+        _secrets.Value = "before the change";   // stored, but no longer opens the cloud file: changed elsewhere
         _sync.UnlockResults.Enqueue(new SyncResult(SyncOutcome.WrongPassphrase));
         _prompt.Results.Enqueue(new PassphrasePromptResult("old", false));
         _prompt.Results.Enqueue(new PassphrasePromptResult("changed", false));
@@ -1046,6 +1047,21 @@ public class SyncCoordinatorTests
     }
 
     [Fact]
+    public async Task EnterPassphrase_NothingStoredOnThisDevice_AsksForTheOneUsedElsewhere()
+    {
+        // A restored phone: linked, but the passphrase never came with the backup.
+        var coordinator = await CreateLinkedAsync(lastAttempt: "NeedsPassphrase");
+        _sync.UnlockResults.Enqueue(new SyncResult(SyncOutcome.WrongPassphrase));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("typo", false));
+        _prompt.Results.Enqueue(new PassphrasePromptResult("right", false));
+
+        await coordinator.EnterPassphraseAsync();
+
+        Assert.Equal([(PassphrasePromptKind.EnterMissing, false), (PassphrasePromptKind.EnterMissing, true)], _prompt.Calls);
+        Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);
+    }
+
+    [Fact]
     public async Task EnterPassphrase_ForgotIt_ReplacesTheCloudDataAfterTheConfirm()
     {
         var coordinator = await CreateLinkedAsync(lastAttempt: "NeedsPassphrase");
@@ -1054,7 +1070,7 @@ public class SyncCoordinatorTests
 
         await coordinator.EnterPassphraseAsync();
 
-        Assert.Equal([(PassphrasePromptKind.EnterChanged, false), (PassphrasePromptKind.CreateNew, false)], _prompt.Calls);
+        Assert.Equal([(PassphrasePromptKind.EnterMissing, false), (PassphrasePromptKind.CreateNew, false)], _prompt.Calls);
         Assert.True(Assert.Single(_shell.Calls).Destructive);
         Assert.Equal(["replace:fresh"], _sync.Log);
         Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);

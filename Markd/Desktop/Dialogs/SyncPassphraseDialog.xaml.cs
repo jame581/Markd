@@ -26,12 +26,14 @@ public partial class SyncPassphraseDialog : ContentView
             PassphrasePromptKind.CreateNew => (Strings.Sync_PassphraseCreateTitle, Strings.Sync_PassphraseCreateMessage),
             PassphrasePromptKind.EnterExisting => (Strings.Sync_PassphraseEnterTitle, Strings.Sync_PassphraseEnterMessage),
             PassphrasePromptKind.EnterChanged => (Strings.Sync_PassphraseChangedTitle, Strings.Sync_PassphraseChangedMessage),
+            PassphrasePromptKind.EnterMissing => (Strings.Sync_PassphraseEnterTitle, Strings.Sync_PassphraseMissingMessage),
             _ => (Strings.Sync_PassphraseChangeTitle, Strings.Sync_PassphraseChangeMessage),
         };
 
         RepeatPanel.IsVisible = _choosing;
         WarningLabel.IsVisible = _choosing;
-        ForgotButton.IsVisible = kind is PassphrasePromptKind.EnterExisting or PassphrasePromptKind.EnterChanged;
+        ForgotButton.IsVisible = kind is PassphrasePromptKind.EnterExisting or PassphrasePromptKind.EnterChanged
+            or PassphrasePromptKind.EnterMissing;
 
         if (previousAttemptFailed)
             ShowError(Strings.Sync_FailWrongPassphrase);

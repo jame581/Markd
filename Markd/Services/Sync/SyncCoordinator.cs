@@ -270,7 +270,8 @@ public sealed class SyncCoordinator(
     }
 
     /// <summary>
-    /// For a passphrase changed on another device: asks for it until it opens the cloud file, then syncs. A device
+    /// For a passphrase changed on another device, or none stored on this one (a restored phone): asks for it until it
+    /// opens the cloud file, then syncs. A device
     /// that is signed out (a restored database brings the link without the sign-in) cannot prove a passphrase, so it
     /// goes to <see cref="SignInAgainAsync"/> instead, before asking or when the cloud refuses the sign-in. Never throws.
     /// </summary>
@@ -287,7 +288,8 @@ public sealed class SyncCoordinator(
                 return;
             }
 
-            switch (await UnlockWithPromptAsync(provider, PassphrasePromptKind.EnterChanged))
+            var kind = await secrets.GetPassphraseAsync() is null ? PassphrasePromptKind.EnterMissing : PassphrasePromptKind.EnterChanged;
+            switch (await UnlockWithPromptAsync(provider, kind))
             {
                 case UnlockResult.ForgotIt:
                     await ReplaceCloudCoreAsync(null);

@@ -459,6 +459,7 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>V cloudu už jsou synchronizované události. Zadejte heslo, které jste zvolili na druhém zařízení.</value></data>
   <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Zadejte nové heslo synchronizace</value></data>
   <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>Heslo bylo změněno na jiném zařízení. Zadejte nové, aby synchronizace pokračovala.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>Toto zařízení potřebuje heslo synchronizace znovu. Zadejte to, které používáte na ostatních zařízeních.</value></data>
   <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Změna hesla synchronizace</value></data>
   <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Ostatní zařízení si o nové heslo řeknou při další synchronizaci.</value></data>
   <data name="Sync_PassphraseField" xml:space="preserve"><value>Heslo synchronizace</value></data>

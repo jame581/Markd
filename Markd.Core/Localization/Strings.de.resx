@@ -459,6 +459,7 @@ Entwickelt mit .NET MAUI, EF Core mit SQLite, CommunityToolkit.Mvvm, CommunityTo
   <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>In der Cloud liegen bereits synchronisierte Anlässe. Geben Sie die Passphrase ein, die Sie auf Ihrem anderen Gerät gewählt haben.</value></data>
   <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Neue Synchronisierungs-Passphrase eingeben</value></data>
   <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>Die Passphrase wurde auf einem anderen Gerät geändert. Geben Sie die neue ein, um weiter zu synchronisieren.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>Dieses Gerät benötigt die Synchronisierungs-Passphrase erneut. Geben Sie die ein, die Sie auf Ihren anderen Geräten verwenden.</value></data>
   <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Synchronisierungs-Passphrase ändern</value></data>
   <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Ihre anderen Geräte fragen bei der nächsten Synchronisierung nach der neuen Passphrase.</value></data>
   <data name="Sync_PassphraseField" xml:space="preserve"><value>Synchronisierungs-Passphrase</value></data>
