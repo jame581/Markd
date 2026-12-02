@@ -15,6 +15,10 @@ namespace Markd.Core.Data
         public static int Run(MarkdDbContext db, TimeZoneInfo? zone = null)
         {
             zone ??= TimeZoneInfo.Local;
+
+            // One transaction around the read and the write (SQLite takes the write lock at its start), so nothing
+            // another context commits in between is overwritten with a stale day's midnight.
+            using var transaction = db.Database.BeginTransaction();
             var changed = new List<Occasion>();
             foreach (var occasion in db.Occasions.IgnoreQueryFilters().Where(o => o.AnchorDay != null).ToList())
             {
@@ -26,7 +30,7 @@ namespace Markd.Core.Data
             }
 
             if (changed.Count == 0)
-                return 0;
+                return 0;   // the transaction rolls back: nothing was written
 
             // A derived value, not an edit: UpdatedAt stays, and sync carries the day, not the instant, so no other
             // device sees a change.
@@ -35,6 +39,7 @@ namespace Markd.Core.Data
             try
             {
                 db.SaveChanges();
+                transaction.Commit();
             }
             finally
             {
