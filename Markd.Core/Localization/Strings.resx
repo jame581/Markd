@@ -94,7 +94,7 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Nothing marked yet</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Pick a date that matters (a first day, a last day, a day you're counting toward) and Markd keeps the number for you.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Add your first occasion</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>No account. No ads. Everything stays on this phone.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>No Markd account. No ads. Your occasions stay on this phone unless you turn on sync.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>New occasion</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>About Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Milestones</value></data>
@@ -190,7 +190,7 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>More icons</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Pick a date that matters: a first day, a last day, a day you're waiting for. Markd counts from there.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Create your first occasion</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>No account. No ads. Everything stays on this PC.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>No Markd account. No ads. Your occasions stay on this PC unless you turn on sync.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>All occasions</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Appearance, notifications and your local data</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Add</value></data>

@@ -94,7 +94,7 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Zatím nic není označeno</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Vyberte datum, na kterém záleží: první den, poslední den, den, ke kterému se blížíte. Markd za vás počítá dny.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Přidat první událost</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Žádný účet. Žádné reklamy. Vše zůstává v tomto telefonu.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vaše události zůstávají v tomto telefonu, dokud nezapnete synchronizaci.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>Nová událost</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>O aplikaci Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Milníky</value></data>
@@ -190,7 +190,7 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>Další ikony</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Vyberte datum, na kterém záleží: první den, poslední den, den, na který čekáte. Markd od něj počítá.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Vytvořit první událost</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Žádný účet. Žádné reklamy. Vše zůstává v tomto počítači.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vaše události zůstávají v tomto počítači, dokud nezapnete synchronizaci.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>Všechny události</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Vzhled, oznámení a vaše místní data</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Přidat</value></data>

@@ -94,7 +94,7 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Rien de marqué pour l'instant</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Choisissez une date qui compte (un premier jour, un dernier jour, un jour que vous attendez) et Markd tient le compte pour vous.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Ajouter votre premier événement</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Aucun compte. Aucune publicité. Tout reste sur ce téléphone.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Vos événements restent sur ce téléphone, sauf si vous activez la synchronisation.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>Nouvel événement</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>À propos de Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Étapes</value></data>
@@ -190,7 +190,7 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>Plus d'icônes</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Choisissez une date qui compte : un premier jour, un dernier jour, un jour que vous attendez. Markd compte à partir de là.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Créer votre premier événement</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Aucun compte. Aucune publicité. Tout reste sur ce PC.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Vos événements restent sur ce PC, sauf si vous activez la synchronisation.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>Tous les événements</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Apparence, notifications et données locales</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Ajouter</value></data>
