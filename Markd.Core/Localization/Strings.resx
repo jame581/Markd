@@ -434,6 +434,7 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Couldn't disconnect. Try again.</value></data>
   <data name="Sync_FailOffline" xml:space="preserve"><value>Couldn't reach the cloud. Check the connection and try again.</value></data>
   <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>The sync passphrase doesn't open the cloud data.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Another device has just set up sync with its own passphrase. Connect again and enter that one.</value></data>
   <data name="Sync_SignInWaiting" xml:space="preserve"><value>Waiting for sign-in in your browser…</value></data>
   <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>Signing in didn't work. Check your connection and try again.</value></data>
   <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd needs permission to keep its own data in your cloud storage. Sign in again and allow it.</value></data>

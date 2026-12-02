@@ -434,6 +434,7 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Odpojení se nepodařilo. Zkuste to znovu.</value></data>
   <data name="Sync_FailOffline" xml:space="preserve"><value>Cloud není dostupný. Zkontrolujte připojení a zkuste to znovu.</value></data>
   <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>Heslo synchronizace data v cloudu neotevře.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Jiné zařízení právě nastavilo synchronizaci s vlastním heslem. Připojte se znovu a zadejte to heslo.</value></data>
   <data name="Sync_SignInWaiting" xml:space="preserve"><value>Čekání na přihlášení v prohlížeči…</value></data>
   <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>Přihlášení se nepodařilo. Zkontrolujte připojení a zkuste to znovu.</value></data>
   <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd potřebuje oprávnění ukládat svá data do vašeho cloudového úložiště. Přihlaste se znovu a povolte ho.</value></data>

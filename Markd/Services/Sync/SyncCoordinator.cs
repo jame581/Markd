@@ -53,6 +53,12 @@ public sealed class SyncCoordinator(
     // The provider a connect is linking to, until the device is linked or the connect is abandoned.
     private volatile ICloudSyncProvider? _connecting;
 
+    /// <summary>
+    /// The connect in progress chose a new passphrase (no cloud file yet). If its first run then finds a file the
+    /// passphrase does not open, another device created that file first.
+    /// </summary>
+    private volatile bool _connectChoseNewPassphrase;
+
     /// <summary>An interactive sign-in still running after this long counts as cancelled.</summary>
     internal TimeSpan SignInTimeout { get; set; } = TimeSpan.FromMinutes(5);
 
@@ -168,6 +174,7 @@ public sealed class SyncCoordinator(
         }
 
         var auth = catalog.AuthFor(providerId);
+        _connectChoseNewPassphrase = false;
         try
         {
             var signedIn = false;
@@ -211,6 +218,7 @@ public sealed class SyncCoordinator(
                 }
 
                 await secrets.SetPassphraseAsync(created);
+                _connectChoseNewPassphrase = true;
             }
             else
             {
@@ -674,6 +682,7 @@ public sealed class SyncCoordinator(
                     if ((await PromptAsync(PassphrasePromptKind.CreateNew, false)).Passphrase is not { } created)
                         return UnlockResult.Cancelled;
                     await secrets.SetPassphraseAsync(created);
+                    _connectChoseNewPassphrase = true;
                     return UnlockResult.Unlocked;
                 case SyncOutcome.WrongPassphrase:
                     failed = true;
@@ -970,7 +979,12 @@ public sealed class SyncCoordinator(
     {
         var result = await RunUnderGateAsync(operation);
         if (result is { Abandoned: true, Result: { } failed })
-            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(failed.Outcome));
+        {
+            var detail = failed.Outcome == SyncOutcome.WrongPassphrase && _connectChoseNewPassphrase
+                ? Strings.Sync_FailCreateRaceLost
+                : FailureDetail(failed.Outcome);
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, detail);
+        }
         return result.Result;
     }
 

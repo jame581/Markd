@@ -927,9 +927,23 @@ public class SyncCoordinatorTests
         { SyncOutcome.RemoteUnreadable, Strings.Sync_StatusUnreadable },
         { SyncOutcome.RemoteTooNew, Strings.Sync_StatusUpdateApp },
         { SyncOutcome.AuthExpired, Strings.Sync_StatusSignInAgain },
-        { SyncOutcome.WrongPassphrase, Strings.Sync_FailWrongPassphrase },
+        // A new passphrase that does not open the cloud file: another device created it first.
+        { SyncOutcome.WrongPassphrase, Strings.Sync_FailCreateRaceLost },
         { SyncOutcome.Failed, Strings.Backup_UnexpectedError },
     };
+
+    [Fact]
+    public async Task Connect_ExistingFile_FirstRunWrongPassphrase_KeepsTheWrongPassphraseMessage()
+    {
+        var coordinator = Create();
+        _prompt.Results.Enqueue(new PassphrasePromptResult("right", false));
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.WrongPassphrase));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
+        Assert.Equal(Strings.Sync_FailWrongPassphrase, Assert.Single(_feedback.Details));
+    }
 
     [Theory]
     [MemberData(nameof(FailedFirstRuns))]

@@ -434,6 +434,7 @@ Entwickelt mit .NET MAUI, EF Core mit SQLite, CommunityToolkit.Mvvm, CommunityTo
   <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Trennen fehlgeschlagen. Bitte versuchen Sie es erneut.</value></data>
   <data name="Sync_FailOffline" xml:space="preserve"><value>Die Cloud ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
   <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>Die Synchronisierungs-Passphrase öffnet die Cloud-Daten nicht.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Ein anderes Gerät hat gerade die Synchronisierung mit seiner eigenen Passphrase eingerichtet. Verbinden Sie sich erneut und geben Sie diese ein.</value></data>
   <data name="Sync_SignInWaiting" xml:space="preserve"><value>Warten auf die Anmeldung im Browser…</value></data>
   <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>Die Anmeldung hat nicht funktioniert. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
   <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd benötigt die Berechtigung, eigene Daten in Ihrem Cloud-Speicher abzulegen. Melden Sie sich erneut an und erlauben Sie es.</value></data>
