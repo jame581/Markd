@@ -348,6 +348,10 @@ public sealed class SyncCoordinator(
             if (string.Equals(account.Id, state.AccountName, StringComparison.Ordinal))
             {
                 await SyncNowAsync(SyncTrigger.Manual);
+                // Signed in, but this device has no passphrase that opens the file (a restored phone): ask now rather
+                // than leave the user to tap "Enter passphrase" next.
+                if (Status.Kind == SyncStatusKind.NeedsPassphrase)
+                    await EnterPassphraseAsync();
                 return;
             }
 

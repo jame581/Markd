@@ -338,6 +338,23 @@ public class SyncCoordinatorSignInTests
     }
 
     [Fact]
+    public async Task SignInAgain_SameAccount_ThatThenNeedsThePassphrase_AsksForItAtOnce()
+    {
+        // A restored device: the sign-in comes back, but its passphrase did not.
+        var coordinator = await CreateLinkedAsync(signedIn: false, lastAttempt: "AuthExpired");
+        _secrets.Value = null;
+        _auth.OnSignIn = Returns("A", "a@x.com");
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsPassphrase));
+        _prompt.Results.Enqueue(Typed("pw-a"));
+
+        await coordinator.SignInAgainAsync();
+
+        Assert.Equal([(PassphrasePromptKind.EnterMissing, false)], _prompt.Calls);
+        Assert.Equal(["sync", "unlock:pw-a", "sync"], _sync.Log);
+        Assert.Equal(SyncStatusKind.Idle, coordinator.Status.Kind);
+    }
+
+    [Fact]
     public async Task SignInAgain_Cancelled_KeepsTheLink()
     {
         var coordinator = await CreateLinkedAsync(signedIn: false, lastAttempt: "AuthExpired");
