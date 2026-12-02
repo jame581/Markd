@@ -23,8 +23,8 @@ public class ConflictListViewModelTests
     {
         using var _ = new CultureScope("en-GB");
 
-        Assert.Equal("1 item changed on both devices", Create(OccasionConflictOf("a", "b")).HeaderText);
-        Assert.Equal("2 items changed on both devices",
+        Assert.Equal("1 occasion or category changed on both devices", Create(OccasionConflictOf("a", "b")).HeaderText);
+        Assert.Equal("2 occasions or categories changed on both devices",
             Create(OccasionConflictOf("a", "b"), new CategoryConflict(Guid.NewGuid(), new CategoryDto { Name = "c" }, null, Now, Now)).HeaderText);
     }
 
