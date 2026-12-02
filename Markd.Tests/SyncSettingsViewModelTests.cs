@@ -200,6 +200,20 @@ public class SyncSettingsViewModelTests
     }
 
     [Fact]
+    public void TheUnsyncedFootnote_OffersSyncOnlyWhenThereIsAProvider()
+    {
+        var withSync = Create(null, Folder).Vm;
+        Assert.True(withSync.IsOffWithSyncAvailable);
+        Assert.False(withSync.IsUnavailable);
+
+        var withoutSync = Create(null).Vm;
+        Assert.False(withoutSync.IsOffWithSyncAvailable);
+        Assert.True(withoutSync.IsUnavailable);
+
+        Assert.False(Create(S(SyncStatusKind.Idle), Folder).Vm.IsOffWithSyncAvailable);
+    }
+
+    [Fact]
     public void LanguageChange_RerendersTheStatusText()
     {
         using var en = new CultureScope("en-GB");

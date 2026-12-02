@@ -45,6 +45,12 @@ public sealed class SyncSettingsViewModel : ViewModelBase
 
     public bool IsConnected => !IsOff;
 
+    /// <summary>Not syncing, and this build and device can: the footnote suggests turning sync on.</summary>
+    public bool IsOffWithSyncAvailable => IsOff && IsVisible;
+
+    /// <summary>No provider on this build or device: the footnote only suggests exporting.</summary>
+    public bool IsUnavailable => !IsVisible;
+
     public bool NeedsAttention => _sync.Status.Kind is SyncStatusKind.Conflicts or SyncStatusKind.NeedsPassphrase
         or SyncStatusKind.SignInAgain or SyncStatusKind.UpdateApp or SyncStatusKind.Unreadable
         or SyncStatusKind.ProviderUnavailable;

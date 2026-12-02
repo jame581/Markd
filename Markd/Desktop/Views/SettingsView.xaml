@@ -229,7 +229,9 @@
                                     Padding="13,0" Command="{Binding EraseAllCommand}" />
                         </Grid>
                     </Border>
-                    <Label Text="{loc:Tr Settings_DataFootnoteDesktop}" IsVisible="{Binding Sync.IsOff}"
+                    <Label Text="{loc:Tr Settings_DataFootnoteDesktop}" IsVisible="{Binding Sync.IsOffWithSyncAvailable}"
+                           FontSize="12.5" LineHeight="1.35" Margin="2,2,0,0" Style="{StaticResource SecondaryText}" />
+                    <Label Text="{loc:Tr Settings_DataFootnoteDesktopNoSync}" IsVisible="{Binding Sync.IsUnavailable}"
                            FontSize="12.5" LineHeight="1.35" Margin="2,2,0,0" Style="{StaticResource SecondaryText}" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
