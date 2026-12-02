@@ -449,7 +449,7 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Sync_ChangePassphrase" xml:space="preserve"><value>Modifier la phrase secrète de synchronisation</value></data>
   <data name="Sync_DisconnectDevice" xml:space="preserve"><value>Déconnecter cet appareil</value></data>
   <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>Remplacer les données du cloud par cet appareil</value></data>
-  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>La synchronisation est en pause jusqu'à votre choix. La version d'un appareil détermine le contenu de l'événement, mais un épinglage ou un changement de catégorie fait séparément sur l'autre appareil est conservé.</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>La synchronisation est en pause jusqu'à votre choix. La version choisie détermine le contenu, mais un épinglage ou un changement de catégorie fait séparément sur l'autre appareil est conservé.</value></data>
   <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>Tout depuis cet appareil</value></data>
   <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>Tout depuis l'autre appareil</value></data>
   <data name="Sync_AllNewest" xml:space="preserve"><value>Toujours la plus récente</value></data>

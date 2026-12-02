@@ -449,7 +449,7 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Sync_ChangePassphrase" xml:space="preserve"><value>Změnit heslo synchronizace</value></data>
   <data name="Sync_DisconnectDevice" xml:space="preserve"><value>Odpojit toto zařízení</value></data>
   <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>Nahradit data v cloudu tímto zařízením</value></data>
-  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>Synchronizace čeká na vaši volbu. Verze zvoleného zařízení rozhodne o obsahu události, připnutí nebo změna kategorie provedená zvlášť na druhém zařízení se ale zachová.</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>Synchronizace čeká na vaši volbu. O obsahu rozhodne verze, kterou zvolíte, připnutí nebo změna kategorie provedená zvlášť na druhém zařízení se ale zachová.</value></data>
   <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>Vše z tohoto zařízení</value></data>
   <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>Vše z druhého zařízení</value></data>
   <data name="Sync_AllNewest" xml:space="preserve"><value>Vždy novější</value></data>
