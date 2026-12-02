@@ -31,7 +31,7 @@
 		<ApplicationId>com.janmesarc.markd</ApplicationId>
 
 		<!-- Versions: a release tag must be v + ApplicationDisplayVersion. CI sets ApplicationVersion to the run number. -->
-		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
 		<!-- Unpackaged by default, which is what the GitHub release zip ships. The Store needs a
