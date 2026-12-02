@@ -50,6 +50,18 @@ public sealed class DeskButton : HoverSurface
     private readonly Label _label = new() { VerticalOptions = LayoutOptions.Center, FontFamily = "FigtreeSemiBold", FontSize = 13, LineBreakMode = LineBreakMode.NoWrap };
     private readonly HorizontalStackLayout _iconAndLabel = new() { Spacing = 8, VerticalOptions = LayoutOptions.Center };
 
+    /// <summary>
+    /// The platform view is a panel, which UI Automation reports as a Pane: screen readers announce it as a button
+    /// instead. The look is unchanged.
+    /// </summary>
+    protected override void OnHandlerChanged()
+    {
+        base.OnHandlerChanged();
+        if (Handler?.PlatformView is Microsoft.UI.Xaml.UIElement element)
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationControlType(
+                element, Microsoft.UI.Xaml.Automation.Peers.AutomationControlType.Button);
+    }
+
     public DeskButton()
     {
         HeightRequest = 36;
