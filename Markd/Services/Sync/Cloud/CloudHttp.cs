@@ -35,6 +35,11 @@ internal static class CloudHttp
             // HttpClient's own timeout, not the caller.
             throw new SyncOfflineException(null, ex);
         }
+        catch (Exception ex) when (IsTransportFailure(ex) && ct.IsCancellationRequested)
+        {
+            // AndroidMessageHandler can report the caller's cancellation as a WebException.
+            throw new OperationCanceledException(null, ex, ct);
+        }
         catch (Exception ex) when (IsTransportFailure(ex))
         {
             throw new SyncOfflineException(null, ex);
@@ -45,6 +50,7 @@ internal static class CloudHttp
     /// A request that never reached the server or got no answer. SocketsHttpHandler reports that as
     /// <see cref="HttpRequestException"/>; Android's default AndroidMessageHandler as <see cref="WebException"/> (for
     /// example NameResolutionFailure wrapping Java's UnknownHostException when the device is offline).
+    /// A failure after the caller cancelled is that cancellation, not offline.
     /// </summary>
     public static bool IsTransportFailure(Exception ex) => ex is HttpRequestException or WebException;
 

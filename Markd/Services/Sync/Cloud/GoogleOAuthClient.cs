@@ -162,6 +162,11 @@ public sealed class GoogleOAuthClient(HttpClient http, string clientId, string? 
             // HttpClient's own timeout, not the caller.
             throw new SyncOfflineException(null, ex);
         }
+        catch (Exception ex) when (CloudHttp.IsTransportFailure(ex) && ct.IsCancellationRequested)
+        {
+            // AndroidMessageHandler can report the caller's cancellation as a WebException.
+            throw new OperationCanceledException(null, ex, ct);
+        }
         catch (Exception ex) when (CloudHttp.IsTransportFailure(ex))
         {
             throw new SyncOfflineException(null, ex);

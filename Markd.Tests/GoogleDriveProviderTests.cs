@@ -418,6 +418,23 @@ public class GoogleDriveProviderTests
     }
 
     [Fact]
+    public async Task AndroidHandlerFailureAfterTheCallerCancelled_IsACancellation()
+    {
+        // AndroidMessageHandler can report the caller's cancellation as a WebException.
+        using var cts = new CancellationTokenSource();
+        var (provider, http, _) = Create();
+        http.Respond((_, _) =>
+        {
+            cts.Cancel();
+            throw new WebException("Socket closed", WebExceptionStatus.RequestCanceled);
+        });
+
+        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(() => provider.GetInfoAsync(cts.Token));
+
+        Assert.IsNotType<SyncOfflineException>(ex);
+    }
+
+    [Fact]
     public async Task HttpClientTimeout_MapsToOffline()
     {
         var (provider, http, _) = Create();

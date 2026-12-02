@@ -235,4 +235,20 @@ public class GoogleOAuthClientTests
 
         Assert.IsNotType<SyncOfflineException>(ex);
     }
+
+    [Fact]
+    public async Task CallerCancellation_ReportedAsWebException_IsNotOffline()
+    {
+        // AndroidMessageHandler can report the caller's cancellation as a WebException.
+        using var cts = new CancellationTokenSource();
+        var (client, _) = Create(async (_, _) =>
+        {
+            await cts.CancelAsync();
+            throw new WebException("Socket closed", WebExceptionStatus.RequestCanceled);
+        });
+
+        var ex = await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.GetAccountAsync("at", cts.Token));
+
+        Assert.IsNotType<SyncOfflineException>(ex);
+    }
 }
