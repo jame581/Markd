@@ -140,7 +140,7 @@ namespace Markd
 
             var app = builder.Build();
             app.Services.InitializeMarkdDatabase();
-            // The zone startup just aligned every occasion to, so a resume can tell when it changed.
+            // The zone startup just aligned every occasion to, so a resume or the minute check can tell when it changed.
             app.Services.GetRequiredService<TimeZoneRealigner>().Start();
 
             return app;

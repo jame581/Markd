@@ -9,6 +9,7 @@ using Markd.ViewModels;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Time.Testing;
 using Xunit;
 
 namespace Markd.Tests;
@@ -59,12 +60,12 @@ public class TimeZoneRealignerTests
         });
         try
         {
-            Assert.False(await realigner.OnResumedAsync());   // same zone: nothing to do
+            Assert.False(await realigner.CheckAsync());   // same zone: nothing to do
             Assert.Empty(recipient.Messages);
 
             zone = Utc(-10);
-            Assert.True(await realigner.OnResumedAsync());
-            Assert.False(await realigner.OnResumedAsync());   // handled once
+            Assert.True(await realigner.CheckAsync());
+            Assert.False(await realigner.CheckAsync());   // handled once
 
             var message = Assert.Single(recipient.Messages);
             Assert.Same(realigner, message.Source);
@@ -78,6 +79,50 @@ public class TimeZoneRealignerTests
         {
             WeakReferenceMessenger.Default.UnregisterAll(recipient);
         }
+    }
+
+    [Fact]
+    public async Task In_the_foreground_the_zone_is_checked_once_a_minute_and_a_change_is_realigned()
+    {
+        using var connection = new SqliteConnection("Data Source=:memory:");
+        connection.Open();
+        var services = new ServiceCollection()
+            .AddDbContext<MarkdDbContext>(o => o.UseSqlite(connection))
+            .BuildServiceProvider();
+        var root = services.GetRequiredService<MarkdDbContext>();
+        root.Database.EnsureCreated();
+        var budapest = Utc(1);
+        var day = new DateOnly(2026, 12, 1);
+        await new OccasionService(root, budapest).CreateAsync(
+            new Occasion { Title = "trip", AnchorDate = OccasionDates.LocalMidnightUtc(day, budapest) });
+
+        var time = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
+        var zone = budapest;
+        var reads = 0;
+        var realigner = new TimeZoneRealigner(services, new InlineDispatcher(), new SyncGate(), () =>
+        {
+            reads++;
+            return zone;
+        }, time);
+        realigner.Start();
+        Assert.Equal(1, reads);
+
+        time.Advance(TimeSpan.FromSeconds(59));
+        Assert.Equal(1, reads);   // not every second
+
+        time.Advance(TimeSpan.FromSeconds(1));
+        Assert.False(await realigner.LastCheck!);   // same zone
+        Assert.Equal(2, reads);
+
+        zone = Utc(-10);
+        time.Advance(TimeSpan.FromMinutes(1));
+        Assert.True(await realigner.LastCheck!);
+        var stored = await root.Occasions.AsNoTracking().SingleAsync(TestContext.Current.CancellationToken);
+        Assert.Equal(day, OccasionDates.ToLocalDay(stored.AnchorDate, zone));
+
+        realigner.Stop();
+        time.Advance(TimeSpan.FromMinutes(5));
+        Assert.Equal(3, reads);
     }
 
     [Fact]
@@ -107,7 +152,7 @@ public class TimeZoneRealignerTests
         zone = Utc(-10);
 
         await gate.WaitAsync(TestContext.Current.CancellationToken);   // a sync is running
-        var resumed = realigner.OnResumedAsync();
+        var resumed = realigner.CheckAsync();
         await Task.Delay(100, TestContext.Current.CancellationToken);
 
         Assert.False(resumed.IsCompleted);

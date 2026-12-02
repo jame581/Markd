@@ -38,7 +38,12 @@ namespace Markd
 #endif
             window.Resumed += OnWindowResumed;
             // An edit still inside the sync debounce is sent now: the app may not come back (or not soon).
-            window.Stopped += (_, _) => FlushSync();
+            window.Stopped += (_, _) =>
+            {
+                FlushSync();
+                // The once-a-minute time zone check pauses in the background; a resume checks at once.
+                _services.GetRequiredService<TimeZoneRealigner>().Stop();
+            };
             window.Deactivated += (_, _) => FlushSync();
             window.Destroying += (_, _) =>
             {
@@ -132,7 +137,9 @@ namespace Markd
             try
             {
                 // First: the milestone check and the sync below count days in the zone the device is in now.
-                await _services.GetRequiredService<TimeZoneRealigner>().OnResumedAsync();
+                var realigner = _services.GetRequiredService<TimeZoneRealigner>();
+                await realigner.CheckAsync();
+                realigner.Start();
             }
             catch (Exception ex)
             {
