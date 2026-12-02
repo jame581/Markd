@@ -283,7 +283,13 @@ public sealed class SyncCoordinator(
     /// that is signed out (a restored database brings the link without the sign-in) cannot prove a passphrase, so it
     /// goes to <see cref="SignInAgainAsync"/> instead, before asking or when the cloud refuses the sign-in. Never throws.
     /// </summary>
-    public async Task EnterPassphraseAsync()
+    public Task EnterPassphraseAsync() => EnterPassphraseCoreAsync(allowSignIn: true);
+
+    /// <param name="allowSignIn">
+    /// False when opened right after a sign-in (<see cref="SignInAgainAsync"/>): a refused sign-in then only says so,
+    /// instead of signing in and prompting again in a loop.
+    /// </param>
+    private async Task EnterPassphraseCoreAsync(bool allowSignIn)
     {
         try
         {
@@ -292,7 +298,10 @@ public sealed class SyncCoordinator(
 
             if (catalog.AuthFor(provider.Id) is { Account: null })
             {
-                await SignInAgainAsync();
+                if (allowSignIn)
+                    await SignInAgainAsync();
+                else
+                    await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(SyncOutcome.AuthExpired));
                 return;
             }
 
@@ -303,7 +312,10 @@ public sealed class SyncCoordinator(
                     await ReplaceCloudCoreAsync(null);
                     return;
                 case UnlockResult.SignedOut:
-                    await SignInAgainAsync();
+                    if (allowSignIn)
+                        await SignInAgainAsync();
+                    else
+                        await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(SyncOutcome.AuthExpired));
                     return;
                 case UnlockResult.Unlocked:
                     break;
@@ -351,7 +363,7 @@ public sealed class SyncCoordinator(
                 // Signed in, but this device has no passphrase that opens the file (a restored phone): ask now rather
                 // than leave the user to tap "Enter passphrase" next.
                 if (Status.Kind == SyncStatusKind.NeedsPassphrase)
-                    await EnterPassphraseAsync();
+                    await EnterPassphraseCoreAsync(allowSignIn: false);
                 return;
             }
 

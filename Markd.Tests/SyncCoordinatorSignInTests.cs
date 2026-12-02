@@ -355,6 +355,23 @@ public class SyncCoordinatorSignInTests
     }
 
     [Fact]
+    public async Task SignInAgain_AutoPromptRefusedAsSignedOut_DoesNotSignInAgainInALoop()
+    {
+        var coordinator = await CreateLinkedAsync(signedIn: false, lastAttempt: "AuthExpired");
+        _secrets.Value = null;
+        _auth.OnSignIn = Returns("A", "a@x.com");
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsPassphrase));
+        _sync.UnlockResults.Enqueue(new SyncResult(SyncOutcome.AuthExpired));
+        _prompt.Results.Enqueue(Typed("pw-a"));
+
+        await coordinator.SignInAgainAsync();
+
+        Assert.Single(_auth.SignInHints);
+        Assert.Single(_prompt.Calls);
+        Assert.Equal([Strings.Sync_ConnectFailed], _feedback.Errors);
+    }
+
+    [Fact]
     public async Task SignInAgain_Cancelled_KeepsTheLink()
     {
         var coordinator = await CreateLinkedAsync(signedIn: false, lastAttempt: "AuthExpired");
