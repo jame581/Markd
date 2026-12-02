@@ -33,13 +33,15 @@ public static class Tr
     public static BindingBase Format(string key, BindingBase arg) =>
         new MultiBinding { Bindings = [Bind(key), arg], Converter = FormatConverter.Instance, Mode = BindingMode.OneWay };
 
-    private sealed class FormatConverter : IMultiValueConverter
+    internal sealed class FormatConverter : IMultiValueConverter
     {
         public static readonly FormatConverter Instance = new();
 
         public object? Convert(object?[] values, Type targetType, object? parameter, System.Globalization.CultureInfo culture) =>
             values is [string format, .. var args]
-                ? string.Format(LocalizationManager.Instance.Culture, format, args)
+                // An argument not resolved (yet) is left empty, never shown as an object's type name.
+                ? string.Format(LocalizationManager.Instance.Culture, format,
+                    args.Select(a => a is null || a == BindableProperty.UnsetValue ? string.Empty : a).ToArray())
                 : null;
 
         public object?[] ConvertBack(object? value, Type[] targetTypes, object? parameter, System.Globalization.CultureInfo culture) =>
