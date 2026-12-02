@@ -126,6 +126,35 @@ public class TimeZoneRealignerTests
     }
 
     [Fact]
+    public async Task A_minute_check_still_waiting_for_a_sync_is_not_started_again()
+    {
+        var services = new ServiceCollection().BuildServiceProvider();
+        var time = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 12, 0, 0, TimeSpan.Zero));
+        var gate = new SyncGate();
+        var reads = 0;
+        var realigner = new TimeZoneRealigner(services, new InlineDispatcher(), gate, () =>
+        {
+            reads++;
+            return Utc(1);
+        }, time);
+        realigner.Start();
+        Assert.Equal(1, reads);
+
+        await gate.WaitAsync(TestContext.Current.CancellationToken);   // a long sync
+        time.Advance(TimeSpan.FromMinutes(1));
+        var waiting = realigner.LastCheck;
+        time.Advance(TimeSpan.FromMinutes(1));
+
+        Assert.Same(waiting, realigner.LastCheck);   // the second tick was skipped
+        Assert.Equal(1, reads);                      // and nothing read the zone while the sync ran
+
+        gate.Release();
+        Assert.False(await waiting!);
+        Assert.Equal(2, reads);
+        realigner.Stop();
+    }
+
+    [Fact]
     public async Task A_realignment_waits_for_a_running_sync()
     {
         using var connection = new SqliteConnection("Data Source=:memory:");
