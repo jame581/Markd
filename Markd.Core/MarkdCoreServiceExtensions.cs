@@ -1,7 +1,9 @@
 ﻿using Markd.Core.Data;
 using Markd.Core.Services;
+using Markd.Core.Sync;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Markd.Core
 {
@@ -20,6 +22,13 @@ namespace Markd.Core
             services.AddScoped<IAppSettingsService, AppSettingsService>();
             services.AddScoped<IExportService, ExportService>();
             services.AddScoped<IImportService, ImportService>();
+            services.AddScoped<ISnapshotService, SnapshotService>();
+            services.AddScoped<ISyncStateStore, SyncStateStore>();
+            services.AddSingleton(new SyncOptions());
+            services.TryAddSingleton(TimeProvider.System);
+            services.AddSingleton<SyncGate>();
+            services.AddScoped<SyncService>();
+            services.AddScoped<ISyncService>(sp => sp.GetRequiredService<SyncService>());
 
             return services;
         }
@@ -33,6 +42,10 @@ namespace Markd.Core
             using var scope = services.CreateScope();
             var db = scope.ServiceProvider.GetRequiredService<MarkdDbContext>();
             db.Database.Migrate();
+            AnchorDayBackfill.Run(db);
+            AnchorRealignment.Run(db);
+            TombstonePurge.Run(db, scope.ServiceProvider.GetRequiredService<TimeProvider>().GetUtcNow().UtcDateTime);
+            DatabaseBackups.DeleteStale(db.Database.GetDbConnection().DataSource, TimeSpan.FromHours(24));
         }
     }
 }

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Messaging;
 using Markd.Core.Localization;
 using Markd.Core.Services;
 using Markd.Services;
+using Markd.Services.Sync;
 
 namespace Markd.ViewModels;
 
@@ -12,23 +13,29 @@ public class OccasionListViewModel : ViewModelBase
     private readonly IOccasionService _occasionService;
     private readonly ICategoryService _categoryService;
     private readonly IAppShellService _shellService;
+    private readonly bool _syncAvailable;
     private OccasionSummary? _featuredSummary;
     private string _featuredBreakdown = string.Empty;
     private string _homeSubtitle = string.Empty;
     private bool _hasLoaded;
     private IDispatcherTimer? _timer;
 
-    public OccasionListViewModel(IOccasionService occasionService, ICategoryService categoryService, IAppShellService shellService)
+    public OccasionListViewModel(IOccasionService occasionService, ICategoryService categoryService, IAppShellService shellService,
+        ICloudProviderCatalog providers)
     {
         _occasionService = occasionService;
         _categoryService = categoryService;
         _shellService = shellService;
+        _syncAvailable = providers.Available.Count > 0;
         AddCommand = new AsyncRelayCommand(AddAsync);
         OpenDetailCommand = new AsyncRelayCommand<OccasionSummary?>(OpenDetailAsync);
 
         WeakReferenceMessenger.Default.Register<OccasionListViewModel, OccasionsChangedMessage>(this, (vm, _) => vm.ReloadIfLoaded());
         WeakReferenceMessenger.Default.Register<OccasionListViewModel, CategoriesChangedMessage>(this, (vm, _) => vm.ReloadIfLoaded());
     }
+
+    /// <summary>The line under the empty Home screen, which mentions sync only where it exists.</summary>
+    public string EmptyFootnote => EmptyHomeFootnote.For(_shellService.Platform == DevicePlatform.WinUI, _syncAvailable);
 
     /// <summary>All occasions grouped by category; pinned first within a group, then alphabetical (Windows list pane).</summary>
     public ObservableCollection<OccasionGroup> OccasionGroups { get; } = new();
@@ -118,7 +125,11 @@ public class OccasionListViewModel : ViewModelBase
 
     public OccasionSummary? FindSummary(int id) => AllSummaries.FirstOrDefault(s => s.Id == id);
 
-    protected override void OnLanguageChanged() => ReloadIfLoaded();
+    protected override void OnLanguageChanged()
+    {
+        OnPropertyChanged(nameof(EmptyFootnote));
+        ReloadIfLoaded();
+    }
 
     /// <summary>Starts the once-per-second breakdown on the featured card.</summary>
     public void StartTimer()

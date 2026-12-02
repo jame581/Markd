@@ -1,0 +1,108 @@
+{
+  "lang": "en",
+  "languageName": "English",
+  "languageSwitcherLabel": "Language",
+  "meta": {
+    "title": "Markd: count the days that matter",
+    "description": "Markd counts the days since or until the dates that matter, with milestones along the way. Free on Windows and Android, no ads, no Markd account."
+  },
+  "nav": {
+    "label": "Sections",
+    "features": "Features",
+    "privacy": "Privacy",
+    "download": "Download"
+  },
+  "hero": {
+    "eyebrow": "Day counter for Windows and Android",
+    "title": "Count the days that matter.",
+    "text": "Mark a date and Markd counts the days since it or until it: a first day, a streak, a birthday, a trip. Milestones along the way tell you when it is time to celebrate.",
+    "small": "Free · No ads · No Markd account",
+    "desktopAlt": "Markd on Windows: Home with occasions grouped by category and a pinned occasion counting its days",
+    "phoneAlt": "Markd on Android: Home with a pinned occasion counting its days"
+  },
+  "badges": {
+    "googlePlay": {
+      "src": "assets/badges/google-play-en.png",
+      "alt": "Get it on Google Play"
+    },
+    "microsoftStore": {
+      "src": "assets/badges/microsoft-store-en.svg",
+      "srcDark": "assets/badges/microsoft-store-en-light.svg",
+      "alt": "Download from the Microsoft Store"
+    }
+  },
+  "images": {
+    "homeDesktopLight": "assets/screenshots/desktop-home-light.png",
+    "homeDesktopDark": "assets/screenshots/desktop-home-dark.png",
+    "homePhoneLight": "assets/screenshots/phone-home-light.png",
+    "homePhoneDark": "assets/screenshots/phone-home-dark.png",
+    "milestoneDesktopLight": "assets/screenshots/desktop-milestone-light.png",
+    "milestoneDesktopDark": "assets/screenshots/desktop-milestone-dark.png",
+    "calendarPhoneLight": "assets/screenshots/phone-calendar-light.png",
+    "calendarPhoneDark": "assets/screenshots/phone-calendar-dark.png",
+    "categoriesPhoneLight": "assets/screenshots/phone-categories-light.png",
+    "categoriesPhoneDark": "assets/screenshots/phone-categories-dark.png"
+  },
+  "features": {
+    "title": "Everything a day counter should do. Nothing it shouldn't.",
+    "text": "Markd keeps the dates you care about in one calm place and does the counting for you.",
+    "since": {
+      "title": "Since or until",
+      "text": "Count up from a first day or down to a trip. Each occasion shows its days at a glance, with the exact years, months and days underneath, and the one that matters most stays pinned to the top of Home.",
+      "imageAlt": "Home on Android with occasions counting since and until"
+    },
+    "milestones": {
+      "title": "Milestones worth a moment",
+      "text": "100 days, a year, 1000 days. Markd tracks the milestones ahead, shows how far away the next one is, and marks the moment you reach it.",
+      "imageAlt": "A milestone moment on Windows: 730 days, two years since moving into the flat"
+    },
+    "calendar": {
+      "title": "Your month at a glance",
+      "text": "The calendar shows every occasion and milestone in the month, so a birthday or an anniversary never sneaks up on you.",
+      "imageAlt": "Calendar on Android with occasions marked on their days",
+      "secondImageAlt": "Categories on Android, each with its own colour"
+    },
+    "reminders": {
+      "title": "Reminders that arrive on time",
+      "text": "A notification on Android or a toast on Windows when a milestone comes round."
+    },
+    "backups": {
+      "title": "Backups you can lock",
+      "text": "Export everything to one file, protected with a password if you like, and restore it on any device."
+    },
+    "languages": {
+      "title": "In your language, light or dark",
+      "text": "English, Čeština, Deutsch and Français, with a light and a dark theme that follow your device."
+    }
+  },
+  "privacy": {
+    "title": "Private by design",
+    "text": "The dates you mark can be personal. Markd keeps them on your device, and nothing about you goes anywhere you did not choose.",
+    "policyLink": "Read the privacy policy",
+    "noAccount": {
+      "strong": "No Markd account.",
+      "text": "Nothing to sign up for."
+    },
+    "noAds": {
+      "strong": "No ads, no analytics.",
+      "text": "Markd doesn't track what you do."
+    },
+    "onDevice": {
+      "strong": "On your device.",
+      "text": "Your occasions are stored on the phone or PC you use."
+    },
+    "sync": {
+      "badge": "New in 1.1",
+      "strong": "Optional sync, encrypted.",
+      "text": "Keep your phone and PC in step through your own OneDrive or Google Drive. Your data is encrypted with your own passphrase before it leaves the device. Off until you turn it on."
+    }
+  },
+  "cta": {
+    "title": "Start counting.",
+    "text": "Free on Windows and Android."
+  },
+  "footer": {
+    "privacy": "Privacy policy",
+    "source": "Source on GitHub"
+  }
+}

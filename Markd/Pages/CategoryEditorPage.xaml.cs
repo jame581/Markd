@@ -10,6 +10,9 @@ public partial class CategoryEditorPage : ContentPage
     public CategoryEditorPage(CategoryViewModel viewModel)
     {
         InitializeComponent();
+#if ANDROID
+        Platforms.Android.KeyboardAwareDialog.Attach(this);
+#endif
         _viewModel = viewModel;
         BindingContext = viewModel;
     }

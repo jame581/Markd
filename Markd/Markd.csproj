@@ -1,5 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+	<!-- Untracked cloud client ids (see Markd.Secrets.props.example). Absent means the providers are left out. -->
+	<Import Project="..\Markd.Secrets.props" Condition="Exists('..\Markd.Secrets.props')" />
+
 	<PropertyGroup>
 		<TargetFrameworks>net10.0-android</TargetFrameworks>
 		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
@@ -91,6 +94,32 @@
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.13" />
 	</ItemGroup>
 
+	<!-- DPAPI for the sync passphrase file (Platforms/Windows/DpapiSyncSecretStore.cs). -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+	  <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+	</ItemGroup>
+
+	<!-- Google sign-in on Android (AuthorizationClient, Platforms/Android/GoogleAndroidAuthService.cs). -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+	  <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="122.0.0" />
+	  <!-- It lifts Fragment, Lifecycle and Collection past the versions MAUI's own -ktx packages pin, which puts the same
+	       classes in two jars (D8 "defined multiple times"). These keep the -ktx packages in step with what it resolves. -->
+	  <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.0" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.11.0.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.6.0.1" />
+	</ItemGroup>
+
+	<!-- Microsoft sign-in for OneDrive (Services/Sync/MsalAuthService.cs) on Android and Windows. The cache helper
+	     (DPAPI token cache file) is only used on Windows: MSAL keeps its own cache on Android. -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+	  <PackageReference Include="Microsoft.Identity.Client" Version="4.92.0" />
+	</ItemGroup>
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
+	  <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.92.0" />
+	</ItemGroup>
+
 	<ItemGroup>
 	  <ProjectReference Include="..\Markd.Core\Markd.Core.csproj" />
 	</ItemGroup>
@@ -108,5 +137,38 @@
 	  <None Include="Desktop\**" />
 	</ItemGroup>
 
+	<!-- OneDrive is only offered on Android and Windows, so iOS and Mac Catalyst build without MSAL. -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+	  <Compile Remove="Services\Sync\MsalAuthService.cs" />
+	  <None Include="Services\Sync\MsalAuthService.cs" />
+	</ItemGroup>
+
+	<!-- Bakes the optional cloud client ids into Services/Sync/CloudConfig. Empty means not configured. Runs before
+	     XamlPreCompile too: the WinUI XAML compiler builds a first pass of the assembly before BeforeCompile. -->
+	<Target Name="GenerateCloudConfig" BeforeTargets="XamlPreCompile;CoreCompile;BeforeCompile">
+		<PropertyGroup>
+			<_CloudConfigFile>$(IntermediateOutputPath)CloudConfig.g.cs</_CloudConfigFile>
+			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleId>
+			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleSecret>
+			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgMicrosoftId>
+		</PropertyGroup>
+		<ItemGroup>
+			<_CloudConfigLine Include="// &lt;auto-generated /&gt;" />
+			<_CloudConfigLine Include="namespace Markd.Services.Sync%3B" />
+			<_CloudConfigLine Include="internal static class CloudConfig" />
+			<_CloudConfigLine Include="{" />
+			<_CloudConfigLine Include="public const string GoogleDesktopClientId = &quot;$(_CfgGoogleId)&quot;%3B" />
+			<_CloudConfigLine Include="public const string GoogleDesktopClientSecret = &quot;$(_CfgGoogleSecret)&quot;%3B" />
+			<_CloudConfigLine Include="public const string MicrosoftClientId = &quot;$(_CfgMicrosoftId)&quot;%3B" />
+			<_CloudConfigLine Include="public static bool HasGoogleDesktop =&gt; GoogleDesktopClientId.Length &gt; 0%3B" />
+			<_CloudConfigLine Include="public static bool HasMicrosoft =&gt; MicrosoftClientId.Length &gt; 0%3B" />
+			<_CloudConfigLine Include="}" />
+		</ItemGroup>
+		<WriteLinesToFile File="$(_CloudConfigFile)" Lines="@(_CloudConfigLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+		<ItemGroup>
+			<Compile Include="$(_CloudConfigFile)" />
+			<FileWrites Include="$(_CloudConfigFile)" />
+		</ItemGroup>
+	</Target>
 
 </Project>

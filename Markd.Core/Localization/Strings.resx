@@ -30,8 +30,10 @@
   <data name="Settings_YourData" xml:space="preserve"><value>Your data</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Save to a folder, Google Drive or OneDrive, or share it.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Replaces everything on this phone</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Adds to what your devices already have</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Erase all occasions</value></data>
-  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd keeps one SQLite file on this device. Nothing is uploaded, so nothing syncs. Export before you switch phones.</value></data>
+  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd keeps one SQLite file on this device. Turn on sync above, or export a backup before you switch phones.</value></data>
+  <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd keeps one SQLite file on this device. Nothing is uploaded, so nothing syncs. Export before you switch phones.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>About Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>Applies immediately, no save needed</value></data>
   <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
@@ -41,7 +43,9 @@
   <data name="Settings_ImportShort" xml:space="preserve"><value>Import</value></data>
   <data name="Settings_EraseAllShort" xml:space="preserve"><value>Erase all</value></data>
   <data name="Settings_EraseAllSub" xml:space="preserve"><value>Every occasion and milestone. Categories and settings stay.</value></data>
-  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd keeps one SQLite file on this PC. Nothing is uploaded, so nothing syncs. Export before you move to another machine.</value></data>
+  <data name="Settings_EraseAllSubSynced" xml:space="preserve"><value>Clears this device only and turns sync off here. The cloud and your other devices keep everything.</value></data>
+  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd keeps one SQLite file on this PC. Turn on sync above, or export a backup before you move to another machine.</value></data>
+  <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd keeps one SQLite file on this PC. Nothing is uploaded, so nothing syncs. Export before you move to another machine.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>y</value></data>
   <data name="Abbr_Month" xml:space="preserve"><value>mo</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>d</value></data>
@@ -90,7 +94,8 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Nothing marked yet</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Pick a date that matters (a first day, a last day, a day you're counting toward) and Markd keeps the number for you.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Add your first occasion</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>No account. No ads. Everything stays on this phone.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>No Markd account. No ads. Your occasions stay on this phone unless you turn on sync.</value></data>
+  <data name="Home_EmptyFootnoteNoSync" xml:space="preserve"><value>No Markd account. No ads. Everything stays on this phone.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>New occasion</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>About Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Milestones</value></data>
@@ -186,7 +191,8 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>More icons</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Pick a date that matters: a first day, a last day, a day you're waiting for. Markd counts from there.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Create your first occasion</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>No account. No ads. Everything stays on this PC.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>No Markd account. No ads. Your occasions stay on this PC unless you turn on sync.</value></data>
+  <data name="Home_EmptyFootnoteDesktopNoSync" xml:space="preserve"><value>No Markd account. No ads. Everything stays on this PC.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>All occasions</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Appearance, notifications and your local data</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Add</value></data>
@@ -222,7 +228,7 @@
   <data name="Import_Open" xml:space="preserve"><value>Open</value></data>
   <data name="Import_Replace" xml:space="preserve"><value>Replace</value></data>
   <data name="Import_FileTooLarge" xml:space="preserve"><value>This file is too large to be a Markd backup.</value></data>
-  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Unsupported import schema version '{0}'. This app supports schema version 1.</value></data>
+  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Unsupported import schema version '{0}'. This app supports schema versions 1 and 2.</value></data>
   <data name="Import_EmptyFile" xml:space="preserve"><value>The selected file is empty.</value></data>
   <data name="Import_InvalidJson" xml:space="preserve"><value>The selected file is not a valid Markd JSON export.</value></data>
   <data name="Import_MissingSchemaVersion" xml:space="preserve"><value>The selected file is missing a schema version.</value></data>
@@ -347,4 +353,128 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Form_ChangesSavedTitle" xml:space="preserve"><value>Changes saved</value></data>
   <data name="Form_SavedSince" xml:space="preserve"><value>{0} · counting since {1}</value></data>
   <data name="Form_SavedUntil" xml:space="preserve"><value>{0} · counting until {1}</value></data>
+  <data name="Sync_ConflictsHeader_One" xml:space="preserve"><value>{0} occasion or category changed on both devices</value></data>
+  <data name="Sync_ConflictsHeader_Few" xml:space="preserve"><value>{0} occasions or categories changed on both devices</value></data>
+  <data name="Sync_ConflictsHeader_Many" xml:space="preserve"><value>{0} occasions or categories changed on both devices</value></data>
+  <data name="Sync_KindOccasion" xml:space="preserve"><value>Occasion</value></data>
+  <data name="Sync_KindCategory" xml:space="preserve"><value>Category</value></data>
+  <data name="Sync_KindMilestone" xml:space="preserve"><value>Milestone</value></data>
+  <data name="Sync_ThisDevice" xml:space="preserve"><value>This device</value></data>
+  <data name="Sync_ThisDeviceDeleted" xml:space="preserve"><value>This device: deleted</value></data>
+  <data name="Sync_OtherDevice" xml:space="preserve"><value>Other device</value></data>
+  <data name="Sync_OtherDeviceDeleted" xml:space="preserve"><value>Other device: deleted</value></data>
+  <data name="Sync_Newer" xml:space="preserve"><value>Newer</value></data>
+  <data name="Sync_FieldDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Sync_FieldDirection" xml:space="preserve"><value>Direction</value></data>
+  <data name="Sync_FieldChanged" xml:space="preserve"><value>Changed</value></data>
+  <data name="Sync_ValueNone" xml:space="preserve"><value>Not set</value></data>
+  <data name="Sync_FieldPinned" xml:space="preserve"><value>Pinned to Home</value></data>
+  <data name="Sync_ValueYes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Sync_ValueNo" xml:space="preserve"><value>No</value></data>
+  <data name="Sync_ChangedToday" xml:space="preserve"><value>Today</value></data>
+  <data name="Sync_ChangedDaysAgo_One" xml:space="preserve"><value>{0} day ago</value></data>
+  <data name="Sync_ChangedDaysAgo_Few" xml:space="preserve"><value>{0} days ago</value></data>
+  <data name="Sync_ChangedDaysAgo_Many" xml:space="preserve"><value>{0} days ago</value></data>
+  <data name="Sync_Intro" xml:space="preserve"><value>Keep your occasions the same on all your devices through your own cloud storage. Encrypted, Markd has no server.</value></data>
+  <data name="Sync_SetupWarning" xml:space="preserve"><value>If you lose the sync passphrase, the cloud copy can't be read. Data on your devices is never affected.</value></data>
+  <data name="Sync_StatusOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Sync_StatusSyncing" xml:space="preserve"><value>Syncing</value></data>
+  <data name="Sync_StatusJustNow" xml:space="preserve"><value>Synced just now</value></data>
+  <data name="Sync_StatusMinutesAgo_One" xml:space="preserve"><value>Synced {0} minute ago</value></data>
+  <data name="Sync_StatusMinutesAgo_Few" xml:space="preserve"><value>Synced {0} minutes ago</value></data>
+  <data name="Sync_StatusMinutesAgo_Many" xml:space="preserve"><value>Synced {0} minutes ago</value></data>
+  <data name="Sync_StatusHoursAgo_One" xml:space="preserve"><value>Synced {0} hour ago</value></data>
+  <data name="Sync_StatusHoursAgo_Few" xml:space="preserve"><value>Synced {0} hours ago</value></data>
+  <data name="Sync_StatusHoursAgo_Many" xml:space="preserve"><value>Synced {0} hours ago</value></data>
+  <data name="Sync_StatusDaysAgo_One" xml:space="preserve"><value>Synced {0} day ago</value></data>
+  <data name="Sync_StatusDaysAgo_Few" xml:space="preserve"><value>Synced {0} days ago</value></data>
+  <data name="Sync_StatusDaysAgo_Many" xml:space="preserve"><value>Synced {0} days ago</value></data>
+  <data name="Sync_StatusConflicts_One" xml:space="preserve"><value>Sync paused: {0} conflict to resolve</value></data>
+  <data name="Sync_StatusConflicts_Few" xml:space="preserve"><value>Sync paused: {0} conflicts to resolve</value></data>
+  <data name="Sync_StatusConflicts_Many" xml:space="preserve"><value>Sync paused: {0} conflicts to resolve</value></data>
+  <data name="Sync_StatusNeedsPassphrase" xml:space="preserve"><value>Enter the sync passphrase</value></data>
+  <data name="Sync_StatusSignInAgain" xml:space="preserve"><value>Sign in again</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>Offline, will retry</value></data>
+  <data name="Sync_StatusUpdateApp" xml:space="preserve"><value>Cloud data is from a newer Markd: update the app</value></data>
+  <data name="Sync_StatusUnreadable" xml:space="preserve"><value>Cloud data can't be read</value></data>
+  <data name="Sync_StatusProviderUnavailable" xml:space="preserve"><value>{0} isn't available on this device</value></data>
+  <data name="Sync_StatusFailed" xml:space="preserve"><value>Sync failed, will retry</value></data>
+  <data name="Sync_StatusDescription" xml:space="preserve"><value>Sync status</value></data>
+  <data name="Sync_ActionResolve" xml:space="preserve"><value>Resolve</value></data>
+  <data name="Sync_ActionEnterPassphrase" xml:space="preserve"><value>Enter passphrase</value></data>
+  <data name="Sync_ActionSignIn" xml:space="preserve"><value>Sign in again</value></data>
+  <data name="Sync_ActionReplaceCloud" xml:space="preserve"><value>Replace cloud data</value></data>
+  <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>This clears this device only and turns sync off here: every occasion, milestone and category is removed from this device. The cloud and your other devices keep everything, and connecting again brings it back. Settings stay.</value></data>
+  <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Changes on this device that have not synced yet will be lost.</value></data>
+  <data name="Settings_EraseFailed" xml:space="preserve"><value>Couldn't erase the occasions</value></data>
+  <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Add this backup?</value></data>
+  <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>This adds the backup to what your devices already have. Nothing is deleted, and occasions that are already here keep their current version.</value></data>
+  <data name="Import_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Import_LegacyMayDuplicate" xml:space="preserve"><value>This backup is from Markd 1.0. Occasions changed since this backup may appear twice.</value></data>
+  <data name="Import_Added_One" xml:space="preserve"><value>{0} occasion added.</value></data>
+  <data name="Import_Added_Few" xml:space="preserve"><value>{0} occasions added.</value></data>
+  <data name="Import_Added_Many" xml:space="preserve"><value>{0} occasions added.</value></data>
+  <data name="Import_Revived_One" xml:space="preserve"><value>{0} deleted occasion restored.</value></data>
+  <data name="Import_Revived_Few" xml:space="preserve"><value>{0} deleted occasions restored.</value></data>
+  <data name="Import_Revived_Many" xml:space="preserve"><value>{0} deleted occasions restored.</value></data>
+  <data name="Import_Skipped_One" xml:space="preserve"><value>{0} occasion was already here.</value></data>
+  <data name="Import_Skipped_Few" xml:space="preserve"><value>{0} occasions were already here.</value></data>
+  <data name="Import_Skipped_Many" xml:space="preserve"><value>{0} occasions were already here.</value></data>
+  <data name="Import_NothingNew" xml:space="preserve"><value>Nothing new to add.</value></data>
+  <data name="Sync_ConnectFailed" xml:space="preserve"><value>Couldn't connect to the cloud</value></data>
+  <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Sync passphrase changed</value></data>
+  <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>The cloud now uses the new passphrase. Enter it again on this device.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Couldn't change the sync passphrase</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Couldn't replace the cloud data</value></data>
+  <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Replace cloud data with this device?</value></data>
+  <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>The cloud gets this device's occasions under a new sync passphrase. Your other devices need the new passphrase and then add their own occasions back, so occasions deleted here may return.</value></data>
+  <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Disconnect this device?</value></data>
+  <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Your occasions stay on this device. Sync stops here until you connect again.</value></data>
+  <data name="Sync_Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Also delete the cloud data?</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Devices that are still connected will upload their occasions again. To remove the cloud copy for good, disconnect them first.</value></data>
+  <data name="Sync_DeleteCloud" xml:space="preserve"><value>Delete cloud data</value></data>
+  <data name="Sync_KeepCloud" xml:space="preserve"><value>Keep it</value></data>
+  <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Couldn't disconnect. Try again.</value></data>
+  <data name="Sync_FailOffline" xml:space="preserve"><value>Couldn't reach the cloud. Check the connection and try again.</value></data>
+  <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>The sync passphrase doesn't open the cloud data.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Another device has just set up sync with its own passphrase. Connect again and enter that one.</value></data>
+  <data name="Sync_SignInWaiting" xml:space="preserve"><value>Waiting for sign-in in your browser…</value></data>
+  <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>Signing in didn't work. Check your connection and try again.</value></data>
+  <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd needs permission to keep its own data in your cloud storage. Sign in again and allow it.</value></data>
+  <data name="Sync_BrowserDone" xml:space="preserve"><value>Signed in. You can close this tab and return to Markd.</value></data>
+  <data name="Sync_BrowserFailed" xml:space="preserve"><value>Sign-in didn't finish. Return to Markd and try again.</value></data>
+  <data name="Sync_DisconnectSignInFirst" xml:space="preserve"><value>Sign in again to delete the cloud copy, or disconnect and keep it.</value></data>
+  <data name="Sync_SectionTitle" xml:space="preserve"><value>Sync</value></data>
+  <data name="Sync_ConnectSub" xml:space="preserve"><value>Connect this device</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>Sync now</value></data>
+  <data name="Sync_ChangePassphrase" xml:space="preserve"><value>Change sync passphrase</value></data>
+  <data name="Sync_DisconnectDevice" xml:space="preserve"><value>Disconnect this device</value></data>
+  <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>Replace cloud data with this device</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>Sync is paused until you choose. The version you choose decides the content, while a pin or category change made separately on the other device is still kept.</value></data>
+  <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>All from this device</value></data>
+  <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>All from the other device</value></data>
+  <data name="Sync_AllNewest" xml:space="preserve"><value>All newest</value></data>
+  <data name="Sync_Compare" xml:space="preserve"><value>Compare</value></data>
+  <data name="Sync_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Sync_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Sync_PassphraseCreateTitle" xml:space="preserve"><value>Choose a sync passphrase</value></data>
+  <data name="Sync_PassphraseCreateMessage" xml:space="preserve"><value>It encrypts your occasions in the cloud. Your other devices need it to connect.</value></data>
+  <data name="Sync_PassphraseEnterTitle" xml:space="preserve"><value>Enter the sync passphrase</value></data>
+  <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>The cloud already holds synced occasions. Enter the passphrase you chose on your other device.</value></data>
+  <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Enter the new sync passphrase</value></data>
+  <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>The passphrase was changed on another device. Enter the new one to keep syncing.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>This device needs the sync passphrase again. Enter the one you use on your other devices.</value></data>
+  <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Change the sync passphrase</value></data>
+  <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Your other devices will ask for the new passphrase on their next sync.</value></data>
+  <data name="Sync_PassphraseField" xml:space="preserve"><value>Sync passphrase</value></data>
+  <data name="Sync_PassphraseRepeat" xml:space="preserve"><value>Repeat passphrase</value></data>
+  <data name="Sync_PassphraseForgot" xml:space="preserve"><value>Forgot it?</value></data>
+  <data name="Sync_PassphraseTooShort" xml:space="preserve"><value>Use at least 8 characters.</value></data>
+  <data name="Sync_PassphraseMismatch" xml:space="preserve"><value>The passphrases don't match.</value></data>
+  <data name="Sync_PassphraseContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="Sync_Connect" xml:space="preserve"><value>Connect</value></data>
+  <data name="Sync_ConnectProvider" xml:space="preserve"><value>Connect {0}</value></data>
+  <data name="Sync_Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Sync_ReplaceSub" xml:space="preserve"><value>For a forgotten sync passphrase, or cloud data that can't be read.</value></data>
 </root>

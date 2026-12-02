@@ -1,0 +1,108 @@
+{
+  "lang": "cs",
+  "languageName": "Čeština",
+  "languageSwitcherLabel": "Jazyk",
+  "meta": {
+    "title": "Markd: počítejte dny, na kterých záleží",
+    "description": "Markd počítá dny od důležitých dat nebo do nich a hlídá milníky na cestě. Zdarma pro Windows a Android, bez reklam a bez účtu Markd."
+  },
+  "nav": {
+    "label": "Sekce",
+    "features": "Funkce",
+    "privacy": "Soukromí",
+    "download": "Stáhnout"
+  },
+  "hero": {
+    "eyebrow": "Počítadlo dnů pro Windows a Android",
+    "title": "Počítejte dny, na kterých záleží.",
+    "text": "Označte datum a Markd spočítá dny od něj nebo do něj: první den, sérii, narozeniny, cestu. Milníky po cestě vám řeknou, kdy je čas slavit.",
+    "small": "Zdarma · Bez reklam · Bez účtu Markd",
+    "desktopAlt": "Markd ve Windows: hlavní stránka s událostmi seskupenými podle kategorií a připnutou událostí, která počítá své dny",
+    "phoneAlt": "Markd v Androidu: hlavní stránka s připnutou událostí, která počítá své dny"
+  },
+  "badges": {
+    "googlePlay": {
+      "src": "assets/badges/google-play-cs.png",
+      "alt": "Rozjeďte to Google Play"
+    },
+    "microsoftStore": {
+      "src": "assets/badges/microsoft-store-cs.svg",
+      "srcDark": "assets/badges/microsoft-store-cs-light.svg",
+      "alt": "Stáhněte si z obchodu Microsoft Store"
+    }
+  },
+  "images": {
+    "homeDesktopLight": "assets/screenshots/desktop-home-light.png",
+    "homeDesktopDark": "assets/screenshots/desktop-home-dark.png",
+    "homePhoneLight": "assets/screenshots/phone-home-light.png",
+    "homePhoneDark": "assets/screenshots/phone-home-dark.png",
+    "milestoneDesktopLight": "assets/screenshots/desktop-milestone-light.png",
+    "milestoneDesktopDark": "assets/screenshots/desktop-milestone-dark.png",
+    "calendarPhoneLight": "assets/screenshots/phone-calendar-light.png",
+    "calendarPhoneDark": "assets/screenshots/phone-calendar-dark.png",
+    "categoriesPhoneLight": "assets/screenshots/phone-categories-light.png",
+    "categoriesPhoneDark": "assets/screenshots/phone-categories-dark.png"
+  },
+  "features": {
+    "title": "Všechno, co má počítadlo dnů umět. Nic navíc.",
+    "text": "Markd drží data, na kterých vám záleží, na jednom klidném místě a počítá za vás.",
+    "since": {
+      "title": "Od data i do data",
+      "text": "Počítejte od prvního dne, nebo odpočítávejte do cesty. Každá událost ukáže své dny na první pohled a pod nimi přesný počet let, měsíců a dnů. Ta nejdůležitější zůstane připnutá nahoře na hlavní stránce.",
+      "imageAlt": "Hlavní stránka v Androidu s událostmi, které počítají dny od data a do data"
+    },
+    "milestones": {
+      "title": "Milníky, které si zaslouží chvilku",
+      "text": "100 dní, rok, 1000 dní. Markd hlídá milníky před vámi, ukáže, jak daleko je ten další, a označí okamžik, kdy ho dosáhnete.",
+      "imageAlt": "Okamžik milníku ve Windows: 730 dní, dva roky od nastěhování do bytu"
+    },
+    "calendar": {
+      "title": "Celý měsíc na jeden pohled",
+      "text": "Kalendář ukazuje všechny události a milníky v měsíci, takže vás žádné narozeniny ani výročí nezaskočí.",
+      "imageAlt": "Kalendář v Androidu s událostmi vyznačenými v jejich dnech",
+      "secondImageAlt": "Kategorie v Androidu, každá s vlastní barvou"
+    },
+    "reminders": {
+      "title": "Připomínky, které přijdou včas",
+      "text": "Oznámení v Androidu nebo upozornění ve Windows, když nastane milník."
+    },
+    "backups": {
+      "title": "Zálohy pod zámkem",
+      "text": "Exportujte vše do jednoho souboru, podle potřeby chráněného heslem, a obnovte ho na libovolném zařízení."
+    },
+    "languages": {
+      "title": "Ve vašem jazyce, světlý i tmavý",
+      "text": "English, Čeština, Deutsch a Français, se světlým a tmavým motivem podle vašeho zařízení."
+    }
+  },
+  "privacy": {
+    "title": "Soukromí především",
+    "text": "Data, která si označíte, mohou být osobní. Markd je drží ve vašem zařízení a nic o vás nejde jinam, než kam to sami pošlete.",
+    "policyLink": "Zásady ochrany osobních údajů (anglicky)",
+    "noAccount": {
+      "strong": "Žádný účet Markd.",
+      "text": "Není se kam registrovat."
+    },
+    "noAds": {
+      "strong": "Žádné reklamy ani sledování.",
+      "text": "Markd nesleduje, co děláte."
+    },
+    "onDevice": {
+      "strong": "Ve vašem zařízení.",
+      "text": "Vaše události jsou uložené v telefonu nebo počítači, který používáte."
+    },
+    "sync": {
+      "badge": "Novinka 1.1",
+      "strong": "Volitelná šifrovaná synchronizace.",
+      "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive nebo Google Drive. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
+    }
+  },
+  "cta": {
+    "title": "Začněte počítat.",
+    "text": "Zdarma pro Windows a Android."
+  },
+  "footer": {
+    "privacy": "Zásady ochrany osobních údajů (anglicky)",
+    "source": "Zdrojový kód na GitHubu"
+  }
+}

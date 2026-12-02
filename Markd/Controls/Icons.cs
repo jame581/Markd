@@ -48,6 +48,11 @@ public static class Icons
             StrokeCircle(12, 12, 3.3f, 1.8f),
             Stroke("M12 2.2l1.4 2.6 2.9-.6.7 2.9 2.6 1.4-1.5 2.5 1.5 2.5-2.6 1.4-.7 2.9-2.9-.6L12 21.8l-1.4-2.6-2.9.6-.7-2.9-2.6-1.4 1.5-2.5-1.5-2.5 2.6-1.4.7-2.9 2.9.6z", 1.7f)),
 
+        ["Sync"] = G24(Stroke(
+            "M4.6 11C5.2 7.3 8.3 4.6 12 4.6c2.8 0 5.2 1.4 6.6 3.6M19 3.8v4.6h-4.6" +
+            "M19.4 13c-.6 3.7-3.7 6.4-7.4 6.4-2.8 0-5.2-1.4-6.6-3.6M5 20.2v-4.6h4.6", 1.9f)),
+        ["Warning"] = G24(StrokeCircle(12, 12, 8.6f, 1.9f), Stroke("M12 7.4v5.8M12 16.3v.2", 2.2f)),
+
         // ----- Windows, 16 box -----
         ["WinHome"] = G16(Stroke("M2.4 6.8L8 2.2l5.6 4.6V13Q13.6 13.8 12.8 13.8H3.2Q2.4 13.8 2.4 13z", 1.35f)),
         ["WinCalendar"] = G16(StrokeRect(2, 3.2f, 12, 11, 2, 1.35f), Stroke("M2 6.6h12M5.4 1.8v2.6M10.6 1.8v2.6", 1.35f)),
@@ -66,6 +71,7 @@ public static class Icons
             Stroke("M20 14.5C18.9 15 17.7 15.2 16.5 15.2C11.9 15.2 8.8 12.1 8.8 7.5C8.8 6.3 9 5.1 9.5 4C6.2 5.2 4 8.3 4 11.9C4 16.4 7.6 20 12.1 20C15.7 20 18.8 17.8 20 14.5z", 2f)
         ]),
         ["WinCheck"] = G16(Stroke("M3.5 8.4l3 3 6-6.4", 1.8f)),
+        ["WinExclamation"] = G16(Stroke("M8 3.4v5.6M8 12v.2", 1.9f)),
         ["WinFlag"] = G16(Stroke("M4 14V2.6h7.6l-1.4 2.8 1.4 2.8H4", 1.4f)),
         ["WinPlus"] = G16(Stroke("M8 2.5v11M2.5 8h11", 1.6f)),
         ["WinClose"] = G16(Stroke("M3.5 3.5l9 9M12.5 3.5l-9 9", 1.4f)),
@@ -82,7 +88,10 @@ public static class Icons
         ["WinGlobe"] = G16(
             StrokeCircle(8, 8, 6.4f, 1.4f),
             Stroke("M1.6 8h12.8M8 1.6c1.8 2 1.8 10.8 0 12.8M8 1.6c-1.8 2-1.8 10.8 0 12.8", 1.2f)),
-        ["WinWarning"] = G16(StrokeCircle(8, 8, 6.6f, 1.4f), Stroke("M8 4.6v4.2M8 11.2v.2", 1.6f)),
+        ["WinSync"] = G16(Stroke(
+            "M3.1 7.3C3.5 4.9 5.5 3.1 8 3.1c1.9 0 3.5.9 4.4 2.4M12.7 2.5v3.1H9.6" +
+            "M12.9 8.7c-.4 2.5-2.5 4.3-4.9 4.3-1.9 0-3.5-.9-4.4-2.4M3.3 13.5v-3.1h3.1", 1.35f)),
+        ["WinWarning"] =G16(StrokeCircle(8, 8, 6.6f, 1.4f), Stroke("M8 4.6v4.2M8 11.2v.2", 1.6f)),
         ["WinEmpty"] = new IconGlyph(44, 44,
         [
             StrokeRect(5, 9, 34, 30, 5, 2),

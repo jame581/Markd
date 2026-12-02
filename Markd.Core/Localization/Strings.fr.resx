@@ -30,8 +30,10 @@
   <data name="Settings_YourData" xml:space="preserve"><value>Vos données</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Enregistrez-la dans un dossier, sur Google Drive ou OneDrive, ou partagez-la.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Remplace tout le contenu de ce téléphone</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>S'ajoute à ce que vos appareils ont déjà</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Effacer tous les événements</value></data>
-  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur cet appareil. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer de téléphone.</value></data>
+  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur cet appareil. Activez la synchronisation ci-dessus ou exportez une sauvegarde avant de changer de téléphone.</value></data>
+  <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur cet appareil. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer de téléphone.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>À propos de Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>S'applique immédiatement, inutile d'enregistrer</value></data>
   <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
@@ -41,7 +43,9 @@
   <data name="Settings_ImportShort" xml:space="preserve"><value>Importer</value></data>
   <data name="Settings_EraseAllShort" xml:space="preserve"><value>Tout effacer</value></data>
   <data name="Settings_EraseAllSub" xml:space="preserve"><value>Tous les événements et étapes. Les catégories et les paramètres sont conservés.</value></data>
-  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer d'ordinateur.</value></data>
+  <data name="Settings_EraseAllSubSynced" xml:space="preserve"><value>Vide uniquement cet appareil et y désactive la synchronisation. Le cloud et vos autres appareils conservent tout.</value></data>
+  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Activez la synchronisation ci-dessus ou exportez une sauvegarde avant de changer d'ordinateur.</value></data>
+  <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer d'ordinateur.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>a</value></data>
   <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>j</value></data>
@@ -90,7 +94,8 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Rien de marqué pour l'instant</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Choisissez une date qui compte (un premier jour, un dernier jour, un jour que vous attendez) et Markd tient le compte pour vous.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Ajouter votre premier événement</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Aucun compte. Aucune publicité. Tout reste sur ce téléphone.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Vos événements restent sur ce téléphone, sauf si vous activez la synchronisation.</value></data>
+  <data name="Home_EmptyFootnoteNoSync" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Tout reste sur ce téléphone.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>Nouvel événement</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>À propos de Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Étapes</value></data>
@@ -186,7 +191,8 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>Plus d'icônes</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Choisissez une date qui compte : un premier jour, un dernier jour, un jour que vous attendez. Markd compte à partir de là.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Créer votre premier événement</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Aucun compte. Aucune publicité. Tout reste sur ce PC.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Vos événements restent sur ce PC, sauf si vous activez la synchronisation.</value></data>
+  <data name="Home_EmptyFootnoteDesktopNoSync" xml:space="preserve"><value>Aucun compte Markd. Aucune publicité. Tout reste sur ce PC.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>Tous les événements</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Apparence, notifications et données locales</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Ajouter</value></data>
@@ -222,7 +228,7 @@
   <data name="Import_Open" xml:space="preserve"><value>Ouvrir</value></data>
   <data name="Import_Replace" xml:space="preserve"><value>Remplacer</value></data>
   <data name="Import_FileTooLarge" xml:space="preserve"><value>Ce fichier est trop volumineux pour être une sauvegarde Markd.</value></data>
-  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Version de schéma d'import non prise en charge : « {0} ». Cette application prend en charge la version 1.</value></data>
+  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Version de schéma d'import non prise en charge : « {0} ». Cette application prend en charge les versions 1 et 2.</value></data>
   <data name="Import_EmptyFile" xml:space="preserve"><value>Le fichier sélectionné est vide.</value></data>
   <data name="Import_InvalidJson" xml:space="preserve"><value>Le fichier sélectionné n'est pas un export JSON Markd valide.</value></data>
   <data name="Import_MissingSchemaVersion" xml:space="preserve"><value>Il manque une version de schéma dans le fichier sélectionné.</value></data>
@@ -347,4 +353,128 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Form_ChangesSavedTitle" xml:space="preserve"><value>Modifications enregistrées</value></data>
   <data name="Form_SavedSince" xml:space="preserve"><value>{0} · décompte depuis le {1}</value></data>
   <data name="Form_SavedUntil" xml:space="preserve"><value>{0} · décompte jusqu'au {1}</value></data>
+  <data name="Sync_ConflictsHeader_One" xml:space="preserve"><value>{0} élément modifié sur les deux appareils</value></data>
+  <data name="Sync_ConflictsHeader_Few" xml:space="preserve"><value>{0} éléments modifiés sur les deux appareils</value></data>
+  <data name="Sync_ConflictsHeader_Many" xml:space="preserve"><value>{0} éléments modifiés sur les deux appareils</value></data>
+  <data name="Sync_KindOccasion" xml:space="preserve"><value>Événement</value></data>
+  <data name="Sync_KindCategory" xml:space="preserve"><value>Catégorie</value></data>
+  <data name="Sync_KindMilestone" xml:space="preserve"><value>Étape</value></data>
+  <data name="Sync_ThisDevice" xml:space="preserve"><value>Cet appareil</value></data>
+  <data name="Sync_ThisDeviceDeleted" xml:space="preserve"><value>Cet appareil : supprimé</value></data>
+  <data name="Sync_OtherDevice" xml:space="preserve"><value>Autre appareil</value></data>
+  <data name="Sync_OtherDeviceDeleted" xml:space="preserve"><value>Autre appareil : supprimé</value></data>
+  <data name="Sync_Newer" xml:space="preserve"><value>Plus récent</value></data>
+  <data name="Sync_FieldDate" xml:space="preserve"><value>Date</value></data>
+  <data name="Sync_FieldDirection" xml:space="preserve"><value>Sens</value></data>
+  <data name="Sync_FieldChanged" xml:space="preserve"><value>Modifié</value></data>
+  <data name="Sync_ValueNone" xml:space="preserve"><value>Non défini</value></data>
+  <data name="Sync_FieldPinned" xml:space="preserve"><value>Épinglé à l'accueil</value></data>
+  <data name="Sync_ValueYes" xml:space="preserve"><value>Oui</value></data>
+  <data name="Sync_ValueNo" xml:space="preserve"><value>Non</value></data>
+  <data name="Sync_ChangedToday" xml:space="preserve"><value>Aujourd'hui</value></data>
+  <data name="Sync_ChangedDaysAgo_One" xml:space="preserve"><value>il y a {0} jour</value></data>
+  <data name="Sync_ChangedDaysAgo_Few" xml:space="preserve"><value>il y a {0} jours</value></data>
+  <data name="Sync_ChangedDaysAgo_Many" xml:space="preserve"><value>il y a {0} jours</value></data>
+  <data name="Sync_Intro" xml:space="preserve"><value>Gardez vos événements identiques sur tous vos appareils grâce à votre propre stockage cloud. Chiffré, Markd n'a aucun serveur.</value></data>
+  <data name="Sync_SetupWarning" xml:space="preserve"><value>Si vous perdez la phrase secrète de synchronisation, la copie dans le cloud sera illisible. Les données de vos appareils ne sont jamais touchées.</value></data>
+  <data name="Sync_StatusOff" xml:space="preserve"><value>Désactivée</value></data>
+  <data name="Sync_StatusSyncing" xml:space="preserve"><value>Synchronisation en cours</value></data>
+  <data name="Sync_StatusJustNow" xml:space="preserve"><value>Synchronisé à l'instant</value></data>
+  <data name="Sync_StatusMinutesAgo_One" xml:space="preserve"><value>Synchronisé il y a {0} minute</value></data>
+  <data name="Sync_StatusMinutesAgo_Few" xml:space="preserve"><value>Synchronisé il y a {0} minutes</value></data>
+  <data name="Sync_StatusMinutesAgo_Many" xml:space="preserve"><value>Synchronisé il y a {0} minutes</value></data>
+  <data name="Sync_StatusHoursAgo_One" xml:space="preserve"><value>Synchronisé il y a {0} heure</value></data>
+  <data name="Sync_StatusHoursAgo_Few" xml:space="preserve"><value>Synchronisé il y a {0} heures</value></data>
+  <data name="Sync_StatusHoursAgo_Many" xml:space="preserve"><value>Synchronisé il y a {0} heures</value></data>
+  <data name="Sync_StatusDaysAgo_One" xml:space="preserve"><value>Synchronisé il y a {0} jour</value></data>
+  <data name="Sync_StatusDaysAgo_Few" xml:space="preserve"><value>Synchronisé il y a {0} jours</value></data>
+  <data name="Sync_StatusDaysAgo_Many" xml:space="preserve"><value>Synchronisé il y a {0} jours</value></data>
+  <data name="Sync_StatusConflicts_One" xml:space="preserve"><value>Synchronisation en pause : {0} conflit à résoudre</value></data>
+  <data name="Sync_StatusConflicts_Few" xml:space="preserve"><value>Synchronisation en pause : {0} conflits à résoudre</value></data>
+  <data name="Sync_StatusConflicts_Many" xml:space="preserve"><value>Synchronisation en pause : {0} conflits à résoudre</value></data>
+  <data name="Sync_StatusNeedsPassphrase" xml:space="preserve"><value>Saisissez la phrase secrète de synchronisation</value></data>
+  <data name="Sync_StatusSignInAgain" xml:space="preserve"><value>Reconnectez-vous</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>Hors ligne, nouvel essai à venir</value></data>
+  <data name="Sync_StatusUpdateApp" xml:space="preserve"><value>Les données du cloud viennent d'un Markd plus récent : mettez l'application à jour</value></data>
+  <data name="Sync_StatusUnreadable" xml:space="preserve"><value>Les données du cloud sont illisibles</value></data>
+  <data name="Sync_StatusProviderUnavailable" xml:space="preserve"><value>{0} n'est pas disponible sur cet appareil</value></data>
+  <data name="Sync_StatusFailed" xml:space="preserve"><value>Échec de la synchronisation, nouvel essai à venir</value></data>
+  <data name="Sync_StatusDescription" xml:space="preserve"><value>État de la synchronisation</value></data>
+  <data name="Sync_ActionResolve" xml:space="preserve"><value>Résoudre</value></data>
+  <data name="Sync_ActionEnterPassphrase" xml:space="preserve"><value>Saisir la phrase secrète</value></data>
+  <data name="Sync_ActionSignIn" xml:space="preserve"><value>Se reconnecter</value></data>
+  <data name="Sync_ActionReplaceCloud" xml:space="preserve"><value>Remplacer les données du cloud</value></data>
+  <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Seul cet appareil est vidé et la synchronisation y est désactivée : tous les événements, étapes et catégories sont supprimés de cet appareil. Le cloud et vos autres appareils conservent tout, et une nouvelle connexion le rétablit. Les paramètres sont conservés.</value></data>
+  <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Les modifications de cet appareil qui n'ont pas encore été synchronisées seront perdues.</value></data>
+  <data name="Settings_EraseFailed" xml:space="preserve"><value>Impossible d'effacer les événements</value></data>
+  <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Ajouter cette sauvegarde ?</value></data>
+  <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>La sauvegarde s'ajoute à ce que vos appareils ont déjà. Rien n'est supprimé, et les événements déjà présents gardent leur version actuelle.</value></data>
+  <data name="Import_Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Import_LegacyMayDuplicate" xml:space="preserve"><value>Cette sauvegarde provient de Markd 1.0. Les événements modifiés depuis peuvent apparaître en double.</value></data>
+  <data name="Import_Added_One" xml:space="preserve"><value>{0} événement ajouté.</value></data>
+  <data name="Import_Added_Few" xml:space="preserve"><value>{0} événements ajoutés.</value></data>
+  <data name="Import_Added_Many" xml:space="preserve"><value>{0} événements ajoutés.</value></data>
+  <data name="Import_Revived_One" xml:space="preserve"><value>{0} événement supprimé restauré.</value></data>
+  <data name="Import_Revived_Few" xml:space="preserve"><value>{0} événements supprimés restaurés.</value></data>
+  <data name="Import_Revived_Many" xml:space="preserve"><value>{0} événements supprimés restaurés.</value></data>
+  <data name="Import_Skipped_One" xml:space="preserve"><value>{0} événement était déjà présent.</value></data>
+  <data name="Import_Skipped_Few" xml:space="preserve"><value>{0} événements étaient déjà présents.</value></data>
+  <data name="Import_Skipped_Many" xml:space="preserve"><value>{0} événements étaient déjà présents.</value></data>
+  <data name="Import_NothingNew" xml:space="preserve"><value>Rien de nouveau à ajouter.</value></data>
+  <data name="Sync_ConnectFailed" xml:space="preserve"><value>Impossible de se connecter au cloud</value></data>
+  <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Phrase secrète de synchronisation modifiée</value></data>
+  <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>Le cloud utilise désormais la nouvelle phrase secrète. Saisissez-la à nouveau sur cet appareil.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Impossible de modifier la phrase secrète de synchronisation</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Impossible de remplacer les données du cloud</value></data>
+  <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Remplacer les données du cloud par cet appareil ?</value></data>
+  <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>Le cloud reçoit les événements de cet appareil sous une nouvelle phrase secrète de synchronisation. Vos autres appareils auront besoin de la nouvelle phrase secrète, puis rajouteront leurs propres événements : des événements supprimés ici peuvent donc revenir.</value></data>
+  <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Déconnecter cet appareil ?</value></data>
+  <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Vos événements restent sur cet appareil. La synchronisation s'arrête ici jusqu'à ce que vous vous reconnectiez.</value></data>
+  <data name="Sync_Disconnect" xml:space="preserve"><value>Déconnecter</value></data>
+  <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Supprimer aussi les données du cloud ?</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Les appareils encore connectés enverront à nouveau leurs événements. Pour supprimer définitivement la copie du cloud, déconnectez-les d'abord.</value></data>
+  <data name="Sync_DeleteCloud" xml:space="preserve"><value>Supprimer les données du cloud</value></data>
+  <data name="Sync_KeepCloud" xml:space="preserve"><value>Les garder</value></data>
+  <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Échec de la déconnexion. Veuillez réessayer.</value></data>
+  <data name="Sync_FailOffline" xml:space="preserve"><value>Impossible de joindre le cloud. Vérifiez la connexion et réessayez.</value></data>
+  <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>La phrase secrète de synchronisation n'ouvre pas les données du cloud.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Un autre appareil vient de configurer la synchronisation avec sa propre phrase secrète. Reconnectez-vous et saisissez celle-ci.</value></data>
+  <data name="Sync_SignInWaiting" xml:space="preserve"><value>En attente de la connexion dans votre navigateur…</value></data>
+  <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>La connexion au compte a échoué. Vérifiez votre accès à Internet et réessayez.</value></data>
+  <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd a besoin de l'autorisation de conserver ses propres données dans votre stockage cloud. Reconnectez-vous et autorisez-la.</value></data>
+  <data name="Sync_BrowserDone" xml:space="preserve"><value>Connexion réussie. Vous pouvez fermer cet onglet et revenir à Markd.</value></data>
+  <data name="Sync_BrowserFailed" xml:space="preserve"><value>La connexion n'a pas abouti. Revenez à Markd et réessayez.</value></data>
+  <data name="Sync_DisconnectSignInFirst" xml:space="preserve"><value>Reconnectez-vous pour supprimer la copie du cloud, ou déconnectez-vous en la gardant.</value></data>
+  <data name="Sync_SectionTitle" xml:space="preserve"><value>Synchronisation</value></data>
+  <data name="Sync_ConnectSub" xml:space="preserve"><value>Connecter cet appareil</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>Synchroniser maintenant</value></data>
+  <data name="Sync_ChangePassphrase" xml:space="preserve"><value>Modifier la phrase secrète de synchronisation</value></data>
+  <data name="Sync_DisconnectDevice" xml:space="preserve"><value>Déconnecter cet appareil</value></data>
+  <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>Remplacer les données du cloud par cet appareil</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>La synchronisation est en pause jusqu'à votre choix. La version choisie détermine le contenu, mais un épinglage ou un changement de catégorie fait séparément sur l'autre appareil est conservé.</value></data>
+  <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>Tout depuis cet appareil</value></data>
+  <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>Tout depuis l'autre appareil</value></data>
+  <data name="Sync_AllNewest" xml:space="preserve"><value>Toujours la plus récente</value></data>
+  <data name="Sync_Compare" xml:space="preserve"><value>Comparer</value></data>
+  <data name="Sync_Apply" xml:space="preserve"><value>Appliquer</value></data>
+  <data name="Sync_Later" xml:space="preserve"><value>Plus tard</value></data>
+  <data name="Sync_PassphraseCreateTitle" xml:space="preserve"><value>Choisissez une phrase secrète de synchronisation</value></data>
+  <data name="Sync_PassphraseCreateMessage" xml:space="preserve"><value>Elle chiffre vos événements dans le cloud. Vos autres appareils en auront besoin pour se connecter.</value></data>
+  <data name="Sync_PassphraseEnterTitle" xml:space="preserve"><value>Saisissez la phrase secrète de synchronisation</value></data>
+  <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>Le cloud contient déjà des événements synchronisés. Saisissez la phrase secrète choisie sur votre autre appareil.</value></data>
+  <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Saisissez la nouvelle phrase secrète de synchronisation</value></data>
+  <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>La phrase secrète a été modifiée sur un autre appareil. Saisissez la nouvelle pour continuer la synchronisation.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>Cet appareil a de nouveau besoin de la phrase secrète de synchronisation. Saisissez celle que vous utilisez sur vos autres appareils.</value></data>
+  <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Modifier la phrase secrète de synchronisation</value></data>
+  <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Vos autres appareils demanderont la nouvelle phrase secrète à la prochaine synchronisation.</value></data>
+  <data name="Sync_PassphraseField" xml:space="preserve"><value>Phrase secrète</value></data>
+  <data name="Sync_PassphraseRepeat" xml:space="preserve"><value>Répétez la phrase secrète</value></data>
+  <data name="Sync_PassphraseForgot" xml:space="preserve"><value>Oubliée ?</value></data>
+  <data name="Sync_PassphraseTooShort" xml:space="preserve"><value>Utilisez au moins 8 caractères.</value></data>
+  <data name="Sync_PassphraseMismatch" xml:space="preserve"><value>Les phrases secrètes ne correspondent pas.</value></data>
+  <data name="Sync_PassphraseContinue" xml:space="preserve"><value>Continuer</value></data>
+  <data name="Sync_Connect" xml:space="preserve"><value>Connecter</value></data>
+  <data name="Sync_ConnectProvider" xml:space="preserve"><value>Connecter {0}</value></data>
+  <data name="Sync_Change" xml:space="preserve"><value>Modifier</value></data>
+  <data name="Sync_ReplaceSub" xml:space="preserve"><value>Si la phrase secrète est oubliée ou si les données du cloud sont illisibles.</value></data>
 </root>

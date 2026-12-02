@@ -1,5 +1,6 @@
 using Markd.Core.Services;
 using Markd.Services;
+using Markd.Services.Sync;
 
 namespace Markd
 {
@@ -9,6 +10,7 @@ namespace Markd
         private readonly NotificationService _notificationService;
         private readonly Queue<MilestoneMoment> _moments = new();
         private bool _showingMoment;
+        private bool _syncStarted;
 
         public App(IServiceProvider services, NotificationService notificationService)
         {
@@ -35,12 +37,28 @@ namespace Markd
             var window = new Window(_services.GetRequiredService<AppShell>());
 #endif
             window.Resumed += OnWindowResumed;
+            // An edit still inside the sync debounce is sent now: the app may not come back (or not soon).
+            window.Stopped += (_, _) =>
+            {
+                FlushSync();
+                // The once-a-minute time zone check pauses in the background; a resume checks at once.
+                _services.GetRequiredService<TimeZoneRealigner>().Stop();
+            };
+            window.Deactivated += (_, _) => FlushSync();
+            window.Destroying += (_, _) =>
+            {
+                FlushSync();
+                StopSync();
+            };
             return window;
         }
 
         protected override async void OnStart()
         {
             base.OnStart();
+            // Started first: it takes the coordinator's gate before anything yields, and a connect only stores its
+            // passphrase after taking that gate, so forgetting an unlinked passphrase can never hit a new connect.
+            var syncInitialized = InitializeSyncAsync();
             ShareSheet.ClearStaged();
 #if WINDOWS
             // A toast click that launched the app is delivered here, once the shell exists to navigate.
@@ -49,6 +67,64 @@ namespace Markd
             _notificationService.StartClock();
             await _notificationService.CheckOnOpenAsync();
             await _notificationService.RescheduleAsync();
+            await StartSyncAsync(syncInitialized);
+        }
+
+        private Task InitializeSyncAsync()
+        {
+            try
+            {
+                return _services.GetRequiredService<SyncCoordinator>().InitializeAsync();
+            }
+            catch (Exception ex)
+            {
+                return Task.FromException(ex);
+            }
+        }
+
+        /// <summary>Waits for the stored sync state, starts the triggers and runs the start-up sync. Never breaks startup.</summary>
+        private async Task StartSyncAsync(Task initialized)
+        {
+            try
+            {
+                await initialized;
+                var scheduler = _services.GetRequiredService<SyncScheduler>();
+                scheduler.Start();
+                _syncStarted = true;
+                await scheduler.OnAppStartAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Starting sync failed: {ex}");
+            }
+        }
+
+        /// <summary>Starts the run of a pending local change; never waits for it and never throws.</summary>
+        private async void FlushSync()
+        {
+            if (!_syncStarted)
+                return;
+
+            try
+            {
+                await _services.GetRequiredService<SyncScheduler>().FlushPendingAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Flushing the pending sync failed: {ex}");
+            }
+        }
+
+        private void StopSync()
+        {
+            try
+            {
+                _services.GetRequiredService<SyncScheduler>().Stop();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Stopping sync failed: {ex}");
+            }
         }
 
         private async void OpenOccasion(int id)
@@ -58,7 +134,31 @@ namespace Markd
 
         private async void OnWindowResumed(object? sender, EventArgs e)
         {
+            try
+            {
+                // First: the milestone check and the sync below count days in the zone the device is in now.
+                var realigner = _services.GetRequiredService<TimeZoneRealigner>();
+                await realigner.CheckAsync();
+                realigner.Start();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Realigning to the new time zone failed: {ex}");
+            }
+
             await _notificationService.CheckOnOpenAsync();
+            try
+            {
+                var scheduler = _services.GetRequiredService<SyncScheduler>();
+                // A window destroyed and recreated by the platform (Android) stopped the triggers; Start is idempotent.
+                if (_syncStarted)
+                    scheduler.Start();
+                await scheduler.OnAppResumedAsync();
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"The resume sync failed: {ex}");
+            }
         }
 
         private void EnqueueMoment(MilestoneMoment moment)

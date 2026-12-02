@@ -6,9 +6,16 @@ public partial class ToastCard : ContentView
     private static readonly TimeSpan Lifetime = TimeSpan.FromSeconds(4.2);
     private bool _closing;
 
-    public ToastCard(string title, string? detail)
+    public ToastCard(string title, string? detail, bool isError = false)
     {
         InitializeComponent();
+        if (isError)
+        {
+            // A failure: an exclamation mark on the danger colour instead of the accent check.
+            Markd.Controls.ThemeColors.Bind(Badge, BackgroundColorProperty, "Danger");
+            BadgeIcon.Glyph = "WinExclamation";
+        }
+
         TitleLabel.Text = title;
         DetailLabel.Text = detail;
         DetailLabel.IsVisible = !string.IsNullOrWhiteSpace(detail);

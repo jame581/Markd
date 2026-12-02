@@ -115,6 +115,7 @@ namespace Markd.Core.Tests
             // Two pinned occasions break the single-pin index halfway through the import.
             var model = new ExportModel
             {
+                SchemaVersion = "1",
                 Occasions =
                 [
                     new OccasionDto { SourceId = 1, Title = "First", IsPinned = true, AnchorDate = new DateTime(2021, 1, 1) },
@@ -133,6 +134,59 @@ namespace Markd.Core.Tests
         }
 
         [Fact]
+        public async Task Import_replaces_by_tombstoning_and_leaves_no_backup_file()
+        {
+            var path = Path.Combine(Path.GetTempPath(), $"markd_imp_{Guid.NewGuid():N}.db");
+            try
+            {
+                using var db = CreateSqliteContext(path);
+                var occasions = new OccasionService(db);
+                var old = await occasions.CreateAsync(new Markd.Core.Domain.Occasion { Title = "old", AnchorDate = DateTime.UtcNow });
+
+                var model = new ExportModel
+                {
+                    SchemaVersion = "1",
+                    Occasions = { new OccasionDto { SourceId = 1, Title = "imported", AnchorDate = DateTime.UtcNow, Direction = "Since", CreatedAt = DateTime.UtcNow } },
+                    Settings = new AppSettingsDto(),
+                };
+                await new ImportService(db).ApplyImportAsync(model);
+
+                Assert.Equal(new[] { "imported" }, (await occasions.GetAllAsync()).Select(o => o.Title));
+                var tomb = await db.Occasions.IgnoreQueryFilters().SingleAsync(o => o.SyncId == old.SyncId);
+                Assert.NotNull(tomb.DeletedAt);
+                Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(path)!, Path.GetFileName(path) + ".backup-*"));
+            }
+            finally
+            {
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
+
+        [Fact]
+        public async Task Import_of_a_v2_file_keeps_its_SyncIds()
+        {
+            var path = Path.Combine(Path.GetTempPath(), $"markd_imp_{Guid.NewGuid():N}.db");
+            try
+            {
+                using var db = CreateSqliteContext(path);
+                var id = Guid.NewGuid();
+                var model = new ExportModel
+                {
+                    Occasions = { new OccasionDto { SyncId = id, Title = "kept", AnchorDay = DateOnly.FromDateTime(DateTime.Today), Direction = "Since", UpdatedAt = DateTime.UtcNow } },
+                };
+                await new ImportService(db).ApplyImportAsync(model);
+
+                Assert.Equal(id, (await db.Occasions.SingleAsync()).SyncId);
+            }
+            finally
+            {
+                Microsoft.Data.Sqlite.SqliteConnection.ClearAllPools();
+                if (File.Exists(path)) File.Delete(path);
+            }
+        }
+
+        [Fact]
         public async Task ParseImportPackageAsync_UnsupportedSchema_ThrowsClearError()
         {
             var dbPath = Path.Combine(Path.GetTempPath(), $"markd_schema_{Guid.NewGuid():N}.db");
@@ -140,7 +194,7 @@ namespace Markd.Core.Tests
             var importer = new ImportService(db);
             var bytes = System.Text.Encoding.UTF8.GetBytes("""
                 {
-                  "schemaVersion": "2",
+                  "schemaVersion": "3",
                   "appVersion": "1.0.0",
                   "exportedAt": "2026-01-01T00:00:00Z",
                   "categories": [],
@@ -150,7 +204,7 @@ namespace Markd.Core.Tests
                 """);
 
             var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => importer.ParseImportPackageAsync(bytes));
-            Assert.Equal("Unsupported import schema version '2'. This app supports schema version 1.", ex.Message);
+            Assert.Equal("Unsupported import schema version '3'. This app supports schema versions 1 and 2.", ex.Message);
         }
 
         [Theory]

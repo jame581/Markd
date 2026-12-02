@@ -1,4 +1,7 @@
+using Markd.Core.Sync;
+using Markd.Desktop.Dialogs;
 using Markd.Services;
+using Markd.Services.Sync;
 using Markd.ViewModels;
 using Microsoft.Maui.Devices;
 
@@ -17,7 +20,76 @@ public static class DesktopRegistration
         services.AddSingleton<IFileExportService, FileSaverExportService>();
         services.AddSingleton<IActionMenuService, ActionSheetMenuService>();
         services.AddSingleton<IPasswordPromptService, DesktopPasswordPromptService>();
+        services.AddSingleton<IConflictResolutionService, DesktopConflictResolutionService>();
+        services.AddSingleton<ISyncPassphrasePromptService, DesktopSyncPassphrasePromptService>();
+        services.AddSingleton<ISignInWaitService, DesktopSignInWaitService>();
     }
+}
+
+/// <summary>
+/// The conflict list as an overlay dialog. Only returns the answers (null for Later or a dismiss); never calls the
+/// sync coordinator, which is waiting for them.
+/// </summary>
+public sealed class DesktopConflictResolutionService(IServiceProvider services) : IConflictResolutionService
+{
+    public Task<IReadOnlyList<ConflictResolution>?> ResolveAsync(IReadOnlyList<SyncConflict> conflicts) =>
+        MainThread.InvokeOnMainThreadAsync(() => services.GetRequiredService<DesktopShellPage>().ResolveConflictsAsync(conflicts));
+}
+
+/// <summary>The sync passphrase as an overlay dialog. Always completes; a dismiss is cancelled.</summary>
+public sealed class DesktopSyncPassphrasePromptService(IServiceProvider services) : ISyncPassphrasePromptService
+{
+    public Task<PassphrasePromptResult> PromptAsync(PassphrasePromptKind kind, bool previousAttemptFailed) =>
+        MainThread.InvokeOnMainThreadAsync(() =>
+            services.GetRequiredService<DesktopShellPage>().PromptSyncPassphraseAsync(kind, previousAttemptFailed));
+}
+
+/// <summary>
+/// Runs a browser sign-in behind a waiting overlay. The overlay's scrim swallows clicks, so the screen that started
+/// the sign-in cannot start a second one; a call that still arrives while one runs is treated as cancelled.
+/// </summary>
+public sealed class DesktopSignInWaitService(IServiceProvider services) : ISignInWaitService
+{
+    private bool _active;
+
+    public Task<T?> RunAsync<T>(string providerName, Func<CancellationToken, Task<T?>> signIn) where T : class =>
+        MainThread.InvokeOnMainThreadAsync(async () =>
+        {
+            if (_active)
+                return null;
+
+            _active = true;
+            try
+            {
+                using var cts = new CancellationTokenSource();
+                var shell = services.GetRequiredService<DesktopShellPage>();
+                var dialog = new SignInWaitDialog(providerName, cts.Cancel);
+                var layer = shell.ShowOverlay(dialog, dialog.Cancel);
+                var window = shell.Window;
+                void OnDestroying(object? sender, EventArgs e) => cts.Cancel();
+                if (window is not null)
+                    window.Destroying += OnDestroying;
+
+                try
+                {
+                    return await signIn(cts.Token);
+                }
+                catch (OperationCanceledException) when (cts.IsCancellationRequested)
+                {
+                    return null;
+                }
+                finally
+                {
+                    if (window is not null)
+                        window.Destroying -= OnDestroying;
+                    await layer.CloseAsync();
+                }
+            }
+            finally
+            {
+                _active = false;
+            }
+        });
 }
 
 /// <summary>Routes and dialogs for view models, resolved lazily so the page can itself depend on view models.</summary>
@@ -42,6 +114,12 @@ public sealed class DesktopFeedbackService(IServiceProvider services) : IFeedbac
     public Task ShowAsync(string title, string? detail = null)
     {
         services.GetRequiredService<DesktopShellPage>().ShowToast(title, detail);
+        return Task.CompletedTask;
+    }
+
+    public Task ShowErrorAsync(string title, string? detail = null)
+    {
+        services.GetRequiredService<DesktopShellPage>().ShowToast(title, detail, isError: true);
         return Task.CompletedTask;
     }
 

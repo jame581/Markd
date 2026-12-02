@@ -10,6 +10,9 @@ public partial class PasswordPage : ContentPage
     public PasswordPage(string fileName, bool previousAttemptFailed)
     {
         InitializeComponent();
+#if ANDROID
+        Platforms.Android.KeyboardAwareDialog.Attach(this);
+#endif
         MessageLabel.Text = string.Format(LocalizationManager.Instance.Culture, Strings.Import_PasswordMessage, fileName);
         ErrorLabel.IsVisible = previousAttemptFailed;
     }

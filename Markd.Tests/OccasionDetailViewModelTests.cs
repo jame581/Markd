@@ -272,7 +272,13 @@ public static class OccasionDetailViewModelTests
             return Task.FromResult(CloneOccasion(restored));
         }
 
-        public Task DeleteAllAsync()
+        public Task PurgeOccasionsAsync()
+        {
+            _occasions.Clear();
+            return Task.CompletedTask;
+        }
+
+        public Task PurgeAllAsync()
         {
             _occasions.Clear();
             return Task.CompletedTask;
@@ -393,6 +399,8 @@ public static class OccasionDetailViewModelTests
             Messages.Add(title);
             return Task.CompletedTask;
         }
+
+        public Task ShowErrorAsync(string title, string? detail = null) => ShowAsync(title, detail);
 
         public Task<bool> ShowUndoAsync(string message)
         {

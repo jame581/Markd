@@ -16,11 +16,11 @@
                     <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="4">
                         <Label Text="{Binding MonthTitle}" FontFamily="FigtreeBold" FontSize="17" VerticalOptions="Center" />
                         <dc:DeskButton Grid.Column="1" Variant="Outline" Glyph="WinChevronLeft" GlyphSize="13" WidthRequest="30" HeightRequest="30"
-                                       CornerRadius="7" ToolTipProperties.Text="{loc:Tr Calendar_PreviousMonth}" Command="{Binding PreviousMonthCommand}" />
+                                       CornerRadius="7" ToolTipProperties.Text="{loc:Tr Calendar_PreviousMonth}" SemanticProperties.Description="{loc:Tr Calendar_PreviousMonth}" Command="{Binding PreviousMonthCommand}" />
                         <dc:DeskButton Grid.Column="2" Variant="Outline" Text="{loc:Tr Occasion_Today}" FontFamily="FigtreeMedium" FontSize="12.5" HeightRequest="30"
                                        CornerRadius="7" Command="{Binding TodayCommand}" />
                         <dc:DeskButton Grid.Column="3" Variant="Outline" Glyph="WinChevronRight" GlyphSize="13" WidthRequest="30" HeightRequest="30"
-                                       CornerRadius="7" ToolTipProperties.Text="{loc:Tr Calendar_NextMonth}" Command="{Binding NextMonthCommand}" />
+                                       CornerRadius="7" ToolTipProperties.Text="{loc:Tr Calendar_NextMonth}" SemanticProperties.Description="{loc:Tr Calendar_NextMonth}" Command="{Binding NextMonthCommand}" />
                     </Grid>
 
                     <Grid ColumnDefinitions="*,*,*,*,*,*,*" ColumnSpacing="6">

@@ -32,3 +32,16 @@ jobs:
         run: dotnet test --project Markd.Core.Tests/Markd.Core.Tests.csproj -c Release
       - name: Markd.Tests
         run: dotnet test --project Markd.Tests/Markd.Tests.csproj -c Release
+
+  site:
+    name: Website
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.4xx
+      - name: Generator self-test
+        run: dotnet run tools/sitegen.cs -- --self-test
+      - name: Pages match the template and strings
+        run: dotnet run tools/sitegen.cs -- --check

@@ -1,6 +1,7 @@
 using Markd.Core.Data;
 using Markd.Core.Domain;
 using Markd.Core.Services;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Markd.Core.Tests;
@@ -139,7 +140,7 @@ public class CoreIntegrationTests
     }
 
     [Fact]
-    public async Task DeleteAllAsync_RemovesOccasionsAndMilestones_WithSqlite()
+    public async Task PurgeOccasionsAsync_RemovesOccasionsAndMilestones_WithSqlite()
     {
         using var scope = CreateScope();
         var service = new OccasionService(scope.Context);
@@ -153,7 +154,7 @@ public class CoreIntegrationTests
 
         await service.AddMilestoneAsync(occasion.Id, 5, "5 days");
 
-        await service.DeleteAllAsync();
+        await service.PurgeOccasionsAsync();
 
         Assert.Empty(await service.GetAllAsync());
         Assert.Empty(scope.Context.Milestones);
@@ -262,7 +263,7 @@ public class CoreIntegrationTests
         await occasions.CreateAsync(new Occasion { Title = "Wedding", AnchorDate = DateTime.UtcNow.Date, CategoryId = category.Id });
         await occasions.GetAllAsync();
 
-        await occasions.DeleteAllAsync();
+        await occasions.PurgeOccasionsAsync();
 
         var importer = new ImportService(scope.Context);
         await importer.ApplyImportAsync(new ExportModel
@@ -276,6 +277,40 @@ public class CoreIntegrationTests
         var trip = Assert.Single(all);
         Assert.Equal("Trip", trip.Title);
         Assert.Equal("Friends", trip.Category?.Name);
+    }
+
+    [Fact]
+    public void AddMarkdCore_can_resolve_the_sync_service_once_the_app_supplies_secrets()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"markd_di_{Guid.NewGuid():N}.db");
+        var services = new ServiceCollection();
+        services.AddMarkdCore(path);
+        services.AddSingleton<Markd.Core.Sync.ISyncSecretStore, FakeSecrets>();
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        var sync = scope.ServiceProvider.GetRequiredService<Markd.Core.Sync.SyncService>();
+        Assert.Same(sync, scope.ServiceProvider.GetRequiredService<Markd.Core.Sync.ISyncService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<Markd.Core.Services.ISnapshotService>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<Markd.Core.Sync.ISyncStateStore>());
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<Markd.Core.Services.IExportService>());   // zone parameters default to local
+        Assert.NotNull(scope.ServiceProvider.GetRequiredService<Markd.Core.Services.IImportService>());
+    }
+
+    [Fact]
+    public void AddMarkdCore_registers_one_gate_for_all_scopes()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"markd_di_{Guid.NewGuid():N}.db");
+        var services = new ServiceCollection();
+        services.AddMarkdCore(path);
+        using var provider = services.BuildServiceProvider();
+
+        using var scope1 = provider.CreateScope();
+        using var scope2 = provider.CreateScope();
+
+        Assert.Same(
+            scope1.ServiceProvider.GetRequiredService<Markd.Core.Sync.SyncGate>(),
+            scope2.ServiceProvider.GetRequiredService<Markd.Core.Sync.SyncGate>());
     }
 
     private static Scope CreateScope()

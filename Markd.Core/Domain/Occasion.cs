@@ -1,8 +1,14 @@
 ﻿namespace Markd.Core.Domain
 {
-    public class Occasion
+    public class Occasion : ISyncEntity
     {
         public int Id { get; set; }
+
+        public Guid SyncId { get; set; } = Guid.NewGuid();
+
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+        public DateTime? DeletedAt { get; set; }
 
         public string Title { get; set; } = string.Empty;
 
@@ -17,6 +23,13 @@
         /// Stored as UTC.
         /// </summary>
         public DateTime AnchorDate { get; set; }
+
+        /// <summary>
+        /// The calendar day the anchor stands for, fixed when the date is chosen (or arrives by sync). Sync sends this
+        /// day, so a device that changes time zone does not see its own events move. Null only before the startup
+        /// backfill has run on rows from 1.0.
+        /// </summary>
+        public DateOnly? AnchorDay { get; set; }
 
         public OccasionDirection Direction { get; set; } = OccasionDirection.Since;
 

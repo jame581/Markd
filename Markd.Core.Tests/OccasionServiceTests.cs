@@ -109,7 +109,7 @@ public class OccasionServiceTests
     }
 
     [Fact]
-    public async Task DeleteAllAsync_RemovesOccasionsAndMilestones()
+    public async Task PurgeOccasionsAsync_RemovesOccasionsAndMilestones()
     {
         using var tuple = CreateService();
 
@@ -128,7 +128,7 @@ public class OccasionServiceTests
         await tuple.Context.Occasions.AddAsync(occasion);
         await tuple.Context.SaveChangesAsync();
 
-        await tuple.Service.DeleteAllAsync();
+        await tuple.Service.PurgeOccasionsAsync();
 
         Assert.Empty(await tuple.Service.GetAllAsync());
         Assert.Empty(tuple.Context.Milestones);
@@ -307,6 +307,107 @@ public class OccasionServiceTests
         await tuple.Service.UpdateAsync(new Occasion { Id = occasion.Id, Title = "Renamed", AnchorDate = occasion.AnchorDate, Direction = OccasionDirection.Since });
 
         Assert.True((await tuple.Service.GetByIdAsync(occasion.Id))!.Milestones.Single().Notified);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_WithTheTrackedEntityItself_SeesTheAnchorMove()
+    {
+        using var tuple = CreateService();
+        var created = await tuple.Service.CreateAsync(new Occasion
+        {
+            Title = "Streak",
+            AnchorDate = LocalMidnightUtc(-10),
+            Direction = OccasionDirection.Since,
+            Milestones = [new Milestone { Label = "One year", ThresholdDays = 365 }]
+        });
+
+        var tracked = (await tuple.Service.GetByIdAsync(created.Id))!;
+        Assert.Same(created, tracked);
+        tracked.AnchorDate = LocalMidnightUtc(-400);
+        await tuple.Service.UpdateAsync(tracked);
+
+        var reloaded = (await tuple.Service.GetByIdAsync(created.Id))!;
+        Assert.Equal(DateOnly.FromDateTime(DateTime.Today.AddDays(-400)), reloaded.AnchorDay);
+        Assert.True(reloaded.Milestones.Single().Notified);
+    }
+
+    [Fact]
+    public async Task RestoreAsync_WithoutTombstone_KeepsTheSnapshotsDayAfterAZoneChange()
+    {
+        var (context, connection) = TestDbFactory.CreateSqliteInMemoryContext();
+        using var scope = new ServiceScope(context, connection, new OccasionService(context, TimeZoneInfo.Utc));
+        var day = new DateOnly(2026, 3, 10);
+        var snapshot = new Occasion
+        {
+            Title = "Trip",
+            AnchorDate = new DateTime(2026, 3, 9, 14, 0, 0, DateTimeKind.Utc),   // midnight of the 10th at UTC+10
+            AnchorDay = day,
+            Direction = OccasionDirection.Since
+        };
+
+        var restored = await scope.Service.RestoreAsync(snapshot);
+
+        Assert.Equal(day, (await scope.Service.GetByIdAsync(restored.Id))!.AnchorDay);
+    }
+
+    [Fact]
+    public async Task SetPinnedAsync_MovingThePinToALowerId_KeepsOnePin()
+    {
+        using var tuple = CreateService();
+        var lower = await tuple.Service.CreateAsync(new Occasion { Title = "Lower", AnchorDate = LocalMidnightUtc(-3) });
+        var higher = await tuple.Service.CreateAsync(new Occasion { Title = "Higher", AnchorDate = LocalMidnightUtc(-3) });
+        await tuple.Service.SetPinnedAsync(higher.Id);
+
+        await tuple.Service.SetPinnedAsync(lower.Id);
+
+        Assert.Equal("Lower", Assert.Single(await tuple.Service.GetAllAsync(), o => o.IsPinned).Title);
+    }
+
+    [Fact]
+    public async Task SetPinnedAsync_MovingThePinToAHigherId_KeepsOnePin()
+    {
+        using var tuple = CreateService();
+        var lower = await tuple.Service.CreateAsync(new Occasion { Title = "Lower", AnchorDate = LocalMidnightUtc(-3) });
+        var higher = await tuple.Service.CreateAsync(new Occasion { Title = "Higher", AnchorDate = LocalMidnightUtc(-3) });
+        await tuple.Service.SetPinnedAsync(lower.Id);
+
+        await tuple.Service.SetPinnedAsync(higher.Id);
+
+        Assert.Equal("Higher", Assert.Single(await tuple.Service.GetAllAsync(), o => o.IsPinned).Title);
+    }
+
+    [Fact]
+    public async Task UpdateAsync_PinningALowerId_KeepsOnePin()
+    {
+        using var tuple = CreateService();
+        var lower = await tuple.Service.CreateAsync(new Occasion { Title = "Lower", AnchorDate = LocalMidnightUtc(-3) });
+        await tuple.Service.CreateAsync(new Occasion { Title = "Higher", AnchorDate = LocalMidnightUtc(-3), IsPinned = true });
+
+        await tuple.Service.UpdateAsync(new Occasion { Id = lower.Id, Title = "Lower", AnchorDate = lower.AnchorDate, IsPinned = true });
+
+        Assert.Equal("Lower", Assert.Single(await tuple.Service.GetAllAsync(), o => o.IsPinned).Title);
+    }
+
+    [Fact]
+    public async Task CreateAsync_Pinned_TakesThePinFromTheOldOne()
+    {
+        using var tuple = CreateService();
+        await tuple.Service.CreateAsync(new Occasion { Title = "Old", AnchorDate = LocalMidnightUtc(-3), IsPinned = true });
+
+        await tuple.Service.CreateAsync(new Occasion { Title = "New", AnchorDate = LocalMidnightUtc(-3), IsPinned = true });
+
+        Assert.Equal("New", Assert.Single(await tuple.Service.GetAllAsync(), o => o.IsPinned).Title);
+    }
+
+    [Fact]
+    public async Task RestoreAsync_PinnedSnapshotWithoutTombstone_TakesThePin()
+    {
+        using var tuple = CreateService();
+        await tuple.Service.CreateAsync(new Occasion { Title = "Old", AnchorDate = LocalMidnightUtc(-3), IsPinned = true });
+
+        await tuple.Service.RestoreAsync(new Occasion { Title = "Restored", AnchorDate = LocalMidnightUtc(-3), IsPinned = true });
+
+        Assert.Equal("Restored", Assert.Single(await tuple.Service.GetAllAsync(), o => o.IsPinned).Title);
     }
 
     private static DateTime LocalMidnightUtc(int dayOffset) =>

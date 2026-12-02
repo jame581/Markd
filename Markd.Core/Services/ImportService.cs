@@ -1,31 +1,34 @@
-using System;
 using System.IO;
-using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
-using System.Text.Json;
 using System.Threading.Tasks;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Markd.Core.Data;
-using Markd.Core.Domain;
 using Markd.Core.Localization;
+using Markd.Core.Sync;
 
 namespace Markd.Core.Services
 {
     public class ImportService : IImportService
     {
         private readonly MarkdDbContext _db;
-        private readonly JsonSerializerOptions _jsonOptions = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-        };
+        private readonly ISnapshotService _snapshots;
+        private readonly ISyncStateStore _syncState;
 
-        public ImportService(MarkdDbContext db)
+        public ImportService(MarkdDbContext db) : this(db, new SnapshotService(db)) { }
+
+        public ImportService(MarkdDbContext db, ISnapshotService snapshots) : this(db, snapshots, new SyncStateStore(db)) { }
+
+        public ImportService(MarkdDbContext db, ISnapshotService snapshots, ISyncStateStore syncState)
         {
             _db = db;
+            _snapshots = snapshots;
+            _syncState = syncState;
         }
+
+        /// <summary>A 1.0 backup: it carries no sync identity, so a restore on a synced device can only match on content.</summary>
+        public static bool IsLegacy(ExportModel model) => model.SchemaVersion == "1";
 
         public async Task<ExportModel> ParseImportPackageAsync(byte[] package, string? passphrase = null)
         {
@@ -33,12 +36,12 @@ namespace Markd.Core.Services
                 throw new InvalidOperationException(Strings.Import_EmptyFile);
 
             if (!MarkdPackage.IsEncrypted(package))
-                return ParseAndValidateImportJson(Encoding.UTF8.GetString(package));
+                return ExportModelJson.Deserialize(Encoding.UTF8.GetString(package));
 
             var plain = await Task.Run(() => MarkdPackage.Decrypt(package, passphrase));
             try
             {
-                return ParseAndValidateImportJson(Encoding.UTF8.GetString(plain));
+                return ExportModelJson.Deserialize(Encoding.UTF8.GetString(plain));
             }
             finally
             {
@@ -46,12 +49,13 @@ namespace Markd.Core.Services
             }
         }
 
-        public async Task ApplyImportAsync(ExportModel model)
+        public async Task<ImportOutcome> ApplyImportAsync(ExportModel model)
         {
-            // Resolve DB file path from connection string (SQLite)
+            var target = ExportModelUpgrade.ToCurrent(model, _snapshots.Zone);   // v1 instants become the days the apply stores
+            ExportModelJson.Validate(target);   // a hand-built v2 model with empty or duplicate SyncIds must not reach the database
+
             var conn = (SqliteConnection)_db.Database.GetDbConnection();
-            var cs = conn.ConnectionString;
-            var dataSource = GetSqliteDataSource(cs);
+            var dataSource = GetSqliteDataSource(conn.ConnectionString);
             string? backupPath = null;
             if (!string.IsNullOrEmpty(dataSource) && File.Exists(dataSource))
             {
@@ -59,137 +63,51 @@ namespace Markd.Core.Services
                 File.Copy(dataSource, backupPath, overwrite: true);
             }
 
-            using var transaction = await _db.Database.BeginTransactionAsync();
-            try
+            ImportOutcome outcome;
+            if (await _syncState.HasSyncStateAsync())
             {
-                var existingMilestones = await _db.Milestones.ToListAsync();
-                var existingOccasions = await _db.Occasions.ToListAsync();
-                var existingCategories = await _db.Categories.ToListAsync();
-
-                if (existingMilestones.Count > 0)
-                    _db.Milestones.RemoveRange(existingMilestones);
-
-                if (existingOccasions.Count > 0)
-                    _db.Occasions.RemoveRange(existingOccasions);
-
-                if (existingCategories.Count > 0)
-                    _db.Categories.RemoveRange(existingCategories);
-
-                await _db.SaveChangesAsync();
-
-                var categoryMap = new System.Collections.Generic.Dictionary<int, int>();
-                foreach (var c in model.Categories)
-                {
-                    var category = new Category
+                // A synced device only adds: nothing is tombstoned, live records stay as they are, and the next sync
+                // uploads the additions as local edits against the kept base. Matching reads local data inside the
+                // apply transaction, so a sync applied in between cannot slip a look-alike past it.
+                ImportOutcome? counted = null;
+                await _snapshots.ApplyAsync(target, new SnapshotApplyOptions(TakeNotifiedFromTarget: true, ApplySettings: true, Additive: true,
+                    PrepareAdditions: local =>
                     {
-                        Name = c.Name,
-                        Emoji = c.Emoji,
-                        ColorHex = c.ColorHex
-                    };
-
-                    _db.Categories.Add(category);
-                    await _db.SaveChangesAsync();
-                    categoryMap[c.SourceId] = category.Id;
-                }
-
-                var occasionMap = new System.Collections.Generic.Dictionary<int, int>();
-                foreach (var o in model.Occasions)
-                {
-                    var occasion = new Occasion
-                    {
-                        Title = o.Title,
-                        Emoji = o.Emoji,
-                        ColorHex = o.ColorHex,
-                        IsPinned = o.IsPinned,
-                        AnchorDate = o.AnchorDate,
-                        Direction = Enum.TryParse<OccasionDirection>(o.Direction, true, out var direction) ? direction : OccasionDirection.Since,
-                        Notes = o.Notes,
-                        CreatedAt = o.CreatedAt,
-                        CategoryId = o.CategorySourceId.HasValue && categoryMap.TryGetValue(o.CategorySourceId.Value, out var categoryId)
-                            ? categoryId
-                            : null
-                    };
-
-                    _db.Occasions.Add(occasion);
-                    await _db.SaveChangesAsync();
-                    occasionMap[o.SourceId] = occasion.Id;
-                }
-
-                foreach (var m in model.Milestones)
-                {
-                    if (!occasionMap.TryGetValue(m.OccasionSourceId, out var occasionId))
-                        continue;
-
-                    _db.Milestones.Add(new Milestone
-                    {
-                        OccasionId = occasionId,
-                        ThresholdDays = m.ThresholdDays,
-                        Label = m.Label,
-                        Notified = m.Notified
-                    });
-                }
-
-                var settingsData = model.Settings ?? new AppSettingsDto();
-                var settings = await _db.AppSettings.FirstOrDefaultAsync();
-                if (settings == null)
-                {
-                    settings = new Core.Domain.AppSettings();
-                    _db.AppSettings.Add(settings);
-                }
-
-                settings.Theme = settingsData.Theme;
-                settings.Language = LanguageSetting.IsValid(settingsData.Language) ? settingsData.Language : LanguageSetting.System;
-                settings.NotificationsEnabled = settingsData.NotificationsEnabled;
-
-                await _db.SaveChangesAsync();
-                await transaction.CommitAsync();
+                        var additions = ImportMatcher.SkipMatches(target, local, out var matched);
+                        counted = Count(additions, local, matched);
+                        return additions;
+                    }));
+                outcome = counted ?? throw new InvalidOperationException("The additive apply did not prepare the additions.");
             }
-            catch (Exception)
+            else
             {
-                // The rollback restores the data. Copying the backup over the file here would race the open
-                // connection, so the backup stays on disk for manual recovery only. The app keeps one context for
-                // its whole session, so the rolled-back entities must also leave the change tracker.
-                await transaction.RollbackAsync();
-                _db.ChangeTracker.Clear();
-                throw;
+                // Records missing from the file become tombstones, so the replace also reaches other synced devices.
+                // On failure the transaction rolls back and the backup stays for manual recovery.
+                await _snapshots.ApplyAsync(target, new SnapshotApplyOptions(TakeNotifiedFromTarget: true, ApplySettings: true));
+                outcome = new ImportOutcome(false, target.Occasions.Count(o => o.DeletedAt is null), 0, 0);
             }
+
+            if (backupPath is not null)
+            {
+                try { File.Delete(backupPath); }
+                catch (Exception) { /* the startup sweep removes it later */ }
+            }
+
+            return outcome;
         }
 
-        private ExportModel ParseAndValidateImportJson(string json)
+        private static ImportOutcome Count(ExportModel additions, ExportModel local, int matched)
         {
-            ExportModel? model;
-            try
+            var localDeleted = local.Occasions.ToDictionary(o => o.SyncId, o => o.DeletedAt is not null);
+            int added = 0, revived = 0, skipped = matched;
+            foreach (var o in additions.Occasions.Where(o => o.DeletedAt is null))
             {
-                model = JsonSerializer.Deserialize<ExportModel>(json, _jsonOptions);
-            }
-            catch (JsonException ex)
-            {
-                throw new InvalidOperationException(Strings.Import_InvalidJson, ex);
+                if (!localDeleted.TryGetValue(o.SyncId, out var deleted)) added++;
+                else if (deleted) revived++;
+                else skipped++;
             }
 
-            if (model == null)
-                throw new InvalidOperationException(Strings.Import_InvalidJson);
-
-            ValidateModel(model);
-            return model;
-        }
-
-        private static void ValidateModel(ExportModel model)
-        {
-            if (string.IsNullOrWhiteSpace(model.SchemaVersion))
-                throw new InvalidOperationException(Strings.Import_MissingSchemaVersion);
-
-            if (!string.Equals(model.SchemaVersion, "1", StringComparison.Ordinal))
-                throw new InvalidOperationException(string.Format(LocalizationManager.Instance.Culture, Strings.Import_UnsupportedSchema, model.SchemaVersion));
-
-            if (model.Categories.Any(c => string.IsNullOrWhiteSpace(c.Name)))
-                throw new InvalidOperationException(Strings.Import_MissingCategoryName);
-
-            if (model.Occasions.Any(o => string.IsNullOrWhiteSpace(o.Title)))
-                throw new InvalidOperationException(Strings.Import_MissingOccasionTitle);
-
-            if (model.Milestones.Any(m => string.IsNullOrWhiteSpace(m.Label)))
-                throw new InvalidOperationException(Strings.Import_MissingMilestoneLabel);
+            return new ImportOutcome(true, added, revived, skipped);
         }
 
         private static string? GetSqliteDataSource(string connectionString)

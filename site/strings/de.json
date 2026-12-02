@@ -1,0 +1,108 @@
+{
+  "lang": "de",
+  "languageName": "Deutsch",
+  "languageSwitcherLabel": "Sprache",
+  "meta": {
+    "title": "Markd: Zählen Sie die Tage, die zählen",
+    "description": "Markd zählt die Tage seit oder bis zu den Daten, die Ihnen wichtig sind, mit Meilensteinen auf dem Weg. Kostenlos für Windows und Android, ohne Werbung, ohne Markd-Konto."
+  },
+  "nav": {
+    "label": "Bereiche",
+    "features": "Funktionen",
+    "privacy": "Datenschutz",
+    "download": "Download"
+  },
+  "hero": {
+    "eyebrow": "Tageszähler für Windows und Android",
+    "title": "Zählen Sie die Tage, die zählen.",
+    "text": "Markieren Sie ein Datum, und Markd zählt die Tage seitdem oder bis dahin: ein erster Tag, eine Serie, ein Geburtstag, eine Reise. Meilensteine auf dem Weg sagen Ihnen, wann es Zeit zum Feiern ist.",
+    "small": "Kostenlos · Keine Werbung · Kein Markd-Konto",
+    "desktopAlt": "Markd unter Windows: Startseite mit nach Kategorien gruppierten Anlässen und einem angehefteten Anlass, der seine Tage zählt",
+    "phoneAlt": "Markd unter Android: Startseite mit einem angehefteten Anlass, der seine Tage zählt"
+  },
+  "badges": {
+    "googlePlay": {
+      "src": "assets/badges/google-play-de.png",
+      "alt": "Jetzt bei Google Play"
+    },
+    "microsoftStore": {
+      "src": "assets/badges/microsoft-store-de.svg",
+      "srcDark": "assets/badges/microsoft-store-de-light.svg",
+      "alt": "Vom Microsoft Store herunterladen"
+    }
+  },
+  "images": {
+    "homeDesktopLight": "assets/screenshots/desktop-home-light.png",
+    "homeDesktopDark": "assets/screenshots/desktop-home-dark.png",
+    "homePhoneLight": "assets/screenshots/phone-home-light.png",
+    "homePhoneDark": "assets/screenshots/phone-home-dark.png",
+    "milestoneDesktopLight": "assets/screenshots/desktop-milestone-light.png",
+    "milestoneDesktopDark": "assets/screenshots/desktop-milestone-dark.png",
+    "calendarPhoneLight": "assets/screenshots/phone-calendar-light.png",
+    "calendarPhoneDark": "assets/screenshots/phone-calendar-dark.png",
+    "categoriesPhoneLight": "assets/screenshots/phone-categories-light.png",
+    "categoriesPhoneDark": "assets/screenshots/phone-categories-dark.png"
+  },
+  "features": {
+    "title": "Alles, was ein Tageszähler können sollte. Nichts Überflüssiges.",
+    "text": "Markd bewahrt die Daten, die Ihnen wichtig sind, an einem ruhigen Ort auf und übernimmt das Zählen für Sie.",
+    "since": {
+      "title": "Seit oder bis",
+      "text": "Zählen Sie ab einem ersten Tag hoch oder bis zu einer Reise herunter. Jeder Anlass zeigt seine Tage auf einen Blick, darunter die genauen Jahre, Monate und Tage, und der wichtigste bleibt oben auf der Startseite angeheftet.",
+      "imageAlt": "Startseite unter Android mit Anlässen, die seit oder bis zu einem Datum zählen"
+    },
+    "milestones": {
+      "title": "Meilensteine, die einen Moment wert sind",
+      "text": "100 Tage, ein Jahr, 1000 Tage. Markd behält die kommenden Meilensteine im Blick, zeigt, wie weit der nächste entfernt ist, und hält den Moment fest, in dem Sie ihn erreichen.",
+      "imageAlt": "Ein Meilenstein unter Windows: 730 Tage, zwei Jahre seit dem Einzug in die Wohnung"
+    },
+    "calendar": {
+      "title": "Ihr Monat auf einen Blick",
+      "text": "Der Kalender zeigt alle Anlässe und Meilensteine des Monats, damit Sie kein Geburtstag und kein Jahrestag überrascht.",
+      "imageAlt": "Kalender unter Android mit Anlässen an ihren Tagen",
+      "secondImageAlt": "Kategorien unter Android, jede mit eigener Farbe"
+    },
+    "reminders": {
+      "title": "Erinnerungen, die pünktlich kommen",
+      "text": "Eine Benachrichtigung unter Android oder Windows, wenn ein Meilenstein erreicht ist."
+    },
+    "backups": {
+      "title": "Sicherungen mit Schloss",
+      "text": "Exportieren Sie alles in eine Datei, auf Wunsch mit Passwort geschützt, und stellen Sie sie auf jedem Gerät wieder her."
+    },
+    "languages": {
+      "title": "In Ihrer Sprache, hell oder dunkel",
+      "text": "English, Čeština, Deutsch und Français, mit einem hellen und einem dunklen Design, das Ihrem Gerät folgt."
+    }
+  },
+  "privacy": {
+    "title": "Privat von Grund auf",
+    "text": "Die Daten, die Sie markieren, können persönlich sein. Markd bewahrt sie auf Ihrem Gerät auf, und nichts über Sie gelangt irgendwohin, wohin Sie es nicht selbst geschickt haben.",
+    "policyLink": "Datenschutzerklärung (auf Englisch)",
+    "noAccount": {
+      "strong": "Kein Markd-Konto.",
+      "text": "Keine Registrierung nötig."
+    },
+    "noAds": {
+      "strong": "Keine Werbung, keine Nutzungsanalyse.",
+      "text": "Markd verfolgt nicht, was Sie tun."
+    },
+    "onDevice": {
+      "strong": "Auf Ihrem Gerät.",
+      "text": "Ihre Anlässe werden auf dem Smartphone oder PC gespeichert, den Sie nutzen."
+    },
+    "sync": {
+      "badge": "Neu in 1.1",
+      "strong": "Optionale Synchronisierung, verschlüsselt.",
+      "text": "Halten Sie Smartphone und PC über Ihr eigenes OneDrive oder Google Drive auf demselben Stand. Ihre Daten werden mit Ihrer eigenen Passphrase verschlüsselt, bevor sie das Gerät verlassen. Ausgeschaltet, bis Sie sie einschalten."
+    }
+  },
+  "cta": {
+    "title": "Fangen Sie an zu zählen.",
+    "text": "Kostenlos für Windows und Android."
+  },
+  "footer": {
+    "privacy": "Datenschutzerklärung (auf Englisch)",
+    "source": "Quellcode auf GitHub"
+  }
+}

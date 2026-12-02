@@ -30,8 +30,10 @@
   <data name="Settings_YourData" xml:space="preserve"><value>Vaše data</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk nebo OneDrive, nebo ji nasdílejte.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Nahradí vše v telefonu</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Přidá se k tomu, co už vaše zařízení mají</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Smazat všechny události</value></data>
-  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto zařízení. Nic se nenahrává, takže se nic nesynchronizuje. Před výměnou telefonu proveďte export.</value></data>
+  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto zařízení. Před výměnou telefonu zapněte výše synchronizaci nebo exportujte zálohu.</value></data>
+  <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto zařízení. Nic se nenahrává, takže se nic nesynchronizuje. Před výměnou telefonu proveďte export.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>O aplikaci Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>Použije se okamžitě, není třeba nic ukládat</value></data>
   <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
@@ -41,7 +43,9 @@
   <data name="Settings_ImportShort" xml:space="preserve"><value>Importovat</value></data>
   <data name="Settings_EraseAllShort" xml:space="preserve"><value>Smazat vše</value></data>
   <data name="Settings_EraseAllSub" xml:space="preserve"><value>Všechny události a milníky. Kategorie a nastavení zůstanou zachovány.</value></data>
-  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Nic se nenahrává, takže se nic nesynchronizuje. Před přechodem na jiný počítač proveďte export.</value></data>
+  <data name="Settings_EraseAllSubSynced" xml:space="preserve"><value>Vymaže jen toto zařízení a vypne na něm synchronizaci. Cloud a vaše ostatní zařízení si všechno ponechají.</value></data>
+  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Před přechodem na jiný počítač zapněte výše synchronizaci nebo exportujte zálohu.</value></data>
+  <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Nic se nenahrává, takže se nic nesynchronizuje. Před přechodem na jiný počítač proveďte export.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>r</value></data>
   <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>d</value></data>
@@ -90,7 +94,8 @@
   <data name="Home_EmptyTitle" xml:space="preserve"><value>Zatím nic není označeno</value></data>
   <data name="Home_EmptyHint" xml:space="preserve"><value>Vyberte datum, na kterém záleží: první den, poslední den, den, ke kterému se blížíte. Markd za vás počítá dny.</value></data>
   <data name="Home_AddFirst" xml:space="preserve"><value>Přidat první událost</value></data>
-  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Žádný účet. Žádné reklamy. Vše zůstává v tomto telefonu.</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vaše události zůstávají v tomto telefonu, dokud nezapnete synchronizaci.</value></data>
+  <data name="Home_EmptyFootnoteNoSync" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vše zůstává v tomto telefonu.</value></data>
   <data name="Home_NewOccasion" xml:space="preserve"><value>Nová událost</value></data>
   <data name="Home_AboutMarkd" xml:space="preserve"><value>O aplikaci Markd</value></data>
   <data name="Detail_Milestones" xml:space="preserve"><value>Milníky</value></data>
@@ -186,7 +191,8 @@
   <data name="Desk_MoreIcons" xml:space="preserve"><value>Další ikony</value></data>
   <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>Vyberte datum, na kterém záleží: první den, poslední den, den, na který čekáte. Markd od něj počítá.</value></data>
   <data name="Home_AddFirstDesktop" xml:space="preserve"><value>Vytvořit první událost</value></data>
-  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Žádný účet. Žádné reklamy. Vše zůstává v tomto počítači.</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vaše události zůstávají v tomto počítači, dokud nezapnete synchronizaci.</value></data>
+  <data name="Home_EmptyFootnoteDesktopNoSync" xml:space="preserve"><value>Žádný účet Markd. Žádné reklamy. Vše zůstává v tomto počítači.</value></data>
   <data name="Home_AllOccasions" xml:space="preserve"><value>Všechny události</value></data>
   <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>Vzhled, oznámení a vaše místní data</value></data>
   <data name="Common_Add" xml:space="preserve"><value>Přidat</value></data>
@@ -222,7 +228,7 @@
   <data name="Import_Open" xml:space="preserve"><value>Otevřít</value></data>
   <data name="Import_Replace" xml:space="preserve"><value>Nahradit</value></data>
   <data name="Import_FileTooLarge" xml:space="preserve"><value>Tento soubor je na zálohu Markd příliš velký.</value></data>
-  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Nepodporovaná verze schématu importu „{0}“. Aplikace podporuje verzi 1.</value></data>
+  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>Nepodporovaná verze schématu importu „{0}“. Aplikace podporuje verze 1 a 2.</value></data>
   <data name="Import_EmptyFile" xml:space="preserve"><value>Vybraný soubor je prázdný.</value></data>
   <data name="Import_InvalidJson" xml:space="preserve"><value>Vybraný soubor není platný export Markd ve formátu JSON.</value></data>
   <data name="Import_MissingSchemaVersion" xml:space="preserve"><value>Vybranému souboru chybí verze schématu.</value></data>
@@ -347,4 +353,128 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Form_ChangesSavedTitle" xml:space="preserve"><value>Změny uloženy</value></data>
   <data name="Form_SavedSince" xml:space="preserve"><value>{0} · počítá se od {1}</value></data>
   <data name="Form_SavedUntil" xml:space="preserve"><value>{0} · počítá se do {1}</value></data>
+  <data name="Sync_ConflictsHeader_One" xml:space="preserve"><value>{0} položka se změnila na obou zařízeních</value></data>
+  <data name="Sync_ConflictsHeader_Few" xml:space="preserve"><value>{0} položky se změnily na obou zařízeních</value></data>
+  <data name="Sync_ConflictsHeader_Many" xml:space="preserve"><value>{0} položek se změnilo na obou zařízeních</value></data>
+  <data name="Sync_KindOccasion" xml:space="preserve"><value>Událost</value></data>
+  <data name="Sync_KindCategory" xml:space="preserve"><value>Kategorie</value></data>
+  <data name="Sync_KindMilestone" xml:space="preserve"><value>Milník</value></data>
+  <data name="Sync_ThisDevice" xml:space="preserve"><value>Toto zařízení</value></data>
+  <data name="Sync_ThisDeviceDeleted" xml:space="preserve"><value>Toto zařízení: smazáno</value></data>
+  <data name="Sync_OtherDevice" xml:space="preserve"><value>Jiné zařízení</value></data>
+  <data name="Sync_OtherDeviceDeleted" xml:space="preserve"><value>Jiné zařízení: smazáno</value></data>
+  <data name="Sync_Newer" xml:space="preserve"><value>Novější</value></data>
+  <data name="Sync_FieldDate" xml:space="preserve"><value>Datum</value></data>
+  <data name="Sync_FieldDirection" xml:space="preserve"><value>Směr</value></data>
+  <data name="Sync_FieldChanged" xml:space="preserve"><value>Změněno</value></data>
+  <data name="Sync_ValueNone" xml:space="preserve"><value>Nenastaveno</value></data>
+  <data name="Sync_FieldPinned" xml:space="preserve"><value>Připnuto na hlavní stránku</value></data>
+  <data name="Sync_ValueYes" xml:space="preserve"><value>Ano</value></data>
+  <data name="Sync_ValueNo" xml:space="preserve"><value>Ne</value></data>
+  <data name="Sync_ChangedToday" xml:space="preserve"><value>Dnes</value></data>
+  <data name="Sync_ChangedDaysAgo_One" xml:space="preserve"><value>před {0} dnem</value></data>
+  <data name="Sync_ChangedDaysAgo_Few" xml:space="preserve"><value>před {0} dny</value></data>
+  <data name="Sync_ChangedDaysAgo_Many" xml:space="preserve"><value>před {0} dny</value></data>
+  <data name="Sync_Intro" xml:space="preserve"><value>Mějte své události stejné na všech zařízeních díky vlastnímu cloudovému úložišti. Šifrovaně, Markd nemá žádný server.</value></data>
+  <data name="Sync_SetupWarning" xml:space="preserve"><value>Pokud heslo synchronizace ztratíte, kopii v cloudu nepůjde přečíst. Data na vašich zařízeních tím nikdy nebudou dotčena.</value></data>
+  <data name="Sync_StatusOff" xml:space="preserve"><value>Vypnuto</value></data>
+  <data name="Sync_StatusSyncing" xml:space="preserve"><value>Synchronizuje se</value></data>
+  <data name="Sync_StatusJustNow" xml:space="preserve"><value>Synchronizováno před chvílí</value></data>
+  <data name="Sync_StatusMinutesAgo_One" xml:space="preserve"><value>Synchronizováno před {0} minutou</value></data>
+  <data name="Sync_StatusMinutesAgo_Few" xml:space="preserve"><value>Synchronizováno před {0} minutami</value></data>
+  <data name="Sync_StatusMinutesAgo_Many" xml:space="preserve"><value>Synchronizováno před {0} minutami</value></data>
+  <data name="Sync_StatusHoursAgo_One" xml:space="preserve"><value>Synchronizováno před {0} hodinou</value></data>
+  <data name="Sync_StatusHoursAgo_Few" xml:space="preserve"><value>Synchronizováno před {0} hodinami</value></data>
+  <data name="Sync_StatusHoursAgo_Many" xml:space="preserve"><value>Synchronizováno před {0} hodinami</value></data>
+  <data name="Sync_StatusDaysAgo_One" xml:space="preserve"><value>Synchronizováno před {0} dnem</value></data>
+  <data name="Sync_StatusDaysAgo_Few" xml:space="preserve"><value>Synchronizováno před {0} dny</value></data>
+  <data name="Sync_StatusDaysAgo_Many" xml:space="preserve"><value>Synchronizováno před {0} dny</value></data>
+  <data name="Sync_StatusConflicts_One" xml:space="preserve"><value>Synchronizace pozastavena: {0} konflikt k vyřešení</value></data>
+  <data name="Sync_StatusConflicts_Few" xml:space="preserve"><value>Synchronizace pozastavena: {0} konflikty k vyřešení</value></data>
+  <data name="Sync_StatusConflicts_Many" xml:space="preserve"><value>Synchronizace pozastavena: {0} konfliktů k vyřešení</value></data>
+  <data name="Sync_StatusNeedsPassphrase" xml:space="preserve"><value>Zadejte heslo synchronizace</value></data>
+  <data name="Sync_StatusSignInAgain" xml:space="preserve"><value>Přihlaste se znovu</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>Offline, zkusí to znovu</value></data>
+  <data name="Sync_StatusUpdateApp" xml:space="preserve"><value>Data v cloudu jsou z novější verze Markd: aktualizujte aplikaci</value></data>
+  <data name="Sync_StatusUnreadable" xml:space="preserve"><value>Data v cloudu nejde přečíst</value></data>
+  <data name="Sync_StatusProviderUnavailable" xml:space="preserve"><value>{0} není na tomto zařízení k dispozici</value></data>
+  <data name="Sync_StatusFailed" xml:space="preserve"><value>Synchronizace selhala, zkusí to znovu</value></data>
+  <data name="Sync_StatusDescription" xml:space="preserve"><value>Stav synchronizace</value></data>
+  <data name="Sync_ActionResolve" xml:space="preserve"><value>Vyřešit</value></data>
+  <data name="Sync_ActionEnterPassphrase" xml:space="preserve"><value>Zadat heslo</value></data>
+  <data name="Sync_ActionSignIn" xml:space="preserve"><value>Přihlásit se znovu</value></data>
+  <data name="Sync_ActionReplaceCloud" xml:space="preserve"><value>Nahradit data v cloudu</value></data>
+  <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Vymažou se jen data v tomto zařízení a synchronizace se na něm vypne: všechny události, milníky a kategorie z něj zmizí. Cloud a vaše ostatní zařízení si všechno ponechají a po novém připojení se data vrátí. Nastavení zůstanou zachována.</value></data>
+  <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Změny v tomto zařízení, které se ještě nesynchronizovaly, budou ztraceny.</value></data>
+  <data name="Settings_EraseFailed" xml:space="preserve"><value>Události se nepodařilo smazat</value></data>
+  <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Přidat tuto zálohu?</value></data>
+  <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>Záloha se přidá k tomu, co už vaše zařízení mají. Nic se nesmaže a události, které tu už jsou, si ponechají svou současnou podobu.</value></data>
+  <data name="Import_Add" xml:space="preserve"><value>Přidat</value></data>
+  <data name="Import_LegacyMayDuplicate" xml:space="preserve"><value>Tato záloha pochází z Markd 1.0. Události změněné od jejího vytvoření se mohou objevit dvakrát.</value></data>
+  <data name="Import_Added_One" xml:space="preserve"><value>Přidána {0} událost.</value></data>
+  <data name="Import_Added_Few" xml:space="preserve"><value>Přidány {0} události.</value></data>
+  <data name="Import_Added_Many" xml:space="preserve"><value>Přidáno {0} událostí.</value></data>
+  <data name="Import_Revived_One" xml:space="preserve"><value>Obnovena {0} smazaná událost.</value></data>
+  <data name="Import_Revived_Few" xml:space="preserve"><value>Obnoveny {0} smazané události.</value></data>
+  <data name="Import_Revived_Many" xml:space="preserve"><value>Obnoveno {0} smazaných událostí.</value></data>
+  <data name="Import_Skipped_One" xml:space="preserve"><value>{0} událost už tu byla.</value></data>
+  <data name="Import_Skipped_Few" xml:space="preserve"><value>{0} události už tu byly.</value></data>
+  <data name="Import_Skipped_Many" xml:space="preserve"><value>{0} událostí už tu bylo.</value></data>
+  <data name="Import_NothingNew" xml:space="preserve"><value>Nic nového k přidání.</value></data>
+  <data name="Sync_ConnectFailed" xml:space="preserve"><value>Nepodařilo se připojit ke cloudu</value></data>
+  <data name="Sync_PassphraseChanged" xml:space="preserve"><value>Heslo synchronizace změněno</value></data>
+  <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>Cloud teď používá nové heslo. Zadejte ho v tomto zařízení znovu.</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>Heslo synchronizace se nepodařilo změnit</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>Data v cloudu se nepodařilo nahradit</value></data>
+  <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>Nahradit data v cloudu tímto zařízením?</value></data>
+  <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>Cloud dostane události z tohoto zařízení pod novým heslem synchronizace. Vaše ostatní zařízení budou potřebovat nové heslo a pak přidají zpět své vlastní události, takže se události smazané zde mohou vrátit.</value></data>
+  <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>Odpojit toto zařízení?</value></data>
+  <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>Vaše události v tomto zařízení zůstanou. Synchronizace se tu zastaví, dokud se znovu nepřipojíte.</value></data>
+  <data name="Sync_Disconnect" xml:space="preserve"><value>Odpojit</value></data>
+  <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>Smazat i data v cloudu?</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>Zařízení, která jsou stále připojená, do cloudu znovu nahrají své události. Pokud chcete data z cloudu odstranit natrvalo, nejdřív tato zařízení odpojte.</value></data>
+  <data name="Sync_DeleteCloud" xml:space="preserve"><value>Smazat data v cloudu</value></data>
+  <data name="Sync_KeepCloud" xml:space="preserve"><value>Ponechat</value></data>
+  <data name="Sync_DisconnectFailed" xml:space="preserve"><value>Odpojení se nepodařilo. Zkuste to znovu.</value></data>
+  <data name="Sync_FailOffline" xml:space="preserve"><value>Cloud není dostupný. Zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>Heslo synchronizace data v cloudu neotevře.</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>Jiné zařízení právě nastavilo synchronizaci s vlastním heslem. Připojte se znovu a zadejte to heslo.</value></data>
+  <data name="Sync_SignInWaiting" xml:space="preserve"><value>Čekání na přihlášení v prohlížeči…</value></data>
+  <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>Přihlášení se nepodařilo. Zkontrolujte připojení a zkuste to znovu.</value></data>
+  <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd potřebuje oprávnění ukládat svá data do vašeho cloudového úložiště. Přihlaste se znovu a povolte ho.</value></data>
+  <data name="Sync_BrowserDone" xml:space="preserve"><value>Přihlášení proběhlo. Tuto kartu můžete zavřít a vrátit se do Markd.</value></data>
+  <data name="Sync_BrowserFailed" xml:space="preserve"><value>Přihlášení nebylo dokončeno. Vraťte se do Markd a zkuste to znovu.</value></data>
+  <data name="Sync_DisconnectSignInFirst" xml:space="preserve"><value>Pro smazání kopie v cloudu se znovu přihlaste, nebo se odpojte a kopii ponechte.</value></data>
+  <data name="Sync_SectionTitle" xml:space="preserve"><value>Synchronizace</value></data>
+  <data name="Sync_ConnectSub" xml:space="preserve"><value>Připojit toto zařízení</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>Synchronizovat teď</value></data>
+  <data name="Sync_ChangePassphrase" xml:space="preserve"><value>Změnit heslo synchronizace</value></data>
+  <data name="Sync_DisconnectDevice" xml:space="preserve"><value>Odpojit toto zařízení</value></data>
+  <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>Nahradit data v cloudu tímto zařízením</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>Synchronizace čeká na vaši volbu. O obsahu rozhodne verze, kterou zvolíte, připnutí nebo změna kategorie provedená zvlášť na druhém zařízení se ale zachová.</value></data>
+  <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>Vše z tohoto zařízení</value></data>
+  <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>Vše z druhého zařízení</value></data>
+  <data name="Sync_AllNewest" xml:space="preserve"><value>Vždy novější</value></data>
+  <data name="Sync_Compare" xml:space="preserve"><value>Porovnat</value></data>
+  <data name="Sync_Apply" xml:space="preserve"><value>Použít</value></data>
+  <data name="Sync_Later" xml:space="preserve"><value>Později</value></data>
+  <data name="Sync_PassphraseCreateTitle" xml:space="preserve"><value>Zvolte heslo synchronizace</value></data>
+  <data name="Sync_PassphraseCreateMessage" xml:space="preserve"><value>Šifruje vaše události v cloudu. Ostatní zařízení ho budou potřebovat k připojení.</value></data>
+  <data name="Sync_PassphraseEnterTitle" xml:space="preserve"><value>Zadejte heslo synchronizace</value></data>
+  <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>V cloudu už jsou synchronizované události. Zadejte heslo, které jste zvolili na druhém zařízení.</value></data>
+  <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>Zadejte nové heslo synchronizace</value></data>
+  <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>Heslo bylo změněno na jiném zařízení. Zadejte nové, aby synchronizace pokračovala.</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>Toto zařízení potřebuje heslo synchronizace znovu. Zadejte to, které používáte na ostatních zařízeních.</value></data>
+  <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>Změna hesla synchronizace</value></data>
+  <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>Ostatní zařízení si o nové heslo řeknou při další synchronizaci.</value></data>
+  <data name="Sync_PassphraseField" xml:space="preserve"><value>Heslo synchronizace</value></data>
+  <data name="Sync_PassphraseRepeat" xml:space="preserve"><value>Heslo znovu</value></data>
+  <data name="Sync_PassphraseForgot" xml:space="preserve"><value>Zapomněli jste ho?</value></data>
+  <data name="Sync_PassphraseTooShort" xml:space="preserve"><value>Použijte alespoň 8 znaků.</value></data>
+  <data name="Sync_PassphraseMismatch" xml:space="preserve"><value>Hesla se neshodují.</value></data>
+  <data name="Sync_PassphraseContinue" xml:space="preserve"><value>Pokračovat</value></data>
+  <data name="Sync_Connect" xml:space="preserve"><value>Připojit</value></data>
+  <data name="Sync_ConnectProvider" xml:space="preserve"><value>Připojit {0}</value></data>
+  <data name="Sync_Change" xml:space="preserve"><value>Změnit</value></data>
+  <data name="Sync_ReplaceSub" xml:space="preserve"><value>Když zapomenete heslo synchronizace nebo data v cloudu nejde přečíst.</value></data>
 </root>
