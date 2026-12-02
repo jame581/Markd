@@ -59,6 +59,9 @@ public sealed class SyncCoordinator(
     /// </summary>
     private volatile bool _connectChoseNewPassphrase;
 
+    /// <summary>Providers whose creation failure is already logged (see <see cref="ProviderOrNull"/>).</summary>
+    private readonly HashSet<string> _providerFailuresLogged = [];
+
     /// <summary>An interactive sign-in still running after this long counts as cancelled.</summary>
     internal TimeSpan SignInTimeout { get; set; } = TimeSpan.FromMinutes(5);
 
@@ -733,11 +736,20 @@ public sealed class SyncCoordinator(
     {
         try
         {
-            return catalog.Get(providerId);
+            var provider = catalog.Get(providerId);
+            lock (_providerFailuresLogged)
+                _providerFailuresLogged.Remove(providerId);
+            return provider;
         }
         catch (Exception ex)
         {
-            logger.LogWarning("Creating the {Provider} provider failed: {Error}", providerId, ex.GetType().Name);
+            // Tried again on every run (a fixed folder then works), but logged once until it next succeeds: the status
+            // is rebuilt often.
+            bool first;
+            lock (_providerFailuresLogged)
+                first = _providerFailuresLogged.Add(providerId);
+            if (first)
+                logger.LogWarning("Creating the {Provider} provider failed: {Error}", providerId, ex.GetType().Name);
             return null;
         }
     }

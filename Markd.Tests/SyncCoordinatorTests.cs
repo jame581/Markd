@@ -3,6 +3,7 @@ using Markd.Core.Localization;
 using Markd.Core.Sync;
 using Markd.Services;
 using Markd.Services.Sync;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Maui.Devices;
 using Xunit;
@@ -24,6 +25,7 @@ public class SyncCoordinatorTests
     private readonly FakePassphrasePrompt _prompt = new();
     private readonly FakeShell _shell = new();
     private readonly FakeFeedback _feedback = new();
+    private readonly CapturingLogger _log = new();
 
     public SyncCoordinatorTests() => _sync = new FakeSyncService(_state, _secrets);
 
@@ -35,7 +37,7 @@ public class SyncCoordinatorTests
         _shell.Dispatcher = _dispatcher;
         _resolver.SyncCallCount = () => _sync.SyncCalls.Count;
         return new SyncCoordinator(new FakeSession(_sync, _state), _catalog, _resolver, _refresher, _dispatcher,
-            _secrets, _prompt, new FakeSignInWait(), _shell, _feedback, NullLogger<SyncCoordinator>.Instance);
+            _secrets, _prompt, new FakeSignInWait(), _shell, _feedback, _log);
     }
 
     private void Link(string? lastAttempt = "Synced")
@@ -671,6 +673,25 @@ public class SyncCoordinatorTests
         Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
         Assert.False(coordinator.IsLinked);
         Assert.Empty(_sync.SyncCalls);
+    }
+
+    [Fact]
+    public async Task Linked_ProviderCannotBeCreated_IsLoggedOnce_NotOnEveryRun()
+    {
+        Link();
+        _catalog.CreateError = new IOException("The folder is a file.");
+        var coordinator = Create();
+        await coordinator.InitializeAsync();
+
+        for (var i = 0; i < 3; i++)
+            await coordinator.SyncNowAsync(SyncTrigger.Manual);
+
+        Assert.Single(_log.Messages, m => m.Contains("provider failed"));
+
+        // Still tried every time: once the folder is fixed, the link works again.
+        _catalog.CreateError = null;
+        await coordinator.SyncNowAsync(SyncTrigger.Manual);
+        Assert.Single(_sync.SyncCalls);
     }
 
     [Fact]
@@ -1637,6 +1658,21 @@ public class SyncCoordinatorTests
         public Task<RemoteFile?> DownloadAsync(CancellationToken ct) => throw new NotSupportedException();
         public Task<string> UploadAsync(byte[] data, string? expectedRevision, CancellationToken ct) => throw new NotSupportedException();
         public Task DeleteAsync(CancellationToken ct) => throw new NotSupportedException();
+    }
+
+    internal sealed class CapturingLogger : ILogger<SyncCoordinator>
+    {
+        public List<string> Messages { get; } = [];
+
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+
+        public bool IsEnabled(LogLevel logLevel) => true;
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            lock (Messages)
+                Messages.Add(formatter(state, exception));
+        }
     }
 
     internal sealed class FakeSecrets : ISyncSecretStore
