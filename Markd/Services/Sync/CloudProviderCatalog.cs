@@ -12,7 +12,7 @@ public sealed record CloudProviderRegistration(
 
 /// <summary>
 /// The catalog built from the registrations made at start-up. Each available provider is created on first use and
-/// kept for the app session.
+/// kept for the app session. A factory that throws is tried again on the next use (the exception is not cached).
 /// </summary>
 public sealed class CloudProviderCatalog : ICloudProviderCatalog
 {
@@ -24,7 +24,7 @@ public sealed class CloudProviderCatalog : ICloudProviderCatalog
         _registrations = registrations.ToDictionary(r => r.Id);
         _providers = _registrations.Values
             .Where(r => r.IsAvailable)
-            .ToDictionary(r => r.Id, r => new Lazy<ICloudSyncProvider>(r.CreateProvider));
+            .ToDictionary(r => r.Id, r => new Lazy<ICloudSyncProvider>(r.CreateProvider, LazyThreadSafetyMode.PublicationOnly));
         Available = _registrations.Values
             .Where(r => r.IsAvailable)
             .Select(r => new CloudProviderOption(r.Id, r.DisplayName))

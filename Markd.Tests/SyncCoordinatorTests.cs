@@ -658,6 +658,38 @@ public class SyncCoordinatorTests
     // ---- Connect ----
 
     [Fact]
+    public async Task Connect_ProviderCannotBeCreated_ShowsAConnectFailure_AndStaysOff()
+    {
+        _catalog.CreateError = new IOException("The folder is a file.");
+        var coordinator = Create();
+        await coordinator.InitializeAsync();
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(Strings.Sync_ConnectFailed, Assert.Single(_feedback.Errors));
+        Assert.Equal(Strings.Backup_UnexpectedError, Assert.Single(_feedback.Details));
+        Assert.Equal(SyncStatusKind.Off, coordinator.Status.Kind);
+        Assert.False(coordinator.IsLinked);
+        Assert.Empty(_sync.SyncCalls);
+    }
+
+    [Fact]
+    public async Task Linked_ProviderCannotBeCreated_NeverThrows_AndKeepsTheLink()
+    {
+        Link();
+        _catalog.CreateError = new IOException("The folder is a file.");
+        var coordinator = Create();
+        await coordinator.InitializeAsync();
+
+        await coordinator.SyncNowAsync(SyncTrigger.Manual);
+        await coordinator.SyncNowAsync(SyncTrigger.Timer);
+
+        Assert.Empty(_sync.SyncCalls);
+        Assert.Equal(SyncStatusKind.ProviderUnavailable, coordinator.Status.Kind);
+        Assert.True(_state.Value.IsConnected);
+    }
+
+    [Fact]
     public async Task Connect_EmptyCloud_AsksForANewPassphrase_StoresIt_AndSyncsAlthoughNotLinked()
     {
         var coordinator = Create();
@@ -1535,7 +1567,15 @@ public class SyncCoordinatorTests
             set => Provider.Auth = value;
         }
 
-        public ICloudSyncProvider? Get(string providerId) => providerId == ProviderId && !Unavailable ? Provider : null;
+        /// <summary>Thrown by <see cref="Get"/>, as a provider factory that fails (a sync folder path that is a file).</summary>
+        public Exception? CreateError { get; set; }
+
+        public ICloudSyncProvider? Get(string providerId)
+        {
+            if (providerId == ProviderId && CreateError is { } error)
+                throw error;
+            return providerId == ProviderId && !Unavailable ? Provider : null;
+        }
 
         public string? DisplayNameOf(string providerId) => providerId == ProviderId ? "Test cloud" : null;
 

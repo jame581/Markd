@@ -29,6 +29,23 @@ public class CloudProviderCatalogTests
     }
 
     [Fact]
+    public void AFactoryThatFailed_IsTriedAgainOnTheNextUse()
+    {
+        var calls = 0;
+        var catalog = new CloudProviderCatalog([Registration("local-folder", available: true, () =>
+        {
+            if (++calls == 1)
+                throw new IOException("The folder is a file.");
+            return new SyncCoordinatorTests.FakeProvider();
+        })]);
+
+        Assert.Throws<IOException>(() => catalog.Get("local-folder"));
+        Assert.NotNull(catalog.Get("local-folder"));
+        Assert.Same(catalog.Get("local-folder"), catalog.Get("local-folder"));
+        Assert.Equal(2, calls);
+    }
+
+    [Fact]
     public void UnknownId_HasNothing()
     {
         var catalog = new CloudProviderCatalog([Registration("local-folder", available: true)]);

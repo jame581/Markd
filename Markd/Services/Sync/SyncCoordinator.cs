@@ -152,8 +152,20 @@ public sealed class SyncCoordinator(
     /// </summary>
     public async Task ConnectAsync(string providerId)
     {
-        if (catalog.Get(providerId) is not { } provider)
+        ICloudSyncProvider provider;
+        try
+        {
+            if (catalog.Get(providerId) is not { } available)
+                return;
+            provider = available;
+        }
+        catch (Exception ex)
+        {
+            // Creating the provider failed (a debug sync folder that is a file, say): nothing changed yet.
+            logger.LogWarning("Creating the {Provider} provider failed: {Error}", providerId, ex.GetType().Name);
+            await ShowErrorAsync(Strings.Sync_ConnectFailed, FailureDetail(ex));
             return;
+        }
 
         var auth = catalog.AuthFor(providerId);
         try
@@ -311,7 +323,7 @@ public sealed class SyncCoordinator(
         try
         {
             var state = await LoadStateUnderGateAsync();
-            if (!state.IsConnected || state.ProviderId is not { } providerId || catalog.Get(providerId) is null)
+            if (!state.IsConnected || state.ProviderId is not { } providerId || ProviderOrNull(providerId) is null)
                 return;
 
             if (catalog.AuthFor(providerId) is not { } auth)
@@ -457,7 +469,7 @@ public sealed class SyncCoordinator(
         try
         {
             var state = await LoadStateAsync();
-            var provider = (state.ProviderId is { } id ? catalog.Get(id) : null) ?? _connecting;
+            var provider = (state.ProviderId is { } id ? ProviderOrNull(id) : null) ?? _connecting;
             if (provider is null)
                 deleteRemote = false;
             var result = await Task.Run(() => session.Sync.DisconnectAsync(provider, deleteRemote));
@@ -686,6 +698,23 @@ public sealed class SyncCoordinator(
         _ => Strings.Backup_UnexpectedError,
     };
 
+    /// <summary>
+    /// The linked provider, or null when this build lacks it or it cannot be created: either way the link stays and the
+    /// status says the provider is unavailable, instead of the failure escaping to the UI thread.
+    /// </summary>
+    private ICloudSyncProvider? ProviderOrNull(string providerId)
+    {
+        try
+        {
+            return catalog.Get(providerId);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning("Creating the {Provider} provider failed: {Error}", providerId, ex.GetType().Name);
+            return null;
+        }
+    }
+
     private static string FailureDetail(Exception ex) => ex switch
     {
         SignInFailedException { InnerException: SignInMissingPermissionException } => Strings.Sync_SignInMissingPermission,
@@ -722,7 +751,7 @@ public sealed class SyncCoordinator(
         {
             var state = await LoadStateAsync();
             _isLinked = state.IsConnected;
-            if (!state.IsConnected || (state.ProviderId is { } id && catalog.Get(id) is not null))
+            if (!state.IsConnected || (state.ProviderId is { } id && ProviderOrNull(id) is not null))
                 return;
 
             var result = await Task.Run(() => session.Sync.ForgetLinkAsync());
@@ -745,7 +774,7 @@ public sealed class SyncCoordinator(
         {
             var state = await LoadStateAsync();
             _isLinked = state.IsConnected;
-            return state.IsConnected && state.ProviderId is { } id ? catalog.Get(id) : null;
+            return state.IsConnected && state.ProviderId is { } id ? ProviderOrNull(id) : null;
         }
         finally
         {
@@ -952,7 +981,7 @@ public sealed class SyncCoordinator(
             var state = await LoadStateAsync();
             _isLinked = state.IsConnected;
             var connecting = !state.IsConnected ? _connecting : null;
-            var provider = connecting ?? (state.IsConnected && state.ProviderId is { } id ? catalog.Get(id) : null);
+            var provider = connecting ?? (state.IsConnected && state.ProviderId is { } id ? ProviderOrNull(id) : null);
             if (provider is null)
             {
                 _pendingConflicts = [];
@@ -1060,7 +1089,7 @@ public sealed class SyncCoordinator(
         if (!state.IsConnected || state.ProviderId is not { } providerId)
             return OffStatus;
 
-        if (catalog.Get(providerId) is null)
+        if (ProviderOrNull(providerId) is null)
             return BuildStatus(SyncStatusKind.ProviderUnavailable, state, providerId, 0);
 
         var kind = Enum.TryParse<SyncOutcome>(state.LastAttemptResult, out var outcome) ? KindOf(outcome) : SyncStatusKind.Idle;
