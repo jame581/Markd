@@ -56,6 +56,14 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
+                    <Grid Style="{StaticResource RowGrid}" ColumnDefinitions="*,Auto">
+                        <Label Text="{loc:Tr Settings_Language}" Style="{StaticResource M3ListText}" />
+                        <Label Grid.Column="1" Text="{Binding SelectedLanguage.Label}" Style="{StaticResource M3RowSub}" FontSize="15" VerticalOptions="Center" />
+                        <Picker Grid.ColumnSpan="2" ItemsSource="{Binding Languages}"
+                                ItemDisplayBinding="{Binding Label, x:DataType=vm:LanguageOption}"
+                                SelectedItem="{Binding SelectedLanguage}"
+                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" TitleColor="Transparent" />
+                    </Grid>
                 </VerticalStackLayout>
 
                 <BoxView Style="{StaticResource SectionDivider}" />
@@ -155,14 +163,6 @@
 
                 <VerticalStackLayout>
                     <Label Text="{loc:Tr Settings_YourData}" Style="{StaticResource M3SectionHeader}" Padding="16,4,16,10" />
-                    <Grid Style="{StaticResource RowGrid}" ColumnDefinitions="*,Auto">
-                        <Label Text="{loc:Tr Settings_Language}" Style="{StaticResource M3ListText}" />
-                        <Label Grid.Column="1" Text="{Binding SelectedLanguage.Label}" Style="{StaticResource M3RowSub}" FontSize="15" VerticalOptions="Center" />
-                        <Picker Grid.ColumnSpan="2" ItemsSource="{Binding Languages}"
-                                ItemDisplayBinding="{Binding Label, x:DataType=vm:LanguageOption}"
-                                SelectedItem="{Binding SelectedLanguage}"
-                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" TitleColor="Transparent" />
-                    </Grid>
                     <Grid Style="{StaticResource RowGrid}">
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding ExportCommand}" />
