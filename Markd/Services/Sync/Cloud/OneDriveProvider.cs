@@ -211,8 +211,14 @@ public sealed class OneDriveProvider(
         }
     }
 
-    private static bool IsItemNotFound(CloudResponse response) =>
-        response.Status == HttpStatusCode.NotFound && ErrorCode(response.Body) == "itemNotFound";
+    /// <summary>A 404 that can mean a missing app folder: itemNotFound in any case, or no error code at all.</summary>
+    private static bool IsItemNotFound(CloudResponse response)
+    {
+        if (response.Status != HttpStatusCode.NotFound)
+            return false;
+        var code = ErrorCode(response.Body);
+        return code is null || string.Equals(code, "itemNotFound", StringComparison.OrdinalIgnoreCase);
+    }
 
     private static bool IsRedirect(HttpStatusCode status) =>
         status is HttpStatusCode.Found or HttpStatusCode.MovedPermanently or HttpStatusCode.SeeOther

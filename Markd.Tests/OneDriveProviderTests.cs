@@ -240,6 +240,22 @@ public class OneDriveProviderTests
         Assert.Single(http.Requests);
     }
 
+    [Theory]
+    [InlineData(null)]
+    [InlineData("ItemNotFound")]
+    public async Task Create_404_WithoutACodeOrInAnotherCase_CreatesTheAppFolder(string? code)
+    {
+        var (provider, http, _) = Create();
+        http.Respond(HttpStatusCode.NotFound, code is null ? null : Error(code))
+            .Respond(HttpStatusCode.OK, """{"id":"01ROOT"}""")
+            .Respond(HttpStatusCode.Created, Item("01NEW", ETag1));
+
+        var revision = await provider.UploadAsync([1], null, TestContext.Current.CancellationToken);
+
+        Assert.Equal("01NEW:" + ETag1, revision);
+        Assert.Equal(3, http.Requests.Count);
+    }
+
     [Fact]
     public async Task Create_404_AppFolderRequestFails_ReportsIt()
     {
