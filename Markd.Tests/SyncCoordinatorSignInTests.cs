@@ -98,6 +98,7 @@ public class SyncCoordinatorSignInTests
         _state.Value.ProviderId = ProviderId;
         _state.Value.AccountName = "G";
         _state.Value.AccountLabel = "old@gmail.com";
+        _state.Value.LastSyncUtc = LastSync;
         _state.Value.IsConnected = false;
         _state.Value.LastAttemptResult = "Disconnected";
         _state.Value.BaseSnapshotJson = "{}";
@@ -110,7 +111,7 @@ public class SyncCoordinatorSignInTests
     }
 
     [Fact]
-    public async Task Connect_AfterDisconnect_SyncingShowsTheNewAccount()
+    public async Task Connect_AfterDisconnect_SyncingShowsTheNewAccountAndNoLastSync()
     {
         var coordinator = await CreateAfterDisconnectAsync();
         var release = _sync.BlockNext();
@@ -120,13 +121,14 @@ public class SyncCoordinatorSignInTests
 
         Assert.Equal(SyncStatusKind.Syncing, coordinator.Status.Kind);
         Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+        Assert.Null(coordinator.Status.LastSyncUtc);
 
         release.SetResult(new SyncResult(SyncOutcome.Synced));
         await connect;
     }
 
     [Fact]
-    public async Task Connect_AfterDisconnect_StoppedAtConflicts_ShowsTheNewAccount()
+    public async Task Connect_AfterDisconnect_StoppedAtConflicts_ShowsTheNewAccountAndNoLastSync()
     {
         var coordinator = await CreateAfterDisconnectAsync();
         _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsConflictResolution, [new CategoryConflict(Guid.NewGuid(), null, null, LastSync, LastSync) { Signature = "a" }]));
@@ -135,6 +137,7 @@ public class SyncCoordinatorSignInTests
 
         Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
         Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+        Assert.Null(coordinator.Status.LastSyncUtc);
     }
 
     private void AssertQuietCancel(SyncCoordinator coordinator)

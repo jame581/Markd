@@ -1037,9 +1037,8 @@ public sealed class SyncCoordinator(
             }
 
             // Until a connect links the device, the stored row is the previous link's (kept after a disconnect): its
-            // label belongs to that account, not to the one being connected.
-            await SetStatusAsync(BuildStatus(SyncStatusKind.Syncing, state, provider.Id, 0,
-                connecting is not null ? provider.AccountLabel : state.AccountLabel));
+            // label and last sync belong to that account, not to the one being connected.
+            await SetStatusAsync(BuildStatus(SyncStatusKind.Syncing, state, provider.Id, 0, connecting));
 
             SyncResult result;
             try
@@ -1092,7 +1091,7 @@ public sealed class SyncCoordinator(
             await SetStatusAsync(kind == SyncStatusKind.Off
                 ? OffStatus
                 : BuildStatus(kind, after, after.ProviderId ?? provider.Id, _pendingConflicts.Count,
-                    after.IsConnected || connecting is null ? after.AccountLabel : provider.AccountLabel));
+                    after.IsConnected ? null : connecting));
             return (result, false);
         }
         finally
@@ -1144,13 +1143,13 @@ public sealed class SyncCoordinator(
         return kind == SyncStatusKind.Off ? OffStatus : BuildStatus(kind, state, providerId, 0);
     }
 
-    private SyncStatus BuildStatus(SyncStatusKind kind, SyncState state, string providerId, int conflictCount) =>
-        BuildStatus(kind, state, providerId, conflictCount, state.AccountLabel);
-
-    private SyncStatus BuildStatus(SyncStatusKind kind, SyncState state, string providerId, int conflictCount, string? accountLabel) =>
-        new(kind, state.LastSyncUtc, conflictCount,
+    /// <param name="connecting">The provider of a connect that has not linked the device yet: the status shows its
+    /// account and no last sync, since <paramref name="state"/> still describes the previous link.</param>
+    private SyncStatus BuildStatus(
+        SyncStatusKind kind, SyncState state, string providerId, int conflictCount, ICloudSyncProvider? connecting = null) =>
+        new(kind, connecting is null ? state.LastSyncUtc : null, conflictCount,
             catalog.DisplayNameOf(providerId) ?? (kind == SyncStatusKind.ProviderUnavailable ? providerId : null),
-            accountLabel);
+            connecting is null ? state.AccountLabel : connecting.AccountLabel);
 
     private Task<SyncState> LoadStateAsync() => Task.Run(() => session.State.LoadAsync());
 
