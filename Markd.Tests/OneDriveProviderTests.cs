@@ -35,6 +35,15 @@ public class OneDriveProviderTests
         return (new OneDriveProvider(new HttpClient(http), tokens), http, tokens);
     }
 
+    private static (OneDriveProvider Provider, FakeHttpHandler Http, FakeTokens Tokens, List<TimeSpan> Delays) CreateWithDelays()
+    {
+        var http = new FakeHttpHandler();
+        var tokens = new FakeTokens();
+        var delays = new List<TimeSpan>();
+        var provider = new OneDriveProvider(new HttpClient(http), tokens, delay: (d, _) => { delays.Add(d); return Task.CompletedTask; });
+        return (provider, http, tokens, delays);
+    }
+
     private static string Item(string id, string etag, string modified = Modified) =>
         $$"""{"id":"{{id}}","eTag":"{{etag.Replace("\"", "\\\"")}}","lastModifiedDateTime":"{{modified}}"}""";
 
@@ -163,7 +172,7 @@ public class OneDriveProviderTests
     }
 
     [Fact]
-    public async Task Create_404_CreatesTheAppFolderAndRetriesOnce()
+    public async Task Create_404_CreatesTheAppFolderAndRetries()
     {
         // A Microsoft account that never had the app folder answers the path upload with 404 itemNotFound.
         var (provider, http, _) = Create();
@@ -185,18 +194,50 @@ public class OneDriveProviderTests
     }
 
     [Fact]
-    public async Task Create_404_AfterCreatingTheAppFolder_FailsWithoutLooping()
+    public async Task Create_404_StillMissingAfterTheAppFolder_RetriesWithPausesThenFails()
     {
-        var (provider, http, _) = Create();
+        // A just-created app folder may not be visible to the next upload at once.
+        var (provider, http, _, delays) = CreateWithDelays();
         http.Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
             .Respond(HttpStatusCode.OK, """{"id":"01ROOT"}""")
+            .Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
             .Respond(HttpStatusCode.NotFound, Error("itemNotFound"));
 
         var ex = await Assert.ThrowsAsync<InvalidOperationException>(
             () => provider.UploadAsync([1], null, TestContext.Current.CancellationToken));
 
         Assert.Contains("404", ex.Message);
-        Assert.Equal(3, http.Requests.Count);
+        Assert.Equal(5, http.Requests.Count);
+        Assert.Equal([TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)], delays);
+    }
+
+    [Fact]
+    public async Task Create_404_FolderVisibleOnALaterAttempt_Succeeds()
+    {
+        var (provider, http, _, delays) = CreateWithDelays();
+        http.Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.OK, """{"id":"01ROOT"}""")
+            .Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.Created, Item("01NEW", ETag1));
+
+        var revision = await provider.UploadAsync([1], null, TestContext.Current.CancellationToken);
+
+        Assert.Equal("01NEW:" + ETag1, revision);
+        Assert.Equal([TimeSpan.FromSeconds(1)], delays);
+    }
+
+    [Fact]
+    public async Task Create_404_WithAnotherCode_DoesNotTouchTheAppFolder()
+    {
+        var (provider, http, _) = Create();
+        http.Respond(HttpStatusCode.NotFound, Error("somethingElse"));
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => provider.UploadAsync([1], null, TestContext.Current.CancellationToken));
+
+        Assert.Contains("somethingElse", ex.Message);
+        Assert.Single(http.Requests);
     }
 
     [Fact]

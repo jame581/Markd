@@ -19,9 +19,14 @@ namespace Markd.Services.Sync.Cloud;
 /// <see cref="SyncAuthException"/>, and the caller's cancellation passes through as OperationCanceledException.
 /// </summary>
 public sealed class OneDriveProvider(
-    HttpClient http, IAccessTokenSource tokens, ILogger<OneDriveProvider>? logger = null) : ICloudSyncProvider
+    HttpClient http, IAccessTokenSource tokens, ILogger<OneDriveProvider>? logger = null,
+    Func<TimeSpan, CancellationToken, Task>? delay = null) : ICloudSyncProvider
 {
     private readonly ILogger _logger = logger ?? NullLogger<OneDriveProvider>.Instance;
+    private readonly Func<TimeSpan, CancellationToken, Task> _delay = delay ?? Task.Delay;
+
+    /// <summary>Pauses before each further create after the app folder was created: it may not be visible at once.</summary>
+    private static readonly TimeSpan[] AppFolderRetryDelays = [TimeSpan.FromSeconds(1), TimeSpan.FromSeconds(2)];
 
     private const string ItemUrl = "https://graph.microsoft.com/v1.0/me/drive/special/approot:/markd-sync.markd:";
     private const string ItemsUrl = "https://graph.microsoft.com/v1.0/me/drive/items/";
@@ -114,15 +119,24 @@ public sealed class OneDriveProvider(
 
         var response = await SendAsync(BuildPut, ct);
 
-        // An account that never had the app folder can answer the path upload with 404: reading special/approot
-        // creates the folder (the documented way), then the create is tried once more.
-        if (etag is null && response.Status == HttpStatusCode.NotFound)
+        // An account that never had the app folder can answer the path upload with 404 itemNotFound: reading
+        // special/approot creates the folder (the documented way), then the create is tried again, with short pauses
+        // in case the new folder is not visible to the upload at once.
+        if (etag is null && IsItemNotFound(response))
         {
             _logger.LogInformation("OneDrive has no app folder yet, creating it");
             var folder = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, AppFolderUrl), ct);
             if (!IsSuccess(folder.Status))
                 throw Unexpected("Creating the app folder", folder);
+
             response = await SendAsync(BuildPut, ct);
+            foreach (var pause in AppFolderRetryDelays)
+            {
+                if (!IsItemNotFound(response))
+                    break;
+                await _delay(pause, ct);
+                response = await SendAsync(BuildPut, ct);
+            }
         }
 
         // Create: 409 means the file exists. Update: 412 means changed since it was read, 404 deleted by another
@@ -196,6 +210,9 @@ public sealed class OneDriveProvider(
             return response;
         }
     }
+
+    private static bool IsItemNotFound(CloudResponse response) =>
+        response.Status == HttpStatusCode.NotFound && ErrorCode(response.Body) == "itemNotFound";
 
     private static bool IsRedirect(HttpStatusCode status) =>
         status is HttpStatusCode.Found or HttpStatusCode.MovedPermanently or HttpStatusCode.SeeOther
