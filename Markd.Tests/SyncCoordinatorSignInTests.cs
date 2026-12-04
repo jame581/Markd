@@ -92,6 +92,51 @@ public class SyncCoordinatorSignInTests
         Assert.True(_state.Value.IsConnected);
     }
 
+    /// <summary>A link to account "G" that was disconnected (the row and its label are kept); now signed in as "B".</summary>
+    private async Task<SyncCoordinator> CreateAfterDisconnectAsync()
+    {
+        _state.Value.ProviderId = ProviderId;
+        _state.Value.AccountName = "G";
+        _state.Value.AccountLabel = "old@gmail.com";
+        _state.Value.IsConnected = false;
+        _state.Value.LastAttemptResult = "Disconnected";
+        _state.Value.BaseSnapshotJson = "{}";
+        _auth.Account = new CloudAccount("B", "b@x.com");
+        _catalog.Provider.Info = null;
+        _prompt.Results.Enqueue(Typed("pw-b"));
+        var coordinator = Create();
+        await coordinator.InitializeAsync();
+        return coordinator;
+    }
+
+    [Fact]
+    public async Task Connect_AfterDisconnect_SyncingShowsTheNewAccount()
+    {
+        var coordinator = await CreateAfterDisconnectAsync();
+        var release = _sync.BlockNext();
+
+        var connect = coordinator.ConnectAsync(ProviderId);
+        await _sync.Entered.Task;
+
+        Assert.Equal(SyncStatusKind.Syncing, coordinator.Status.Kind);
+        Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+
+        release.SetResult(new SyncResult(SyncOutcome.Synced));
+        await connect;
+    }
+
+    [Fact]
+    public async Task Connect_AfterDisconnect_StoppedAtConflicts_ShowsTheNewAccount()
+    {
+        var coordinator = await CreateAfterDisconnectAsync();
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsConflictResolution, [new CategoryConflict(Guid.NewGuid(), null, null, LastSync, LastSync) { Signature = "a" }]));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
+        Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+    }
+
     private void AssertQuietCancel(SyncCoordinator coordinator)
     {
         Assert.Empty(_feedback.Titles);
