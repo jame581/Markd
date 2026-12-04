@@ -1036,8 +1036,7 @@ public sealed class SyncCoordinator(
                 return (null, false);
             }
 
-            // Until a connect links the device, the stored row is the previous link's (kept after a disconnect): its
-            // label and last sync belong to that account, not to the one being connected.
+            // Until a connect links the device, the stored row may be a previous link's (kept after a disconnect).
             await SetStatusAsync(BuildStatus(SyncStatusKind.Syncing, state, provider.Id, 0, connecting));
 
             SyncResult result;
@@ -1143,13 +1142,23 @@ public sealed class SyncCoordinator(
         return kind == SyncStatusKind.Off ? OffStatus : BuildStatus(kind, state, providerId, 0);
     }
 
-    /// <param name="connecting">The provider of a connect that has not linked the device yet: the status shows its
-    /// account and no last sync, since <paramref name="state"/> still describes the previous link.</param>
+    /// <param name="connecting">The provider of a connect that has not linked the device yet. When
+    /// <paramref name="state"/> is a previous link to another provider or account (kept after a disconnect), the
+    /// status shows the connecting provider and account, and no last sync. A reconnect of the same account keeps them.</param>
     private SyncStatus BuildStatus(
-        SyncStatusKind kind, SyncState state, string providerId, int conflictCount, ICloudSyncProvider? connecting = null) =>
-        new(kind, connecting is null ? state.LastSyncUtc : null, conflictCount,
+        SyncStatusKind kind, SyncState state, string providerId, int conflictCount, ICloudSyncProvider? connecting = null)
+    {
+        if (connecting is not null
+            && (!string.Equals(state.ProviderId, connecting.Id, StringComparison.Ordinal)
+                || !string.Equals(state.AccountName, connecting.AccountName, StringComparison.Ordinal)))
+        {
+            return new(kind, null, conflictCount, catalog.DisplayNameOf(connecting.Id), connecting.AccountLabel);
+        }
+
+        return new(kind, state.LastSyncUtc, conflictCount,
             catalog.DisplayNameOf(providerId) ?? (kind == SyncStatusKind.ProviderUnavailable ? providerId : null),
-            connecting is null ? state.AccountLabel : connecting.AccountLabel);
+            state.AccountLabel);
+    }
 
     private Task<SyncState> LoadStateAsync() => Task.Run(() => session.State.LoadAsync());
 

@@ -93,10 +93,10 @@ public class SyncCoordinatorSignInTests
     }
 
     /// <summary>A link to account "G" that was disconnected (the row and its label are kept); now signed in as "B".</summary>
-    private async Task<SyncCoordinator> CreateAfterDisconnectAsync()
+    private async Task<SyncCoordinator> CreateAfterDisconnectAsync(string oldProviderId = ProviderId, string oldAccount = "G")
     {
-        _state.Value.ProviderId = ProviderId;
-        _state.Value.AccountName = "G";
+        _state.Value.ProviderId = oldProviderId;
+        _state.Value.AccountName = oldAccount;
         _state.Value.AccountLabel = "old@gmail.com";
         _state.Value.LastSyncUtc = LastSync;
         _state.Value.IsConnected = false;
@@ -138,6 +138,32 @@ public class SyncCoordinatorSignInTests
         Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
         Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
         Assert.Null(coordinator.Status.LastSyncUtc);
+    }
+
+    [Fact]
+    public async Task Connect_AfterDisconnectFromAnotherProvider_StoppedAtConflicts_ShowsTheNewProvider()
+    {
+        var coordinator = await CreateAfterDisconnectAsync(oldProviderId: "other-cloud");
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsConflictResolution, [new CategoryConflict(Guid.NewGuid(), null, null, LastSync, LastSync) { Signature = "a" }]));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
+        Assert.Equal("Test cloud", coordinator.Status.ProviderName);
+        Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+        Assert.Null(coordinator.Status.LastSyncUtc);
+    }
+
+    [Fact]
+    public async Task Connect_AfterDisconnect_SameAccount_StoppedAtConflicts_KeepsItsLastSync()
+    {
+        var coordinator = await CreateAfterDisconnectAsync(oldAccount: "B");
+        _sync.Results.Enqueue(new SyncResult(SyncOutcome.NeedsConflictResolution, [new CategoryConflict(Guid.NewGuid(), null, null, LastSync, LastSync) { Signature = "a" }]));
+
+        await coordinator.ConnectAsync(ProviderId);
+
+        Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
+        Assert.Equal(LastSync, coordinator.Status.LastSyncUtc);
     }
 
     private void AssertQuietCancel(SyncCoordinator coordinator)
