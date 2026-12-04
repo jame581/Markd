@@ -164,6 +164,26 @@ public class SyncCoordinatorSignInTests
 
         Assert.Equal(SyncStatusKind.Conflicts, coordinator.Status.Kind);
         Assert.Equal(LastSync, coordinator.Status.LastSyncUtc);
+        // Like SyncService: the label the provider reports now, the stored one only when it reports none.
+        Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+        Assert.Equal("Test cloud", coordinator.Status.ProviderName);
+    }
+
+    [Fact]
+    public async Task Connect_AfterDisconnect_SameAccount_SyncingKeepsItsLastSyncWithTheCurrentLabel()
+    {
+        var coordinator = await CreateAfterDisconnectAsync(oldAccount: "B");
+        var release = _sync.BlockNext();
+
+        var connect = coordinator.ConnectAsync(ProviderId);
+        await _sync.Entered.Task;
+
+        Assert.Equal(SyncStatusKind.Syncing, coordinator.Status.Kind);
+        Assert.Equal(LastSync, coordinator.Status.LastSyncUtc);
+        Assert.Equal("b@x.com", coordinator.Status.AccountLabel);
+
+        release.SetResult(new SyncResult(SyncOutcome.Synced));
+        await connect;
     }
 
     private void AssertQuietCancel(SyncCoordinator coordinator)

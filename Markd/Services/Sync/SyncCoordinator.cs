@@ -1144,20 +1144,23 @@ public sealed class SyncCoordinator(
 
     /// <param name="connecting">The provider of a connect that has not linked the device yet. When
     /// <paramref name="state"/> is a previous link to another provider or account (kept after a disconnect), the
-    /// status shows the connecting provider and account, and no last sync. A reconnect of the same account keeps them.</param>
+    /// status shows the connecting provider and account, and no last sync. A reconnect of the same account keeps its
+    /// last sync and, like SyncService, shows the label the provider reports now. No account id on the same provider
+    /// is the same link signed out, as in SyncService.</param>
     private SyncStatus BuildStatus(
         SyncStatusKind kind, SyncState state, string providerId, int conflictCount, ICloudSyncProvider? connecting = null)
     {
         if (connecting is not null
             && (!string.Equals(state.ProviderId, connecting.Id, StringComparison.Ordinal)
-                || !string.Equals(state.AccountName, connecting.AccountName, StringComparison.Ordinal)))
+                || (connecting.AccountName is not null
+                    && !string.Equals(state.AccountName, connecting.AccountName, StringComparison.Ordinal))))
         {
             return new(kind, null, conflictCount, catalog.DisplayNameOf(connecting.Id), connecting.AccountLabel);
         }
 
         return new(kind, state.LastSyncUtc, conflictCount,
             catalog.DisplayNameOf(providerId) ?? (kind == SyncStatusKind.ProviderUnavailable ? providerId : null),
-            state.AccountLabel);
+            connecting?.AccountLabel ?? state.AccountLabel);
     }
 
     private Task<SyncState> LoadStateAsync() => Task.Run(() => session.State.LoadAsync());
