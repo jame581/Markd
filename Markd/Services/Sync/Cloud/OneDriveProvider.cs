@@ -27,6 +27,7 @@ public sealed class OneDriveProvider(
     private const string ItemsUrl = "https://graph.microsoft.com/v1.0/me/drive/items/";
     private const string MetadataUrl = ItemUrl + "?$select=id,eTag,lastModifiedDateTime";
     private const string CreateUrl = ItemUrl + "/content?@microsoft.graph.conflictBehavior=fail";
+    private const string AppFolderUrl = "https://graph.microsoft.com/v1.0/me/drive/special/approot?$select=id";
 
     /// <summary>Graph's limit for a simple (single request) upload as documented when this was written.</summary>
     private const int MaxSimpleUploadBytes = 4 * 1024 * 1024;
@@ -100,18 +101,29 @@ public sealed class OneDriveProvider(
             etag = expectedRevision[(separator + 1)..];
         }
 
-        var response = await SendAsync(
-            () =>
+        HttpRequestMessage BuildPut()
+        {
+            var request = new HttpRequestMessage(HttpMethod.Put, url)
             {
-                var request = new HttpRequestMessage(HttpMethod.Put, url)
-                {
-                    Content = new ByteArrayContent(data) { Headers = { ContentType = new MediaTypeHeaderValue("application/octet-stream") } },
-                };
-                if (etag is not null)
-                    request.Headers.TryAddWithoutValidation("If-Match", etag);
-                return request;
-            },
-            ct);
+                Content = new ByteArrayContent(data) { Headers = { ContentType = new MediaTypeHeaderValue("application/octet-stream") } },
+            };
+            if (etag is not null)
+                request.Headers.TryAddWithoutValidation("If-Match", etag);
+            return request;
+        }
+
+        var response = await SendAsync(BuildPut, ct);
+
+        // An account that never had the app folder can answer the path upload with 404: reading special/approot
+        // creates the folder (the documented way), then the create is tried once more.
+        if (etag is null && response.Status == HttpStatusCode.NotFound)
+        {
+            _logger.LogInformation("OneDrive has no app folder yet, creating it");
+            var folder = await SendAsync(() => new HttpRequestMessage(HttpMethod.Get, AppFolderUrl), ct);
+            if (!IsSuccess(folder.Status))
+                throw Unexpected("Creating the app folder", folder);
+            response = await SendAsync(BuildPut, ct);
+        }
 
         // Create: 409 means the file exists. Update: 412 means changed since it was read, 404 deleted by another
         // device, and 409 is treated the same way because a conflict is always the safe answer.

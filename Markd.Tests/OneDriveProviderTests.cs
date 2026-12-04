@@ -163,6 +163,57 @@ public class OneDriveProviderTests
     }
 
     [Fact]
+    public async Task Create_404_CreatesTheAppFolderAndRetriesOnce()
+    {
+        // A Microsoft account that never had the app folder answers the path upload with 404 itemNotFound.
+        var (provider, http, _) = Create();
+        http.Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.OK, """{"id":"01ROOT"}""")
+            .Respond(HttpStatusCode.Created, Item("01NEW", ETag1));
+
+        var revision = await provider.UploadAsync(Encoding.UTF8.GetBytes("PAYLOAD"), null, TestContext.Current.CancellationToken);
+
+        Assert.Equal("01NEW:" + ETag1, revision);
+        Assert.Collection(http.Requests,
+            first => Assert.Equal((HttpMethod.Put, Base + "/content?@microsoft.graph.conflictBehavior=fail"), (first.Method, first.Url)),
+            folder => Assert.Equal((HttpMethod.Get, "https://graph.microsoft.com/v1.0/me/drive/special/approot?$select=id"), (folder.Method, folder.Url)),
+            retry =>
+            {
+                Assert.Equal((HttpMethod.Put, Base + "/content?@microsoft.graph.conflictBehavior=fail"), (retry.Method, retry.Url));
+                Assert.Equal("PAYLOAD", Encoding.UTF8.GetString(retry.Body));
+            });
+    }
+
+    [Fact]
+    public async Task Create_404_AfterCreatingTheAppFolder_FailsWithoutLooping()
+    {
+        var (provider, http, _) = Create();
+        http.Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.OK, """{"id":"01ROOT"}""")
+            .Respond(HttpStatusCode.NotFound, Error("itemNotFound"));
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => provider.UploadAsync([1], null, TestContext.Current.CancellationToken));
+
+        Assert.Contains("404", ex.Message);
+        Assert.Equal(3, http.Requests.Count);
+    }
+
+    [Fact]
+    public async Task Create_404_AppFolderRequestFails_ReportsIt()
+    {
+        var (provider, http, _) = Create();
+        http.Respond(HttpStatusCode.NotFound, Error("itemNotFound"))
+            .Respond(HttpStatusCode.InternalServerError, Error("generalException"));
+
+        var ex = await Assert.ThrowsAsync<InvalidOperationException>(
+            () => provider.UploadAsync([1], null, TestContext.Current.CancellationToken));
+
+        Assert.Contains("500", ex.Message);
+        Assert.Equal(2, http.Requests.Count);
+    }
+
+    [Fact]
     public async Task Create_ReturnsTheRevisionFromTheResponse()
     {
         var (provider, http, _) = Create();
