@@ -81,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>dny</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>dní</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>Žádný další milník</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>Žádný milník</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Další · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Bez kategorie</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} událost</value></data>

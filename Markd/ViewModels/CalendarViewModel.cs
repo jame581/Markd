@@ -11,7 +11,6 @@ namespace Markd.ViewModels;
 
 public class CalendarViewModel : ViewModelBase
 {
-    private const string NoMilestone = "—";
 
     private readonly IOccasionService _occasionService;
     private readonly IAppShellService _shellService;
@@ -153,7 +152,7 @@ public class CalendarViewModel : ViewModelBase
                 occasion.ColorHex,
                 next?.Label ?? occasion.Title,
                 $"{occasion.Title} · {OccasionMath.AnchorPhrase(occasion)}",
-                next is null ? NoMilestone : next.ShortText));
+                next is null ? Strings.Occasion_NoMilestone : next.ShortText));
         }
 
         OnPropertyChanged(nameof(HasComingUp));

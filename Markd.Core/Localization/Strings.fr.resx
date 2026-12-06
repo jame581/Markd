@@ -81,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>jours</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>jours</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>Aucune étape à venir</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>Aucune étape</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Prochaine · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Sans catégorie</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} événement</value></data>

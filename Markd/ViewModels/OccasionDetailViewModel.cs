@@ -116,7 +116,6 @@ public class OccasionDetailViewModel : ViewModelBase
                 OnPropertyChanged(nameof(HasNextMilestone));
                 OnPropertyChanged(nameof(NextMilestoneHeading));
                 OnPropertyChanged(nameof(NextMilestoneStatus));
-                OnPropertyChanged(nameof(NextMilestoneShort));
                 OnPropertyChanged(nameof(NextMilestoneProgress));
             }
         }
@@ -124,8 +123,8 @@ public class OccasionDetailViewModel : ViewModelBase
 
     public bool HasNextMilestone => NextMilestone is not null;
     public string NextMilestoneHeading => NextMilestone is null ? Strings.Occasion_NoMilestoneAhead : string.Format(LocalizationManager.Instance.Culture, Strings.Occasion_NextMilestone, NextMilestone.Label);
-    public string NextMilestoneStatus => NextMilestone?.DaysToGoText ?? "—";
-    public string NextMilestoneShort => NextMilestone is null ? "—" : Plural.Format("Unit_Days", NextMilestone.DaysAway);
+    // Empty with no milestone ahead: the heading beside it already says so.
+    public string NextMilestoneStatus => NextMilestone?.DaysToGoText ?? string.Empty;
     public double NextMilestoneProgress => NextMilestone?.Progress ?? 1;
 
     public IAsyncRelayCommand EditCommand { get; }

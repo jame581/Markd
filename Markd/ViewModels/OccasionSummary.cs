@@ -38,7 +38,8 @@ public sealed class OccasionSummary : ObservableObject
 
     public bool HasNext => Next is not null;
     public string NextHeading => Next is null ? Strings.Occasion_NoMilestoneAhead : string.Format(LocalizationManager.Instance.Culture, Strings.Occasion_NextMilestone, Next.Label);
-    public string NextStatus => Next?.DaysToGoText ?? "—";
+    // Empty with no milestone ahead: the heading beside it already says so.
+    public string NextStatus => Next?.DaysToGoText ?? string.Empty;
     public double NextProgress => Next?.Progress ?? 1;
 
     public bool IsSelected
