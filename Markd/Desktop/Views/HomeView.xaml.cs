@@ -112,15 +112,18 @@ public partial class HomeView : ContentView, IDesktopSection
 
         var target = _pendingSelectId ?? _selectedId;
         _pendingSelectId = null;
-        if (target is null || _list.FindSummary(target.Value) is null)
+        var fallback = target is null || _list.FindSummary(target.Value) is null;
+        if (fallback)
         {
             // Nothing chosen yet, or the selection was deleted: fall back to the pinned occasion, then the first row.
+            // The list stays at the top: the detail pane shows the fallback, and the pinned one may be far down.
             _showingNarrowDetail = false;
             target = (_list.FeaturedSummary ?? _list.AllSummaries[0]).Id;
         }
 
-        await SelectAsync(target.Value, openDetail: false);
-        ScrollSelectedIntoView();
+        await SelectAsync(target!.Value, openDetail: false);
+        if (!fallback)
+            ScrollSelectedIntoView();
     }
 
     /// <summary>
