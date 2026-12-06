@@ -4,9 +4,8 @@
 	<Import Project="..\Markd.Secrets.props" Condition="Exists('..\Markd.Secrets.props')" />
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android</TargetFrameworks>
 		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
@@ -53,6 +52,8 @@
 		<Copyright>© 2026 Jan Mesarč</Copyright>
 		<Description>Counts the days since or until the dates that matter, with milestones.</Description>
 		<RepositoryUrl>https://github.com/jame581/Markd</RepositoryUrl>
+		<TargetFrameworks />
+		<TargetFramework>net11.0</TargetFramework>
 	</PropertyGroup>
 
 	<!-- Local sideload packages are signed with a developer's own gitignored test certificate when it exists.
@@ -84,13 +85,13 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
-		<PackageReference Include="Plugin.LocalNotification" Version="14.1.2" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="Plugin.LocalNotification" Version="14.2.0" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
-		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.13" />
-		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.13" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.14" />
 	</ItemGroup>
 
 	<!-- DPAPI for the sync passphrase file (Platforms/Windows/DpapiSyncSecretStore.cs). -->
@@ -154,9 +155,9 @@
 	<Target Name="GenerateCloudConfig" BeforeTargets="XamlPreCompile;CoreCompile;BeforeCompile">
 		<PropertyGroup>
 			<_CloudConfigFile>$(IntermediateOutputPath)CloudConfig.g.cs</_CloudConfigFile>
-			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleId>
-			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleSecret>
-			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgMicrosoftId>
+			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleId>
+			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleSecret>
+			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgMicrosoftId>
 		</PropertyGroup>
 		<ItemGroup>
 			<_CloudConfigLine Include="// &lt;auto-generated /&gt;" />
