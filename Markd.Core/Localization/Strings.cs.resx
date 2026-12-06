@@ -410,6 +410,9 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Vymažou se jen data v tomto zařízení a synchronizace se na něm vypne: všechny události, milníky a kategorie z něj zmizí. Cloud a vaše ostatní zařízení si všechno ponechají a po novém připojení se data vrátí. Nastavení zůstanou zachována.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Změny v tomto zařízení, které se ještě nesynchronizovaly, budou ztraceny.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Události se nepodařilo smazat</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Nastavení se nepodařilo uložit</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Obnovená nastavení se nepodařilo použít</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Projeví se po restartu Markd.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Přidat tuto zálohu?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>Záloha se přidá k tomu, co už vaše zařízení mají. Nic se nesmaže a události, které tu už jsou, si ponechají svou současnou podobu.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Přidat</value></data>

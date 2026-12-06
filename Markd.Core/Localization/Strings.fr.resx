@@ -410,6 +410,9 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Seul cet appareil est vidé et la synchronisation y est désactivée : tous les événements, étapes et catégories sont supprimés de cet appareil. Le cloud et vos autres appareils conservent tout, et une nouvelle connexion le rétablit. Les paramètres sont conservés.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Les modifications de cet appareil qui n'ont pas encore été synchronisées seront perdues.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Impossible d'effacer les événements</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Impossible d'enregistrer le paramètre</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Impossible d'appliquer les paramètres restaurés</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Redémarrez Markd pour les appliquer.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Ajouter cette sauvegarde ?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>La sauvegarde s'ajoute à ce que vos appareils ont déjà. Rien n'est supprimé, et les événements déjà présents gardent leur version actuelle.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Ajouter</value></data>

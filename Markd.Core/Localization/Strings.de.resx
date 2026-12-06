@@ -410,6 +410,9 @@ Entwickelt mit .NET MAUI, EF Core mit SQLite, CommunityToolkit.Mvvm, CommunityTo
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Nur dieses Gerät wird geleert und die Synchronisierung hier ausgeschaltet: Alle Anlässe, Meilensteine und Kategorien werden von diesem Gerät entfernt. Die Cloud und Ihre anderen Geräte behalten alles, und beim erneuten Verbinden kommt es zurück. Einstellungen bleiben erhalten.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Änderungen auf diesem Gerät, die noch nicht synchronisiert wurden, gehen verloren.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Anlässe konnten nicht gelöscht werden</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Die Einstellung konnte nicht gespeichert werden</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Die wiederhergestellten Einstellungen konnten nicht übernommen werden</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Starten Sie Markd neu, um sie zu übernehmen.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Diese Sicherung hinzufügen?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>Die Sicherung wird zu dem hinzugefügt, was Ihre Geräte bereits haben. Nichts wird gelöscht, und Anlässe, die schon hier sind, behalten ihren aktuellen Stand.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Hinzufügen</value></data>

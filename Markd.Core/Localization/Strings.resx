@@ -410,6 +410,9 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>This clears this device only and turns sync off here: every occasion, milestone and category is removed from this device. The cloud and your other devices keep everything, and connecting again brings it back. Settings stay.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Changes on this device that have not synced yet will be lost.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Couldn't erase the occasions</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Couldn't save the setting</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Couldn't apply the restored settings</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Restart Markd to apply them.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Add this backup?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>This adds the backup to what your devices already have. Nothing is deleted, and occasions that are already here keep their current version.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Add</value></data>
