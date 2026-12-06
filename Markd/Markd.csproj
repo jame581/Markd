@@ -4,7 +4,8 @@
 	<Import Project="..\Markd.Secrets.props" Condition="Exists('..\Markd.Secrets.props')" />
 
 	<PropertyGroup>
-		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks>net11.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
 		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
@@ -38,6 +39,10 @@
 		     need package identity, so test them locally with -p:WindowsPackageType=MSIX. -->
 		<WindowsPackageType>None</WindowsPackageType>
 
+		<!-- MAUI 11 moved Windows to the CollectionView2 handler, which leaves the desktop Home list's rows and group
+		     headers unbound (blank cards). Keep the previous handler until that is fixed upstream. -->
+		<UseWindowsCollectionView2Handler>false</UseWindowsCollectionView2Handler>
+
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">29.0</SupportedOSPlatformVersion>
@@ -52,8 +57,6 @@
 		<Copyright>© 2026 Jan Mesarč</Copyright>
 		<Description>Counts the days since or until the dates that matter, with milestones.</Description>
 		<RepositoryUrl>https://github.com/jame581/Markd</RepositoryUrl>
-		<TargetFrameworks />
-		<TargetFramework>net11.0</TargetFramework>
 	</PropertyGroup>
 
 	<!-- Local sideload packages are signed with a developer's own gitignored test certificate when it exists.
