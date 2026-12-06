@@ -370,12 +370,16 @@ public partial class DesktopShellPage : ContentPage
     }
 
     /// <summary>
-    /// The sync mark's tooltip is the status it stands for ("Syncing", "Sync paused: 2 conflicts to resolve"). Screen
-    /// readers get the same text from the mark itself, as its hint.
+    /// The sync mark's tooltip is the status it stands for ("Syncing", "Sync paused: 2 conflicts to resolve"), and
+    /// screen readers get the same text as its hint. It is shown while syncing and while sync needs the user.
     /// </summary>
     private void UpdateSyncItem()
     {
-        ToolTipProperties.SetText(SyncItem, SyncStatusText.Describe(_sync.Status, DateTime.UtcNow));
+        var status = SyncStatusText.Describe(_sync.Status, DateTime.UtcNow);
+        ToolTipProperties.SetText(SyncRailItem, status);
+        SemanticProperties.SetHint(SyncRailItem, status);
+        var kind = _sync.Status.Kind;
+        SyncRailItem.IsVisible = kind == SyncStatusKind.Syncing || Markd.Controls.SyncActivityIcon.NeedsUser(kind);
     }
 
     /// <summary>Conflicts reopen the list; any other state needing the user is explained and acted on in Settings.</summary>

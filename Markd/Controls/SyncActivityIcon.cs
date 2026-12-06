@@ -1,3 +1,4 @@
+using Markd.Core.Localization;
 using Markd.Localization;
 using Markd.Services.Sync;
 using Markd.ViewModels;
@@ -79,6 +80,9 @@ public sealed class SyncActivityIcon : Border
 
         _sync.StatusChanged -= OnStatusChanged;
         _sync.StatusChanged += OnStatusChanged;
+        // The hint is built text, not a bound resource: rebuild it in the new language.
+        LocalizationManager.Instance.CultureChanged -= OnStatusChanged;
+        LocalizationManager.Instance.CultureChanged += OnStatusChanged;
         Update();
     }
 
@@ -86,6 +90,7 @@ public sealed class SyncActivityIcon : Border
     {
         if (_sync is not null)
             _sync.StatusChanged -= OnStatusChanged;
+        LocalizationManager.Instance.CultureChanged -= OnStatusChanged;
         StopSpin();
     }
 
