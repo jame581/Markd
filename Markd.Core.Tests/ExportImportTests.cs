@@ -24,6 +24,22 @@ namespace Markd.Core.Tests
         }
 
         [Fact]
+        public async Task Export_DoesNotNameTheComputer()
+        {
+            var (db, connection) = TestDbFactory.CreateSqliteInMemoryContext();
+            using var _ = connection;
+            using var __ = db;
+            db.Occasions.Add(new Markd.Core.Domain.Occasion { Title = "Anniversary", AnchorDate = new DateTime(2020, 1, 1) });
+            await db.SaveChangesAsync();
+
+            var json = System.Text.Encoding.UTF8.GetString(await new ExportService(db).CreateExportJsonAsync());
+
+            // Users share export files: the machine name says whose PC it was and is never read back.
+            Assert.DoesNotContain(Environment.MachineName, json, StringComparison.OrdinalIgnoreCase);
+            Assert.Null(ExportModelJson.Deserialize(json)!.DeviceId);
+        }
+
+        [Fact]
         public async Task ExportAndImport_RoundTrip_Works()
         {
             // Seed source DB (in-memory file)

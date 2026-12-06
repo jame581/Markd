@@ -45,7 +45,6 @@ namespace Markd.Core.Services
         {
             var model = await SnapshotReader.ReadAsync(_db, includeTombstones: false, includeNotified: true, _zone ?? TimeZoneInfo.Local);
             model.AppVersion = ""; // populate from app if available
-            model.DeviceId = Environment.MachineName;
 
             var settings = await _db.AppSettings.AsNoTracking().FirstOrDefaultAsync();
             if (settings != null)
