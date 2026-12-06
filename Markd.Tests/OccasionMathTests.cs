@@ -234,6 +234,25 @@ public class OccasionMathTests
         Assert.Equal("začíná 14. 10. 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
     }
 
+    [Fact]
+    public void AnchorLongPhrase_Czech_LeavesOutTheWeekday()
+    {
+        using var _ = new CultureScope("cs-CZ");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Začíná 14. října 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+        Assert.Equal("Od 14. října 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 11, 1)));
+    }
+
+    [Fact]
+    public void AnchorLongPhrase_SinceInTheFuture_German()
+    {
+        using var _ = new CultureScope("de-DE");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Beginnt am Freitag, 14. Oktober 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+    }
+
     [Theory]
     [InlineData(1, "zbývá")]
     [InlineData(3, "zbývají")]

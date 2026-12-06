@@ -54,6 +54,7 @@
   <data name="Abbr_Second" xml:space="preserve"><value>s</value></data>
   <data name="Format_ShortDate" xml:space="preserve"><value>d. MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd, d. MMMM yyyy</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd, d. MMMM yyyy</value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Heute</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>in {0} Tag</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>in {0} Tagen</value></data>

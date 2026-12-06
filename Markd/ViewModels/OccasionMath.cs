@@ -103,10 +103,12 @@ public static class OccasionMath
             : occasion.Direction == OccasionDirection.Since ? Strings.Occasion_SincePhrase : Strings.Occasion_UntilPhrase,
         FormatShortDate(OccasionDates.ToLocalDate(occasion.AnchorDate, zone)));
 
-    /// <summary>"Since 14 October 2022" / "Until 19 December 2026" / "Starts 28 December 2026".</summary>
+    /// <summary>"Since Friday, 14 October 2022" / "Until …" / "Starts …"; Czech "Od 14. října 2022".</summary>
     public static string AnchorLongPhrase(Occasion occasion, TimeZoneInfo? zone = null, DateTime? todayLocal = null)
     {
-        var date = FormatLongDate(OccasionDates.ToLocalDate(occasion.AnchorDate, zone));
+        // Its own format: Czech drops the weekday here, a nominative "pátek" cannot follow "od", "do" or "začíná".
+        var date = OccasionDates.ToLocalDate(occasion.AnchorDate, zone)
+            .ToString(Strings.Format_AnchorLongDate, LocalizationManager.Instance.Culture);
         if (!HasNotStarted(occasion, zone, todayLocal))
             return $"{DirectionLabel(occasion, zone, todayLocal)} {date}";
 

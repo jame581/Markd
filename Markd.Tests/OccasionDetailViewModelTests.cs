@@ -16,6 +16,7 @@ public static class OccasionDetailViewModelTests
         await PinCommand_PinsUnpinnedOccasion();
         await PinCommand_RaisesPinStateForTheSameTrackedInstance();
         await LoadAsync_AfterAnEdit_RaisesTheNewTitle();
+        await LoadAsync_SinceInTheFuture_SaysStarts();
         await RemoveMilestoneCommand_ConfirmsBeforeRemovingOnIos();
         await RemoveMilestoneCommand_RemovesAndToastsOnWindows();
         await RemoveMilestoneCommand_OffersUndoOnAndroid();
@@ -115,6 +116,20 @@ public static class OccasionDetailViewModelTests
         await viewModel.LoadAsync(occasion.Id);
 
         Ensure(raised.Contains(nameof(OccasionDetailViewModel.Title)) && viewModel.Title == "Lisbon, finally", "Reload after an edit did not raise the new title.");
+    }
+
+    private static async Task LoadAsync_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = SampleOccasions.EllasAge();
+        occasion.AnchorDate = LocalMidnightUtc(22);
+        var viewModel = Create(new FakeOccasionService(occasion), new FakeAppShellService(DevicePlatform.WinUI));
+
+        await viewModel.LoadAsync(occasion.Id);
+
+        Ensure(viewModel.DirectionLabel == "Starts", $"Direction label was '{viewModel.DirectionLabel}'.");
+        Ensure(viewModel.DirectionChipText == "STARTS", $"Chip was '{viewModel.DirectionChipText}'.");
+        Ensure(viewModel.AnchorLong.StartsWith("Starts ", StringComparison.Ordinal), $"Long anchor was '{viewModel.AnchorLong}'.");
+        Ensure(viewModel.UnitLabel == "to go", $"Unit was '{viewModel.UnitLabel}'.");
     }
 
     private static async Task RemoveMilestoneCommand_ConfirmsBeforeRemovingOnIos()
