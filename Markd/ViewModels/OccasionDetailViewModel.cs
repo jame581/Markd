@@ -69,9 +69,7 @@ public class OccasionDetailViewModel : ViewModelBase
     public string CategoryName => CurrentOccasion?.Category?.Name ?? OccasionGroup.UncategorisedName;
     public DateTime? LocalAnchorDate => CurrentOccasion is null ? null : OccasionDates.ToLocalDate(CurrentOccasion.AnchorDate);
     public string AnchorShort => LocalAnchorDate is { } date ? OccasionMath.FormatShortDate(date) : string.Empty;
-    public string AnchorLong => CurrentOccasion is null || LocalAnchorDate is not { } date
-        ? string.Empty
-        : $"{OccasionMath.DirectionLabel(CurrentOccasion)} {OccasionMath.FormatLongDate(date)}";
+    public string AnchorLong => CurrentOccasion is null ? string.Empty : OccasionMath.AnchorLongPhrase(CurrentOccasion);
     public string DirectionLabel => CurrentOccasion is null ? string.Empty : OccasionMath.DirectionLabel(CurrentOccasion);
     public string DirectionChipText => DirectionLabel.ToUpperInvariant();
     public string NotesText => string.IsNullOrWhiteSpace(CurrentOccasion?.Notes) ? Strings.Detail_NoNotes : CurrentOccasion!.Notes!.Trim();

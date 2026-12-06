@@ -190,6 +190,50 @@ public class OccasionMathTests
         Assert.Equal("od 14. 10. 2022", OccasionMath.AnchorPhrase(occasion, Zone));
     }
 
+    [Fact]
+    public void AnchorPhrase_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("starts 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 13)));
+        Assert.Equal("since 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 14)));
+    }
+
+    [Fact]
+    public void AnchorPhrase_UntilInTheFuture_StaysUntil()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Until };
+
+        Assert.Equal("until 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+    }
+
+    [Fact]
+    public void DirectionLabel_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Starts", OccasionMath.DirectionLabel(occasion, Zone, new DateTime(2022, 10, 13)));
+        Assert.Equal("Since", OccasionMath.DirectionLabel(occasion, Zone, new DateTime(2022, 10, 14)));
+    }
+
+    [Fact]
+    public void AnchorLongPhrase_SinceInTheFuture_IsASentenceStart()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Starts Friday, 14 October 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+        Assert.Equal("Since Friday, 14 October 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 11, 1)));
+    }
+
+    [Fact]
+    public void AnchorPhrase_SinceInTheFuture_Czech()
+    {
+        using var _ = new CultureScope("cs-CZ");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("začíná 14. 10. 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+    }
+
     [Theory]
     [InlineData(1, "zbývá")]
     [InlineData(3, "zbývají")]

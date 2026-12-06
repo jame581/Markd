@@ -67,6 +67,8 @@
   <data name="Occasion_Since" xml:space="preserve"><value>Since</value></data>
   <data name="Occasion_Until" xml:space="preserve"><value>Until</value></data>
   <data name="Occasion_SincePhrase" xml:space="preserve"><value>since {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>Starts</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>starts {0}</value></data>
   <data name="Occasion_UntilPhrase" xml:space="preserve"><value>until {0}</value></data>
   <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>to go</value></data>
   <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>to go</value></data>

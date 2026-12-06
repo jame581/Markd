@@ -96,10 +96,31 @@ public static class OccasionMath
 
     public static string FormatLongDate(DateTime date) => date.ToString(Strings.Format_LongDate, LocalizationManager.Instance.Culture);
 
-    /// <summary>"since 14 Oct 2022" / "until 19 Dec 2026".</summary>
-    public static string AnchorPhrase(Occasion occasion, TimeZoneInfo? zone = null) => string.Format(
-        occasion.Direction == OccasionDirection.Since ? Strings.Occasion_SincePhrase : Strings.Occasion_UntilPhrase,
+    /// <summary>"since 14 Oct 2022" / "until 19 Dec 2026"; "starts 28 Dec 2026" for a Since that has not started.</summary>
+    public static string AnchorPhrase(Occasion occasion, TimeZoneInfo? zone = null, DateTime? todayLocal = null) => string.Format(
+        LocalizationManager.Instance.Culture,
+        HasNotStarted(occasion, zone, todayLocal) ? Strings.Occasion_StartsPhrase
+            : occasion.Direction == OccasionDirection.Since ? Strings.Occasion_SincePhrase : Strings.Occasion_UntilPhrase,
         FormatShortDate(OccasionDates.ToLocalDate(occasion.AnchorDate, zone)));
+
+    /// <summary>"Since 14 October 2022" / "Until 19 December 2026" / "Starts 28 December 2026".</summary>
+    public static string AnchorLongPhrase(Occasion occasion, TimeZoneInfo? zone = null, DateTime? todayLocal = null)
+    {
+        var date = FormatLongDate(OccasionDates.ToLocalDate(occasion.AnchorDate, zone));
+        if (!HasNotStarted(occasion, zone, todayLocal))
+            return $"{DirectionLabel(occasion, zone, todayLocal)} {date}";
+
+        // The phrase reads mid-sentence ("starts on …" in de/fr), so it is capitalised rather than glued to the label.
+        var phrase = string.Format(LocalizationManager.Instance.Culture, Strings.Occasion_StartsPhrase, date);
+        return phrase.Length == 0 ? phrase : char.ToUpper(phrase[0], LocalizationManager.Instance.Culture) + phrase[1..];
+    }
+
+    /// <summary>A Since occasion whose date is still ahead: its count has not started yet.</summary>
+    public static bool HasNotStarted(Occasion occasion, TimeZoneInfo? zone = null, DateTime? todayLocal = null) =>
+        occasion.Direction == OccasionDirection.Since
+        && OccasionDates.ToLocalDate(occasion.AnchorDate, zone) > (todayLocal ?? Today(zone)).Date;
+
+    private static DateTime Today(TimeZoneInfo? zone) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, zone ?? TimeZoneInfo.Local).Date;
 
     /// <summary>Unit under a count: "days"; "to go" for a future Until or a Since that has not started; "days ago" for a passed Until.</summary>
     public static string UnitLabel(Occasion occasion, int days) => occasion.Direction switch
@@ -110,8 +131,9 @@ public static class OccasionMath
         _ => PluralWord("Occasion_UnitDays", days)
     };
 
-    public static string DirectionLabel(Occasion occasion) =>
-        occasion.Direction == OccasionDirection.Since ? Strings.Occasion_Since : Strings.Occasion_Until;
+    public static string DirectionLabel(Occasion occasion, TimeZoneInfo? zone = null, DateTime? todayLocal = null) =>
+        HasNotStarted(occasion, zone, todayLocal) ? Strings.Occasion_Starts
+            : occasion.Direction == OccasionDirection.Since ? Strings.Occasion_Since : Strings.Occasion_Until;
 
     private static string PluralWord(string baseKey, long n) =>
         Strings.ResourceManager.GetString($"{baseKey}_{Plural.Select(n)}", LocalizationManager.Instance.Culture) ?? baseKey;
