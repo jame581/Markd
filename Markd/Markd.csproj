@@ -111,6 +111,13 @@
 	  <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.6.0.1" />
 	</ItemGroup>
 
+	<!-- R8 shrinks the Java code of release builds (Play flags apps without it). Obfuscation stays at the .NET 10 default
+	     (disabled), so Java names called from C# or by reflection survive. R8 failures only show at runtime: after changing
+	     this or an Android package, test sign-in, sync and notifications on a release build. -->
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and '$(Configuration)' == 'Release'">
+	  <AndroidLinkTool>r8</AndroidLinkTool>
+	</PropertyGroup>
+
 	<!-- Microsoft sign-in for OneDrive (Services/Sync/MsalAuthService.cs) on Android and Windows. The cache helper
 	     (DPAPI token cache file) is only used on Windows: MSAL keeps its own cache on Android. -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
