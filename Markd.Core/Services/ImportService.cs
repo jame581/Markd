@@ -15,16 +15,19 @@ namespace Markd.Core.Services
         private readonly MarkdDbContext _db;
         private readonly ISnapshotService _snapshots;
         private readonly ISyncStateStore _syncState;
+        private readonly UiContextGate _gate;
 
         public ImportService(MarkdDbContext db) : this(db, new SnapshotService(db)) { }
 
         public ImportService(MarkdDbContext db, ISnapshotService snapshots) : this(db, snapshots, new SyncStateStore(db)) { }
 
-        public ImportService(MarkdDbContext db, ISnapshotService snapshots, ISyncStateStore syncState)
+        /// <param name="gate">Shared with the sync refresh in the app. Defaults to a gate of its own.</param>
+        public ImportService(MarkdDbContext db, ISnapshotService snapshots, ISyncStateStore syncState, UiContextGate? gate = null)
         {
             _db = db;
             _snapshots = snapshots;
             _syncState = syncState;
+            _gate = gate ?? new();
         }
 
         /// <summary>A 1.0 backup: it carries no sync identity, so a restore on a synced device can only match on content.</summary>
@@ -51,6 +54,7 @@ namespace Markd.Core.Services
 
         public async Task<ImportOutcome> ApplyImportAsync(ExportModel model)
         {
+            using var entered = await _gate.EnterAsync();
             var target = ExportModelUpgrade.ToCurrent(model, _snapshots.Zone);   // v1 instants become the days the apply stores
             ExportModelJson.Validate(target);   // a hand-built v2 model with empty or duplicate SyncIds must not reach the database
 

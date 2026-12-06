@@ -10,11 +10,14 @@ namespace Markd.Core.Services
     {
         private readonly MarkdDbContext _db;
         private readonly TimeZoneInfo? _zone;
+        private readonly UiContextGate _gate;
 
         /// <param name="zone">The time zone whose calendar days the export writes. Defaults to local.</param>
-        public ExportService(MarkdDbContext db, TimeZoneInfo? zone = null)
+        /// <param name="gate">Shared with the sync refresh in the app. Defaults to a gate of its own.</param>
+        public ExportService(MarkdDbContext db, TimeZoneInfo? zone = null, UiContextGate? gate = null)
         {
             _db = db;
+            _gate = gate ?? new();
             _zone = zone;   // null: the device's zone at export time, which may have changed since
         }
 
@@ -43,6 +46,7 @@ namespace Markd.Core.Services
 
         private async Task<ExportModel> BuildExportModelAsync()
         {
+            using var entered = await _gate.EnterAsync();
             var model = await SnapshotReader.ReadAsync(_db, includeTombstones: false, includeNotified: true, _zone ?? TimeZoneInfo.Local);
             model.AppVersion = ""; // populate from app if available
 
