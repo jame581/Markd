@@ -25,7 +25,7 @@
   <data name="Settings_Notifications" xml:space="preserve"><value>Oznámení</value></data>
   <data name="Settings_MilestoneAlerts" xml:space="preserve"><value>Upozornění na milníky</value></data>
   <data name="Settings_MilestoneAlertsSub" xml:space="preserve"><value>Ráno v den, kdy milník nastane</value></data>
-  <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zobrazí okamžik milníku, jakmile nastane</value></data>
+  <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zobrazí oslavu, jakmile milník nastane</value></data>
   <data name="Settings_TimeOfDay" xml:space="preserve"><value>Čas upozornění</value></data>
   <data name="Settings_YourData" xml:space="preserve"><value>Vaše data</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk nebo OneDrive, nebo ji nasdílejte.</value></data>
@@ -47,7 +47,7 @@
   <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Před přechodem na jiný počítač zapněte výše synchronizaci nebo exportujte zálohu.</value></data>
   <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Nic se nenahrává, takže se nic nesynchronizuje. Před přechodem na jiný počítač proveďte export.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>r</value></data>
-  <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>měs</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>d</value></data>
   <data name="Abbr_Hour" xml:space="preserve"><value>h</value></data>
   <data name="Abbr_Minute" xml:space="preserve"><value>min</value></data>
@@ -149,13 +149,13 @@
   <data name="Calendar_Title" xml:space="preserve"><value>Kalendář</value></data>
   <data name="Calendar_ComingUp" xml:space="preserve"><value>Blíží se</value></data>
   <data name="Calendar_ComingUpEmpty" xml:space="preserve"><value>Zatím není co odpočítávat. Přidejte událost a její milníky se zobrazí zde.</value></data>
-  <data name="Calendar_DotsLegend" xml:space="preserve"><value>Plné tečky jsou výchozí data · vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_DotsLegend" xml:space="preserve"><value>Plné tečky jsou data událostí · vybledlé tečky jsou milníky.</value></data>
   <data name="Calendar_PreviousMonth" xml:space="preserve"><value>Předchozí měsíc</value></data>
   <data name="Calendar_NextMonth" xml:space="preserve"><value>Další měsíc</value></data>
-  <data name="Calendar_DotsLegendDesktop" xml:space="preserve"><value>Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_DotsLegendDesktop" xml:space="preserve"><value>Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
   <data name="Calendar_ComingUpEmptyDesktop" xml:space="preserve"><value>Zatím se nic neblíží. Přidejte milníky k některé události.</value></data>
   <data name="Calendar_ThisMonth" xml:space="preserve"><value>Tento měsíc</value></data>
-  <data name="Calendar_SubtitleDesktop" xml:space="preserve"><value>Výchozí data a milníky v průběhu měsíce</value></data>
+  <data name="Calendar_SubtitleDesktop" xml:space="preserve"><value>Data událostí a milníky v průběhu měsíce</value></data>
   <data name="About_Title" xml:space="preserve"><value>O aplikaci</value></data>
   <data name="About_Description" xml:space="preserve"><value>Open-source aplikace pro sledování času a událostí, kolik dní uběhlo / kolik dní zbývá. Žádné reklamy, žádné placené funkce, žádný účet.</value></data>
   <data name="About_Licence" xml:space="preserve"><value>Licence</value></data>
@@ -287,10 +287,10 @@
   <data name="About_AcknowledgementsBody" xml:space="preserve"><value>Figtree a IBM Plex Mono se používají v souladu s licencí SIL Open Font License 1.1.
 
 Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, CommunityToolkit.Maui a Plugin.LocalNotification.</value></data>
-  <data name="Calendar_NothingMarked" xml:space="preserve"><value>V tomto měsíci není žádné výchozí datum ani milník.</value></data>
-  <data name="Calendar_MonthSummary_One" xml:space="preserve"><value>{0} datum označeno. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
-  <data name="Calendar_MonthSummary_Few" xml:space="preserve"><value>{0} data označena. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
-  <data name="Calendar_MonthSummary_Many" xml:space="preserve"><value>{0} dat označeno. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_NothingMarked" xml:space="preserve"><value>V tomto měsíci není žádné datum události ani milník.</value></data>
+  <data name="Calendar_MonthSummary_One" xml:space="preserve"><value>{0} datum označeno. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_MonthSummary_Few" xml:space="preserve"><value>{0} data označena. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_MonthSummary_Many" xml:space="preserve"><value>{0} dat označeno. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
   <data name="Home_Subtitle" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Home_OccasionCount_One" xml:space="preserve"><value>{0} událost</value></data>
   <data name="Home_OccasionCount_Few" xml:space="preserve"><value>{0} události</value></data>

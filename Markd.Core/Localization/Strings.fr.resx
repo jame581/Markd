@@ -47,7 +47,7 @@
   <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Activez la synchronisation ci-dessus ou exportez une sauvegarde avant de changer d'ordinateur.</value></data>
   <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer d'ordinateur.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>a</value></data>
-  <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>mois</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>j</value></data>
   <data name="Abbr_Hour" xml:space="preserve"><value>h</value></data>
   <data name="Abbr_Minute" xml:space="preserve"><value>min</value></data>

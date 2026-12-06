@@ -139,7 +139,7 @@ public class OccasionMathTests
         using var _ = new CultureScope("cs-CZ");
         var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
 
-        Assert.Equal("3r 11m 4d 08h 41min 09s", OccasionMath.FormatBreakdown(occasion, new DateTime(2026, 9, 18, 8, 41, 9), Zone));
+        Assert.Equal("3r 11měs 4d 08h 41min 09s", OccasionMath.FormatBreakdown(occasion, new DateTime(2026, 9, 18, 8, 41, 9), Zone));
     }
 
     [Fact]
