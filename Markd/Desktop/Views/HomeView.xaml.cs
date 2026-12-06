@@ -120,6 +120,27 @@ public partial class HomeView : ContentView, IDesktopSection
         }
 
         await SelectAsync(target.Value, openDetail: false);
+        ScrollSelectedIntoView();
+    }
+
+    /// <summary>
+    /// A reload replaces the list's groups, which scrolls the CollectionView back to the top: bring the selected row
+    /// back on screen (also a newly created occasion).
+    /// </summary>
+    private void ScrollSelectedIntoView()
+    {
+        if (_selectedId is not { } id)
+            return;
+
+        foreach (var group in _list.OccasionGroups)
+        {
+            if (group.FirstOrDefault(s => s.Id == id) is { } summary)
+            {
+                // On the next tick: WinUI applies the reset and the new groups after this handler returns.
+                Dispatcher.Dispatch(() => ListPane.ScrollTo(summary, group, ScrollToPosition.MakeVisible, animate: false));
+                return;
+            }
+        }
     }
 
     private async void OnOccasionClicked(object? sender, EventArgs e)
