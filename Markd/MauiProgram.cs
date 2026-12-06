@@ -20,20 +20,15 @@ namespace Markd
         {
             var builder = MauiApp.CreateBuilder();
 
-            // Notification actions are registered before the database (and its saved language) is available,
-            // so they follow the device language until the app opens and reschedules with the saved setting.
-            var startupCulture = LanguageSetting.Resolve(LanguageSetting.System, CultureInfo.CurrentUICulture);
-            string Text(string key) => Strings.ResourceManager.GetString(key, startupCulture) ?? key;
+            // Notification actions are registered before the database is open: they take the language Markd last
+            // applied and follow later switches.
+            NotificationActions.FollowLanguage(LanguageSetting.Resolve(LanguageService.SavedSetting, LanguageService.DeviceCulture));
 
             builder
                 .UseMauiApp<App>()
                 .UseLocalNotification(config => config.AddCategory(new NotificationCategory(NotificationCategoryType.Event)
                 {
-                    ActionList =
-                    [
-                        new NotificationAction(NotificationService.OpenActionId) { Title = Text("Notification_Open"), Android = { LaunchAppWhenTapped = true } },
-                        new NotificationAction(NotificationService.SnoozeActionId) { Title = Text("Notification_Snooze") }
-                    ]
+                    ActionList = [NotificationActions.Open, NotificationActions.Snooze]
                 }))
                 .UseMauiCommunityToolkit()
 #if WINDOWS
