@@ -311,7 +311,7 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Detail_MilestoneCount_Few" xml:space="preserve"><value>{0} tracked</value></data>
   <data name="Detail_MilestoneCount_Many" xml:space="preserve"><value>{0} tracked</value></data>
   <data name="Detail_DeleteConfirmTitle" xml:space="preserve"><value>Delete “{0}”?</value></data>
-  <data name="Detail_DeleteConfirmMessage_One" xml:space="preserve"><value>Its counter, notes and {0} milestone is deleted with it. This cannot be undone.</value></data>
+  <data name="Detail_DeleteConfirmMessage_One" xml:space="preserve"><value>Its counter, notes and {0} milestone are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_DeleteConfirmMessage_Few" xml:space="preserve"><value>Its counter, notes and {0} milestones are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_DeleteConfirmMessage_Many" xml:space="preserve"><value>Its counter, notes and {0} milestones are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_OccasionDeletedUndo" xml:space="preserve"><value>“{0}” deleted</value></data>
