@@ -44,15 +44,27 @@ public static class SystemBars
         if (activity.Window is { } window)
             SetIcons(window);
 
-        foreach (var fragment in activity.SupportFragmentManager?.Fragments ?? [])
+        if (activity.SupportFragmentManager is { } manager)
+            ApplyToDialogs(manager);
+    }
+
+    // Recursive like the lifecycle callbacks: a modal can be hosted by a child fragment manager.
+    private static void ApplyToDialogs(FragmentManager manager)
+    {
+        foreach (var fragment in manager.Fragments ?? [])
+        {
             if (fragment is DialogFragment { Dialog.Window: { } dialogWindow })
                 SetIcons(dialogWindow);
+            if (fragment is { IsAdded: true, ChildFragmentManager: { } children })
+                ApplyToDialogs(children);
+        }
     }
 
     private static void SetIcons(AWindow window)
     {
         var dark = ThemeColors.IsDark;
-        var controller = WindowCompat.GetInsetsController(window, window.DecorView);
+        if (WindowCompat.GetInsetsController(window, window.DecorView) is not { } controller)
+            return;
         controller.AppearanceLightStatusBars = !dark;
         controller.AppearanceLightNavigationBars = !dark;
     }
@@ -85,17 +97,19 @@ public static class SystemBars
     /// <summary>
     /// MAUI keeps modal pages clear of the system bars but not of the keyboard, which it handles only in the activity
     /// window. This shrinks the dialog's content above the keyboard, so a layout with SafeAreaEdges keeps its buttons
-    /// in view. The page already insets itself from the navigation bar, so only the part of the keyboard above it is
-    /// padded, and the keyboard is taken out of the insets passed on.
+    /// in view. The padding is the whole keyboard: MAUI drops the page's own navigation bar inset once the page no
+    /// longer reaches the bar, and the keyboard is taken out of the insets passed on.
     /// </summary>
     private sealed class KeyboardInsets : Java.Lang.Object, IOnApplyWindowInsetsListener
     {
-        public WindowInsetsCompat OnApplyWindowInsets(AView view, WindowInsetsCompat insets)
+        public WindowInsetsCompat? OnApplyWindowInsets(AView? view, WindowInsetsCompat? insets)
         {
-            var keyboard = insets.GetInsets(WindowInsetsCompat.Type.Ime()).Bottom;
-            var bars = insets.GetInsets(WindowInsetsCompat.Type.SystemBars()).Bottom;
-            view.SetPadding(0, 0, 0, Math.Max(0, keyboard - bars));
-            return new WindowInsetsCompat.Builder(insets).SetInsets(WindowInsetsCompat.Type.Ime(), AndroidX.Core.Graphics.Insets.None).Build();
+            if (view is null || insets is null)
+                return insets;
+
+            var keyboard = insets.GetInsets(WindowInsetsCompat.Type.Ime())?.Bottom ?? 0;
+            view.SetPadding(0, 0, 0, keyboard);
+            return new WindowInsetsCompat.Builder(insets).SetInsets(WindowInsetsCompat.Type.Ime(), AndroidX.Core.Graphics.Insets.None!)?.Build() ?? insets;
         }
     }
 }
