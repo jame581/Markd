@@ -14,7 +14,7 @@ namespace Markd.Core.Sync
             await gate.WaitAsync(ct);
             try
             {
-                var call = new CallScope();
+                var call = new CallScope { AttemptsLeft = Math.Max(1, options.MaxUploadAttempts) };
                 var syncResult = await RunAsync(() => SyncCoreAsync(provider, resolutions, call, ct), ct);
                 await RecordAttemptAsync(syncResult);
                 return syncResult with { LocalDataChanged = call.LocalDataChanged };
@@ -39,8 +39,9 @@ namespace Markd.Core.Sync
                 return new SyncResult(SyncOutcome.NeedsPassphrase);
 
             var retry = RetryReason.RemoteChanged;
-            for (var attempt = 0; attempt < Math.Max(1, options.MaxUploadAttempts); attempt++)
+            while (call.AttemptsLeft > 0)
             {
+                call.AttemptsLeft--;
                 (var result, retry) = await TryOnceAsync(provider, passphrase, resolutions, call, ct);
                 if (result is not null)
                     return result;
@@ -59,10 +60,12 @@ namespace Markd.Core.Sync
             await gate.WaitAsync(ct);
             try
             {
-                var call = new CallScope();
+                // One budget for the whole change, shared with the syncs inside it: each round trip derives a key,
+                // so retries nested in retries would multiply (two per allowed upload: a sync and a re-encryption).
+                var call = new CallScope { AttemptsLeft = 2 * Math.Max(1, options.MaxUploadAttempts) };
                 var changeResult = await RunAsync(async () =>
                 {
-                    for (var attempt = 0; attempt < Math.Max(1, options.MaxUploadAttempts); attempt++)
+                    while (call.AttemptsLeft > 0)
                     {
                         // Bring both sides level first: after a successful sync the base holds the same live data as
                         // the cloud file at RemoteRevision (tombstones and timestamps may differ from the cloud copy),
@@ -75,6 +78,10 @@ namespace Markd.Core.Sync
                         var content = ParseBase(state.BaseSnapshotJson);
                         if (content is null || state.RemoteRevision is null)
                             return new SyncResult(SyncOutcome.Failed, Detail: "No synced content to re-encrypt.");
+
+                        if (call.AttemptsLeft == 0)
+                            break;
+                        call.AttemptsLeft--;
 
                         content.SyncEpoch = state.Epoch;   // same lineage: other devices keep their base
                         var bytes = await Task.Run(() => SyncSnapshotCodec.Encode(content, newPassphrase, options.KdfIterations), ct);
@@ -129,6 +136,9 @@ namespace Markd.Core.Sync
         private sealed class CallScope
         {
             public bool LocalDataChanged { get; set; }
+
+            /// <summary>Round trips this call may still make, across every retry loop inside it.</summary>
+            public int AttemptsLeft { get; set; }
         }
 
         /// <summary>

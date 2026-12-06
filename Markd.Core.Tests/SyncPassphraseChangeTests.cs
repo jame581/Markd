@@ -175,6 +175,76 @@ public class SyncPassphraseChangeTests
         Assert.Equal(uploads, cloud.Uploads);
     }
 
+    [Fact]
+    public async Task A_passphrase_change_against_a_busy_cloud_stays_within_one_attempt_budget()
+    {
+        using var a = new SyncDevice("old");
+        var inner = new InMemoryCloudProvider();
+        await a.AddOccasionAsync("X");
+        await a.Sync.SyncAsync(inner);
+        var edits = 0;
+        var cloud = new BusyCloud(inner, () => RenameOnlyAsync(a, $"X {++edits}"));
+
+        var result = await a.Sync.ChangePassphraseAsync(cloud, "new");
+
+        // Every round trip decrypts or encrypts with a slow key derivation, so the whole change gets one budget
+        // (two per allowed upload attempt) rather than a retry loop inside each of its retries.
+        Assert.Equal(SyncOutcome.Failed, result.Outcome);
+        Assert.Equal("old", a.Secrets.Passphrase);
+        Assert.InRange(cloud.Downloads + cloud.UploadAttempts, 1, 2 * 2 * new SyncOptions().MaxUploadAttempts);
+    }
+
+    /// <summary>
+    /// Another device always gets in first: two of every three uploads under the old passphrase and every
+    /// re-encrypted upload lose the race, and the user edits before each upload.
+    /// </summary>
+    private sealed class BusyCloud(InMemoryCloudProvider inner, Func<Task> beforeUpload) : ICloudSyncProvider
+    {
+        private int _oldUploads;
+
+        public int Downloads { get; private set; }
+        public int UploadAttempts { get; private set; }
+        public string Id => inner.Id;
+        public string? AccountName => inner.AccountName;
+        public string? AccountLabel => inner.AccountLabel;
+
+        public Task<RemoteInfo?> GetInfoAsync(CancellationToken ct) => inner.GetInfoAsync(ct);
+
+        public Task<RemoteFile?> DownloadAsync(CancellationToken ct)
+        {
+            Downloads++;
+            return inner.DownloadAsync(ct);
+        }
+
+        public async Task<string> UploadAsync(byte[] data, string? expectedRevision, CancellationToken ct)
+        {
+            UploadAttempts++;
+            await beforeUpload();
+            if (IsReencrypted(data) || ++_oldUploads % 3 != 0)
+            {
+                inner.Put(inner.Data!);   // same content, new revision: the upload lost a race
+                throw new RevisionConflictException();
+            }
+
+            return await inner.UploadAsync(data, expectedRevision, ct);
+        }
+
+        public Task DeleteAsync(CancellationToken ct) => inner.DeleteAsync(ct);
+
+        private static bool IsReencrypted(byte[] data)
+        {
+            try
+            {
+                SyncSnapshotCodec.Decode(data, "new");
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+    }
+
     private static async Task RenameOnlyAsync(SyncDevice device, string title)
     {
         var occasion = (await device.Occasions.GetAllAsync()).Single();
