@@ -12,7 +12,7 @@
                 <Label Text="{loc:Tr Export_Title}" FontFamily="FigtreeSemiBold" FontSize="19" />
                 <Grid ColumnDefinitions="*,Auto">
                     <Label Text="{loc:Tr Export_Encrypt}" FontSize="14" VerticalOptions="Center" />
-                    <dc:DeskToggle Grid.Column="1" IsToggled="{Binding Encrypt}" />
+                    <dc:DeskToggle Grid.Column="1" IsToggled="{Binding Encrypt}" SemanticProperties.Description="{loc:Tr Export_Encrypt}" />
                 </Grid>
                 <VerticalStackLayout Spacing="10" IsVisible="{Binding Encrypt}">
                     <Label Text="{loc:Tr Export_Password}" FontSize="12.5" Style="{StaticResource SecondaryText}" />

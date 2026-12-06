@@ -98,7 +98,8 @@
                                 <Label Text="{loc:Tr Settings_MilestoneAlerts}" Style="{StaticResource SettingTitle}" />
                                 <Label Text="{loc:Tr Settings_MilestoneAlertsSubDesktop}" Style="{StaticResource SettingSub}" />
                             </VerticalStackLayout>
-                            <dc:DeskToggle Grid.Column="2" IsToggled="{Binding NotificationsEnabled}" AutomationId="alerts-toggle" />
+                            <dc:DeskToggle Grid.Column="2" IsToggled="{Binding NotificationsEnabled}" AutomationId="alerts-toggle"
+                                           SemanticProperties.Description="{loc:Tr Settings_MilestoneAlerts}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource SettingCard}">

@@ -109,7 +109,7 @@
                         <VerticalStackLayout Grid.Column="1" Spacing="6">
                             <Label Text="{loc:Tr Form_Pin}" Style="{StaticResource DeskFieldLabel}" />
                             <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" MinimumHeightRequest="38">
-                                <dc:DeskToggle IsToggled="{Binding IsPinned}" />
+                                <dc:DeskToggle IsToggled="{Binding IsPinned}" SemanticProperties.Description="{loc:Tr Form_Pin}" />
                                 <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
                                     <Label Text="{loc:Tr Form_PinToTopDesktop}" FontFamily="FigtreeMedium" FontSize="13.5" />
                                     <Label Text="{loc:Tr Form_PinToHomeSub}" FontSize="12" Style="{StaticResource SecondaryText}" />

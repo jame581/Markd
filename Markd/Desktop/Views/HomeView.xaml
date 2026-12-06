@@ -133,7 +133,8 @@
                                         <DataTemplate x:DataType="vm:MilestoneViewState">
                                             <Grid RowDefinitions="1,48">
                                                 <BoxView />
-                                                <dc:HoverSurface x:Name="MilestoneRow" Grid.Row="1" CornerRadius="8" HoverKey="PageBackground" Margin="-6,0,0,0">
+                                                <dc:HoverSurface x:Name="MilestoneRow" Grid.Row="1" CornerRadius="8" HoverKey="PageBackground" Margin="-6,0,0,0"
+                                                                 SemanticProperties.Description="{Binding Label}">
                                                     <Grid Padding="6,0,4,0" ColumnDefinitions="24,*,Auto,28" ColumnSpacing="12">
                                                         <Border WidthRequest="24" HeightRequest="24" StrokeShape="RoundRectangle 12" VerticalOptions="Center"
                                                                 BackgroundColor="{AppThemeBinding Light={StaticResource SurfaceCardPressedLight}, Dark={StaticResource SurfaceCardPressedDark}}">
@@ -157,7 +158,7 @@
                                                                VerticalOptions="Center" Style="{StaticResource SecondaryText}" />
                                                         <dc:DeskButton Grid.Column="3" Variant="Subtle" Glyph="WinClose" GlyphSize="12" WidthRequest="28" HeightRequest="28"
                                                                        CornerRadius="6" ContentKey="TextTertiary" HoverContentKey="Danger" ToolTipProperties.Text="{loc:Tr Detail_RemoveMilestone}" SemanticProperties.Description="{loc:Tr Detail_RemoveMilestone}"
-                                                                       IsVisible="{Binding IsHovered, Source={x:Reference MilestoneRow}, x:DataType=dc:HoverSurface}"
+                                                                       Opacity="{Binding IsRevealed, Source={x:Reference MilestoneRow}, x:DataType=dc:HoverSurface, Converter={StaticResource BoolToOpacity}}"
                                                                        Clicked="OnRemoveMilestoneClicked" />
                                                     </Grid>
                                                 </dc:HoverSurface>

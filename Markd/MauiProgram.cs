@@ -36,6 +36,10 @@ namespace Markd
                     ]
                 }))
                 .UseMauiCommunityToolkit()
+#if WINDOWS
+                .ConfigureMauiHandlers(handlers =>
+                    handlers.AddHandler<Desktop.Controls.HoverSurface, Desktop.Controls.HoverSurfaceHandler>())
+#endif
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("Figtree-Regular.ttf", "FigtreeRegular");
