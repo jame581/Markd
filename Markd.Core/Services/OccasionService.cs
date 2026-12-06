@@ -66,22 +66,25 @@ namespace Markd.Core.Services
         private async Task<Occasion> ReviveAsync(Occasion tombstone)
         {
             var deletedAt = tombstone.DeletedAt;
-            if (tombstone.IsPinned)
+            await SaveAtomicallyAsync(async () =>
             {
-                // Saved on its own first: within one SaveChanges the update order is not guaranteed, and the unique
-                // pin index would reject the revived pin landing before the old one is cleared.
-                await UnpinAllAsync(tombstone.Id);
+                if (tombstone.IsPinned)
+                {
+                    // Saved on its own first: within one SaveChanges the update order is not guaranteed, and the
+                    // unique pin index would reject the revived pin landing before the old one is cleared.
+                    await UnpinAllAsync(tombstone.Id);
+                    await db.SaveChangesAsync();
+                }
+
+                tombstone.DeletedAt = null;
+                tombstone.CategoryId = tombstone.CategoryId is { } categoryId && await db.Categories.AnyAsync(c => c.Id == categoryId)
+                    ? categoryId
+                    : null;
+                foreach (var milestone in tombstone.Milestones.Where(m => m.DeletedAt == deletedAt))
+                    milestone.DeletedAt = null;
+
                 await db.SaveChangesAsync();
-            }
-
-            tombstone.DeletedAt = null;
-            tombstone.CategoryId = tombstone.CategoryId is { } categoryId && await db.Categories.AnyAsync(c => c.Id == categoryId)
-                ? categoryId
-                : null;
-            foreach (var milestone in tombstone.Milestones.Where(m => m.DeletedAt == deletedAt))
-                milestone.DeletedAt = null;
-
-            await db.SaveChangesAsync();
+            });
 
             // The unfiltered load also attached milestones deleted before the occasion; they stay tombstoned.
             Forget(tombstone, tombstone.Milestones.Where(m => m.DeletedAt != null).ToList());
@@ -346,7 +349,7 @@ namespace Markd.Core.Services
         /// old pin is saved on its own first, with this one's pin held back: within one SaveChanges EF does not order
         /// updates by the filtered unique pin index, so the new pin could land before the old one is cleared.
         /// </summary>
-        private async Task SaveAsync(Occasion occasion)
+        private Task SaveAsync(Occasion occasion) => SaveAtomicallyAsync(async () =>
         {
             if (occasion.IsPinned)
             {
@@ -362,6 +365,26 @@ namespace Markd.Core.Services
             }
 
             await db.SaveChangesAsync();
+        });
+
+        /// <summary>
+        /// Runs one or more saves as one: a failure rolls them all back and forgets everything tracked, since the
+        /// tracker would otherwise hold a half-applied change (an old pin cleared, a revive) for the next unrelated
+        /// save to write. Callers read again by id, so a detached entity they still hold does no harm.
+        /// </summary>
+        private async Task SaveAtomicallyAsync(Func<Task> saves)
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            try
+            {
+                await saves();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                db.ChangeTracker.Clear();
+                throw;
+            }
         }
 
         public async Task<Milestone> AddMilestoneAsync(int occasionId, int thresholdDays, string label)
