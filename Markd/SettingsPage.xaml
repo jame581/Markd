@@ -63,7 +63,7 @@
                         <Picker Grid.ColumnSpan="2" ItemsSource="{Binding Languages}"
                                 ItemDisplayBinding="{Binding Label, x:DataType=vm:LanguageOption}"
                                 SelectedItem="{Binding SelectedLanguage}"
-                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" TitleColor="Transparent" />
+                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" />
                     </Grid>
                 </VerticalStackLayout>
 
