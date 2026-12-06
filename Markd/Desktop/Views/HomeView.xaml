@@ -10,43 +10,49 @@
     <Grid>
         <Grid x:Name="Panes" ColumnDefinitions="380,1,*">
 
-            <!-- List pane: occasion rows grouped by category, pinned first then alphabetical -->
-            <ScrollView x:Name="ListPane">
-                <VerticalStackLayout x:Name="ListStack" Padding="26,18,14,40" Spacing="20" BindableLayout.ItemsSource="{Binding OccasionGroups}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:OccasionGroup">
-                            <VerticalStackLayout Spacing="7">
-                                <Label Text="{Binding CategoryName}" Style="{StaticResource Overline}" Padding="4,0,0,0" />
-                                <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding .}">
-                                    <BindableLayout.ItemTemplate>
-                                        <DataTemplate x:DataType="vm:OccasionSummary">
-                                            <dc:HoverSurface HeightRequest="64" CornerRadius="12" NormalKey="SurfaceCard" HoverKey="SurfaceCardPressed"
-                                                             StrokeKey="CardBorder" SelectedStrokeKey="AccentBorderColor"
-                                                             IsSelected="{Binding IsSelected}" Clicked="OnOccasionClicked"
-                                                             SemanticProperties.Description="{Binding Title}">
-                                                <Grid Padding="14,0,16,0" ColumnDefinitions="30,*,Auto" ColumnSpacing="12" InputTransparent="True" CascadeInputTransparent="True">
-                                                    <c:EmojiAvatar Emoji="{Binding Emoji}" ColorHex="{Binding ColorHex}" Size="30" EmojiSize="15" CornerRadius="8"
-                                                                   VerticalOptions="Center" />
-                                                    <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
-                                                        <Label Text="{Binding Title}" Style="{StaticResource DeskRowTitle}" />
-                                                        <Label Text="{Binding AnchorLabel}" Style="{StaticResource DeskRowSub}" />
-                                                    </VerticalStackLayout>
-                                                    <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
-                                                        <Label Text="{Binding DisplayDays}" FontFamily="FigtreeBold" FontSize="19" HorizontalOptions="End" />
-                                                        <Label Text="{Binding UnitLabel}" FontFamily="FigtreeMedium" FontSize="10.5" CharacterSpacing="0.84"
-                                                               TextTransform="Uppercase" HorizontalOptions="End" Style="{StaticResource TertiaryText}" />
-                                                    </VerticalStackLayout>
-                                                </Grid>
-                                            </dc:HoverSurface>
-                                        </DataTemplate>
-                                    </BindableLayout.ItemTemplate>
+            <!-- List pane: occasion rows grouped by category, pinned first then alphabetical. A CollectionView, so only the
+                 rows on screen are built: thousands of occasions stay responsive. -->
+            <CollectionView x:Name="ListPane" ItemsSource="{Binding OccasionGroups}" IsGrouped="True" SelectionMode="None"
+                            Margin="26,0,14,0">
+                <CollectionView.ItemsLayout>
+                    <!-- WinUI applies the spacing on both sides of a row, so 4 gives the 8px gap of the design. -->
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="4" />
+                </CollectionView.ItemsLayout>
+                <CollectionView.Header>
+                    <BoxView HeightRequest="6" Color="Transparent" />
+                </CollectionView.Header>
+                <CollectionView.GroupHeaderTemplate>
+                    <DataTemplate x:DataType="vm:OccasionGroup">
+                        <!-- WinUI insets group headers by 12px and clips them, so no extra left padding here. -->
+                        <Label Text="{Binding CategoryName}" Style="{StaticResource Overline}" Padding="0,8,0,0" />
+                    </DataTemplate>
+                </CollectionView.GroupHeaderTemplate>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:OccasionSummary">
+                        <dc:HoverSurface HeightRequest="64" CornerRadius="12" NormalKey="SurfaceCard" HoverKey="SurfaceCardPressed"
+                                         StrokeKey="CardBorder" SelectedStrokeKey="AccentBorderColor"
+                                         IsSelected="{Binding IsSelected}" Clicked="OnOccasionClicked"
+                                         SemanticProperties.Description="{Binding Title}">
+                            <Grid Padding="14,0,16,0" ColumnDefinitions="30,*,Auto" ColumnSpacing="12" InputTransparent="True" CascadeInputTransparent="True">
+                                <c:EmojiAvatar Emoji="{Binding Emoji}" ColorHex="{Binding ColorHex}" Size="30" EmojiSize="15" CornerRadius="8"
+                                               VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="{Binding Title}" Style="{StaticResource DeskRowTitle}" />
+                                    <Label Text="{Binding AnchorLabel}" Style="{StaticResource DeskRowSub}" />
                                 </VerticalStackLayout>
-                            </VerticalStackLayout>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-            </ScrollView>
-
+                                <VerticalStackLayout Grid.Column="2" Spacing="3" VerticalOptions="Center">
+                                    <Label Text="{Binding DisplayDays}" FontFamily="FigtreeBold" FontSize="19" HorizontalOptions="End" />
+                                    <Label Text="{Binding UnitLabel}" FontFamily="FigtreeMedium" FontSize="10.5" CharacterSpacing="0.84"
+                                           TextTransform="Uppercase" HorizontalOptions="End" Style="{StaticResource TertiaryText}" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </dc:HoverSurface>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+                <CollectionView.Footer>
+                    <BoxView HeightRequest="32" Color="Transparent" />
+                </CollectionView.Footer>
+            </CollectionView>
             <BoxView x:Name="PaneDivider" Grid.Column="1" Margin="0,18,0,0" />
 
             <!-- Detail pane: featured card, notes, milestones, actions -->

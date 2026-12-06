@@ -153,7 +153,7 @@ public partial class HomeView : ContentView, IDesktopSection
             columns[2].Width = GridLength.Star;
             ListPane.IsVisible = true;
             DetailPane.IsVisible = _detail.HasOccasion;
-            ListStack.Padding = new Thickness(26, 18, 14, 40);
+            ListPane.Margin = new Thickness(26, 0, 14, 0);
         }
         else if (_showingNarrowDetail)
         {
@@ -170,7 +170,7 @@ public partial class HomeView : ContentView, IDesktopSection
             columns[2].Width = new GridLength(0);
             ListPane.IsVisible = true;
             DetailPane.IsVisible = false;
-            ListStack.Padding = new Thickness(26, 18, 26, 40);
+            ListPane.Margin = new Thickness(26, 0, 26, 0);
         }
 
         PaneDivider.IsVisible = !_narrow;
