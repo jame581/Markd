@@ -217,6 +217,24 @@ public class SyncMergerCascadeTests
     }
 
     [Fact]
+    public void A_pin_change_with_milestone_edits_under_an_occasion_deleted_elsewhere_follows_the_same_rule()
+    {
+        // As without the pin: the pin is a side effect the delete may override, and milestone edits under an
+        // occasion deleted elsewhere follow the occasion's decision. Asking only because a pin changed too would
+        // make the same edits ask or not depending on an unrelated tap.
+        var b = Model(o: [Occ(1, "X")], m: [Ms(1, 1, days: 10)]);
+        var l = Model(o: [Occ(1, "X", deleted: true)], m: [Ms(1, 1, days: 10, deleted: true)]);
+        var r = Model(o: [Occ(1, "X", pinned: true, updated: T0.AddDays(1))], m: [Ms(1, 1, days: 99), Ms(2, 1, days: 7)]);
+
+        foreach (var result in new[] { SyncMerger.Merge(b, l, r, Now), SyncMerger.Merge(b, r, l, Now) })
+        {
+            Assert.Empty(result.Conflicts);
+            Assert.NotNull(result.Merged.Occasions.Single().DeletedAt);
+            Assert.DoesNotContain(result.Merged.Milestones, m => m.DeletedAt is null);
+        }
+    }
+
+    [Fact]
     public void Duplicate_categories_the_user_already_had_are_left_alone()
     {
         var b = Model(c: [Cat(1, "Same"), Cat(2, "Same")]);
