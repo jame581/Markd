@@ -22,9 +22,11 @@ public sealed class BottomNavBar : Grid
 
     public BottomNavBar()
     {
-        HeightRequest = 80;
+        // 80dp of bar (12 padding + 68 row). The bottom safe-area inset comes on top: the page lets this bar run behind
+        // the system navigation bar, and the bar keeps its destinations above it.
         Padding = new Thickness(0, 12, 0, 0);
         ThemeColors.Bind(this, BackgroundColorProperty, "NavBarSurface");
+        RowDefinitions = [new(new GridLength(68))];
         ColumnDefinitions = [new(GridLength.Star), new(GridLength.Star), new(GridLength.Star), new(GridLength.Star)];
         Build();
     }

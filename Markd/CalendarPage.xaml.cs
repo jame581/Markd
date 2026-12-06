@@ -17,7 +17,6 @@ public partial class CalendarPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: true);
         SnackbarFeedbackService.Anchor = NavBar;
         await _viewModel.LoadCurrentMonthAsync();
     }

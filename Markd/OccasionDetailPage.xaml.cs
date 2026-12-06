@@ -21,7 +21,6 @@ public partial class OccasionDetailPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: false);
         SnackbarFeedbackService.Anchor = null;
 
         if (int.TryParse(OccasionIdQuery, out var id))

@@ -26,7 +26,6 @@ public partial class CategoryPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: true);
         SnackbarFeedbackService.Anchor = NavBar;
         await _viewModel.LoadAsync();
     }

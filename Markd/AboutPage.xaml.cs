@@ -14,7 +14,6 @@ public partial class AboutPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: false);
         SnackbarFeedbackService.Anchor = null;
     }
 }

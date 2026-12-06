@@ -22,7 +22,6 @@ public partial class OccasionFormPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: false, this);
         if (_initialized)
             return;
 
