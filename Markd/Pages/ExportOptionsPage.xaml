@@ -22,10 +22,10 @@
                     </Grid>
 
                     <VerticalStackLayout Spacing="14" Padding="0,0,8,0" IsVisible="{Binding Encrypt}">
-                        <m:OutlinedField Label="{loc:Tr Export_Password}">
+                        <m:OutlinedField SurfaceKey="SurfaceContainerHigh" Label="{loc:Tr Export_Password}">
                             <Entry x:Name="PasswordEntry" Text="{Binding Password}" IsPassword="True" FontSize="16" />
                         </m:OutlinedField>
-                        <m:OutlinedField Label="{loc:Tr Export_ConfirmPassword}">
+                        <m:OutlinedField SurfaceKey="SurfaceContainerHigh" Label="{loc:Tr Export_ConfirmPassword}">
                             <Entry Text="{Binding ConfirmPassword}" IsPassword="True" FontSize="16" />
                         </m:OutlinedField>
                         <Label Text="{loc:Tr Export_PasswordWarning}" Style="{StaticResource M3RowSub}" FontSize="13" />
