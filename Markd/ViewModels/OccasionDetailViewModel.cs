@@ -367,7 +367,13 @@ public class OccasionDetailViewModel : ViewModelBase
             NextMilestone?.Label));
     }
 
-    protected override void OnLanguageChanged() => OnOccasionsChanged(new OccasionsChangedMessage());
+    protected override void OnLanguageChanged()
+    {
+        // The reload rebuilds what comes from data; text whose value stays the same (no milestone ahead) still
+        // needs the base refresh to be read again in the new language.
+        base.OnLanguageChanged();
+        OnOccasionsChanged(new OccasionsChangedMessage());
+    }
 
     private void OnOccasionsChanged(OccasionsChangedMessage message)
     {
