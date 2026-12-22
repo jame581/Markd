@@ -12,6 +12,7 @@ namespace Markd
         {
             base.OnCreate(savedInstanceState);
             Platforms.Android.SystemBars.Attach(this);
+            Platforms.Android.FocusHighlight.Attach(this);
         }
 
         protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
