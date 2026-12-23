@@ -39,6 +39,7 @@ namespace Markd
                 {
                     handlers.AddHandler<DatePicker, Platforms.Android.LocalizedDatePickerHandler>();
                     handlers.AddHandler<TimePicker, Platforms.Android.LocalizedTimePickerHandler>();
+                    handlers.AddHandler<Picker, Platforms.Android.LocalizedPickerHandler>();
                 })
 #endif
                 .ConfigureFonts(fonts =>

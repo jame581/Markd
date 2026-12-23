@@ -6,6 +6,7 @@ using Android.Views;
 using Markd.Core.Localization;
 using Markd.Services;
 using Microsoft.Maui.Handlers;
+using Microsoft.Maui.Platform;
 
 namespace Markd.Platforms.Android;
 
@@ -65,6 +66,29 @@ public class LocalizedTimePickerHandler : TimePickerHandler
                 view.IsOpen = false;
         };
         return dialog;
+    }
+}
+
+/// <summary>MAUI gives the list dialog the system's Cancel text, in the device's language. This puts Markd's own there.</summary>
+public class LocalizedPickerHandler : PickerHandler
+{
+    protected override void ConnectHandler(MauiPicker platformView)
+    {
+        base.ConnectHandler(platformView);
+        // After the base class has added its own handler, which opens the dialog: the button exists only then.
+        platformView.Click += OnOpened;
+    }
+
+    protected override void DisconnectHandler(MauiPicker platformView)
+    {
+        platformView.Click -= OnOpened;
+        base.DisconnectHandler(platformView);
+    }
+
+    private void OnOpened(object? sender, EventArgs e)
+    {
+        if (_dialog?.GetButton((int)DialogButtonType.Negative) is { } cancel)
+            cancel.Text = Strings.Common_Cancel;
     }
 }
 
