@@ -1,3 +1,4 @@
+using Markd.Core.Localization;
 using Microsoft.Maui.Handlers;
 
 namespace Markd.Services;
@@ -26,16 +27,41 @@ public static class InputChrome
             StripControl(handler.PlatformView, "CalendarDatePicker");
             handler.PlatformView.HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Stretch;
         });
-        // MAUI's own conversion of the .NET format keeps only the day when it meets "yyyy年M月d日".
+        // The calendar otherwise comes in the Windows language. The form is built anew each time it opens, so it always
+        // gets the current one.
+        DatePickerHandler.Mapper.AppendToMapping("MarkdLanguage", (handler, _) =>
+        {
+            var culture = LocalizationManager.Instance.Culture;
+            handler.PlatformView.Language = culture.Name;
+            // The popup does not take the field's language, only what its own style says.
+            var style = new Microsoft.UI.Xaml.Style(typeof(Microsoft.UI.Xaml.Controls.CalendarView))
+            {
+                BasedOn = Microsoft.UI.Xaml.Application.Current.Resources["DefaultCalendarViewStyle"] as Microsoft.UI.Xaml.Style
+            };
+            style.Setters.Add(new Microsoft.UI.Xaml.Setter(Microsoft.UI.Xaml.FrameworkElement.LanguageProperty, culture.Name));
+            handler.PlatformView.CalendarViewStyle = style;
+            handler.PlatformView.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)culture.DateTimeFormat.FirstDayOfWeek;
+        });
+        // MAUI's own conversion of the .NET format loses literal text: "yyyy年M月d日" keeps only the day.
         DatePickerHandler.Mapper.AppendToMapping(nameof(DatePicker.Format), (handler, picker) =>
         {
-            if (picker.Format == "yyyy年M月d日")
-                handler.PlatformView.DateFormat = "{year.full}年{month.integer}月{day.integer}日";
+            if (!string.IsNullOrEmpty(picker.Format))
+                handler.PlatformView.DateFormat = ToWindowsDateFormat(picker.Format);
         });
 #endif
     }
 
 #if WINDOWS
+    // Covers the parts used in Format_PickerDate: d, M, MMM and yyyy, with any text between them.
+    private static string ToWindowsDateFormat(string format) =>
+        System.Text.RegularExpressions.Regex.Replace(format, "yyyy|MMM|M|d", part => part.Value switch
+        {
+            "yyyy" => "{year.full}",
+            "MMM" => "{month.abbreviated}",
+            "M" => "{month.integer}",
+            _ => "{day.integer}"
+        });
+
     private static void StripTextBox(Microsoft.UI.Xaml.Controls.TextBox textBox)
     {
         var clear = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);

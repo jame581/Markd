@@ -34,6 +34,12 @@ namespace Markd
 #if WINDOWS
                 .ConfigureMauiHandlers(handlers =>
                     handlers.AddHandler<Desktop.Controls.HoverSurface, Desktop.Controls.HoverSurfaceHandler>())
+#elif ANDROID
+                .ConfigureMauiHandlers(handlers =>
+                {
+                    handlers.AddHandler<DatePicker, Platforms.Android.LocalizedDatePickerHandler>();
+                    handlers.AddHandler<TimePicker, Platforms.Android.LocalizedTimePickerHandler>();
+                })
 #endif
                 .ConfigureFonts(fonts =>
                 {
