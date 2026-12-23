@@ -130,10 +130,14 @@
 	  <ProjectReference Include="..\Markd.Core\Markd.Core.csproj" />
 	</ItemGroup>
 
-	<!-- Read by Services/AppVersion.cs, so every platform shows the same version. -->
+	<!-- Read by Services/AppVersion.cs, so every platform shows the same version. The Store package needs
+	     ApplicationVersion 0, so its release job passes the real build number as MarkdBuildNumber. -->
+	<PropertyGroup>
+	  <MarkdBuildNumber Condition="'$(MarkdBuildNumber)' == ''">$(ApplicationVersion)</MarkdBuildNumber>
+	</PropertyGroup>
 	<ItemGroup>
 	  <AssemblyMetadata Include="Markd.Version" Value="$(ApplicationDisplayVersion)" />
-	  <AssemblyMetadata Include="Markd.Build" Value="$(ApplicationVersion)" />
+	  <AssemblyMetadata Include="Markd.Build" Value="$(MarkdBuildNumber)" />
 	</ItemGroup>
 
 	<!-- The desktop shell (rail, two panes, overlays) only exists on Windows. -->

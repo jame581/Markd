@@ -270,9 +270,10 @@ jobs:
             echo '</PropertyGroup></Project>'
           } > Markd.Secrets.props
       # ApplicationVersion=0 because the Store rejects a package whose version revision is not 0,
-      # so the version is the tag alone. Self-contained (including the Windows App SDK) so the
-      # package runs without separately installed runtimes. AppxSymbolPackageEnabled=false because
-      # the symbol step needs mspdbcmf.exe from the Visual Studio C++ tooling.
+      # so the version is the tag alone. MarkdBuildNumber is the build number the app shows.
+      # Self-contained (including the Windows App SDK) so the package runs without separately
+      # installed runtimes. AppxSymbolPackageEnabled=false because the symbol step needs
+      # mspdbcmf.exe from the Visual Studio C++ tooling.
       - name: Publish
         run: >
           dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-windows10.0.19041.0
@@ -280,6 +281,7 @@ jobs:
           -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
           -p:AppxPackageSigningEnabled=false -p:UapAppxPackageBuildMode=StoreUpload
           -p:AppxSymbolPackageEnabled=false -p:ApplicationVersion=0
+          -p:MarkdBuildNumber=${{ needs.version.outputs.code }}
 
       - name: Collect package
         shell: pwsh
