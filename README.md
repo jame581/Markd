@@ -59,14 +59,14 @@ Windows desktop layout, dark theme.
 
 ## Build and run
 
-Requires the .NET 10 SDK with the MAUI workloads (`android`, `ios`, `maccatalyst`, `maui-windows`).
+Requires the .NET 11 SDK with the MAUI workloads (`android`, `ios`, `maccatalyst`, `maui-windows`).
 
 ```bash
 # Windows desktop
-dotnet build Markd/Markd.csproj -t:Run -f net10.0-windows10.0.19041.0
+dotnet build Markd/Markd.csproj -t:Run -f net11.0-windows10.0.19041.0
 
 # Android (device or emulator connected)
-dotnet build Markd/Markd.csproj -t:Run -f net10.0-android
+dotnet build Markd/Markd.csproj -t:Run -f net11.0-android
 ```
 
 ## Tests
