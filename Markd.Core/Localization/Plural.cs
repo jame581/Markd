@@ -4,7 +4,7 @@ namespace Markd.Core.Localization;
 
 /// <summary>
 /// Plural categories for the app's languages: English/German one/other, Czech one/few (2–4)/many, French one
-/// (0 and 1, by absolute value) / other.
+/// (0 and 1, by absolute value) / other, Chinese always many.
 /// </summary>
 public static class Plural
 {
@@ -18,6 +18,9 @@ public static class Plural
 
         if (language == LanguageSetting.French)
             return abs is 0 or 1 ? Category.One : Category.Many;
+
+        if (language == "zh")
+            return Category.Many;
 
         if (abs == 1)
             return Category.One;

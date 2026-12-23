@@ -103,7 +103,7 @@
                         <VerticalStackLayout Spacing="6">
                             <Label Text="{loc:Tr Form_Date}" Style="{StaticResource DeskFieldLabel}" />
                             <Border Style="{StaticResource DeskInput}" Padding="4,0">
-                                <DatePicker Date="{Binding AnchorDate}" Format="d MMM yyyy" FontFamily="PlexMonoMedium" FontSize="13.5" />
+                                <DatePicker Date="{Binding AnchorDate}" Format="{loc:Tr Format_PickerDate}" FontFamily="PlexMonoMedium" FontSize="13.5" />
                             </Border>
                         </VerticalStackLayout>
                         <VerticalStackLayout Grid.Column="1" Spacing="6">

@@ -126,7 +126,7 @@ public class CalendarViewModel : ViewModelBase
         }
 
         var culture = LocalizationManager.Instance.Culture;
-        var monthText = first.ToDateTime(TimeOnly.MinValue).ToString("MMMM yyyy", culture);
+        var monthText = first.ToDateTime(TimeOnly.MinValue).ToString(Strings.Format_MonthYear, culture);
         MonthTitle = char.ToUpper(monthText[0], culture) + monthText[1..];
         var marked = marks.Count(mark => mark.Date.Year == month.Year && mark.Date.Month == month.Month);
         MonthSummary = marked == 0

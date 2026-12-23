@@ -17,13 +17,13 @@ public sealed record MilestoneMoment(Occasion Occasion, Milestone Milestone, Mil
             var lead = string.Format(culture, leadPattern, Milestone.ThresholdDays, Occasion.Title);
 
             if (Next is null)
-                return $"{lead} {Strings.Milestone_Sentence_LastTracked}";
+                return $"{lead}{Strings.Format_SentenceGap}{Strings.Milestone_Sentence_LastTracked}";
 
             var away = Occasion.Direction == OccasionDirection.Since
                 ? Next.ThresholdDays - Days
                 : Days - Next.ThresholdDays;
             var nextPattern = Strings.ResourceManager.GetString($"Milestone_Sentence_NextUp_{Plural.Select(away, culture)}", culture) ?? "Milestone_Sentence_NextUp";
-            return $"{lead} {string.Format(culture, nextPattern, Next.Label, away)}";
+            return $"{lead}{Strings.Format_SentenceGap}{string.Format(culture, nextPattern, Next.Label, away)}";
         }
     }
 }

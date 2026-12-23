@@ -36,7 +36,8 @@
   <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur cet appareil. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer de téléphone.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>À propos de Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>S'applique immédiatement, inutile d'enregistrer</value></data>
-  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
+  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français · 简体中文</value></data>
+  <data name="Settings_LanguageBeta" xml:space="preserve"><value>Cette traduction est récente. Une erreur ? Signalez-la sur GitHub.</value></data>
   <data name="Settings_DailyCheckTime" xml:space="preserve"><value>Vérification quotidienne</value></data>
   <data name="Settings_DailyCheckTimeSub" xml:space="preserve"><value>Heure à laquelle Markd recherche les étapes du jour</value></data>
   <data name="Settings_LocalDatabase" xml:space="preserve"><value>Base de données locale</value></data>
@@ -55,6 +56,9 @@
   <data name="Format_ShortDate" xml:space="preserve"><value>d MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd d MMMM yyyy</value></data>
   <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd d MMMM yyyy</value></data>
+  <data name="Format_MonthYear" xml:space="preserve"><value>MMMM yyyy</value></data>
+  <data name="Format_PickerDate" xml:space="preserve"><value>d MMM yyyy</value></data>
+  <data name="Format_SentenceGap" xml:space="preserve"><value> </value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Aujourd'hui</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>dans {0} jour</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>dans {0} jours</value></data>

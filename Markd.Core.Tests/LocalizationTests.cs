@@ -48,6 +48,15 @@ public class PluralTests
     public void French_HasOneAndOther(long n, Plural.Category expected) =>
         Assert.Equal(expected, Plural.Select(n, CultureInfo.GetCultureInfo("fr-FR")));
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(-1)]
+    [InlineData(3)]
+    [InlineData(100)]
+    public void Chinese_HasOneForm(long n) =>
+        Assert.Equal(Plural.Category.Many, Plural.Select(n, CultureInfo.GetCultureInfo("zh-CN")));
+
     [Fact]
     public void Format_PicksKeyAndFormatsCount()
     {
@@ -78,8 +87,30 @@ public class LanguageSettingTests
     [InlineData("system", "fr-CA", "fr-CA")]
     [InlineData("system", "de", "de-DE")]
     [InlineData("de", "de-CH", "de-CH")]
+    [InlineData("zh-Hans", "en-US", "zh-CN")]
+    [InlineData("zh-Hans", "zh-SG", "zh-SG")]
+    [InlineData("zh-Hans", "zh-TW", "zh-CN")]
+    [InlineData("system", "zh-CN", "zh-CN")]
+    [InlineData("system", "zh-SG", "zh-SG")]
+    [InlineData("system", "zh-Hans", "zh-CN")]
+    [InlineData("system", "zh-Hans-CN", "zh-Hans-CN")]
+    [InlineData("system", "zh-Hans-HK", "zh-Hans-HK")]
+    [InlineData("system", "zh-TW", "en-GB")]
+    [InlineData("system", "zh-HK", "en-GB")]
+    [InlineData("system", "zh-MO", "en-GB")]
+    [InlineData("system", "zh-Hant", "en-GB")]
+    [InlineData("system", "zh-Hant-TW", "en-GB")]
+    [InlineData("system", "ja-JP", "en-GB")]
     public void Resolve_PicksCulture(string? setting, string device, string expected) =>
         Assert.Equal(expected, LanguageSetting.Resolve(setting, CultureInfo.GetCultureInfo(device)).Name);
+
+    [Theory]
+    [InlineData("zh-CN")]
+    [InlineData("zh-SG")]
+    [InlineData("zh-Hans-CN")]
+    [InlineData("zh-Hans-HK")]
+    public void SimplifiedChineseDevices_FindTheChineseTexts(string device) =>
+        Assert.Equal("取消", Strings.ResourceManager.GetString("Common_Cancel", LanguageSetting.Resolve("system", CultureInfo.GetCultureInfo(device))));
 
     [Theory]
     [InlineData("system", true)]
@@ -87,6 +118,9 @@ public class LanguageSettingTests
     [InlineData("cs", true)]
     [InlineData("de", true)]
     [InlineData("fr", true)]
+    [InlineData("zh-Hans", true)]
+    [InlineData("zh-Hant", false)]
+    [InlineData("zh", false)]
     [InlineData("EN", false)]
     [InlineData("DE", false)]
     [InlineData("", false)]
@@ -203,6 +237,7 @@ public partial class ResourceParityTests
     [InlineData("cs")]
     [InlineData("de")]
     [InlineData("fr")]
+    [InlineData("zh-Hans")]
     public void Language_HasExactlyTheEnglishKeys_WithMatchingPlaceholders(string language)
     {
         var english = Load(CultureInfo.InvariantCulture);
@@ -229,17 +264,19 @@ public class FormPreviewCaptionTests
     [InlineData("cs")]
     [InlineData("de")]
     [InlineData("fr")]
+    [InlineData("zh-Hans")]
     public void EveryCountedCaption_StartsWithTheDayWordOfItsPluralForm(string language)
     {
         var culture = language.Length == 0 ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(language);
         var set = Strings.ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!;
+        var space = language == "zh-Hans" ? "" : " "; // Chinese puts no space between words
         foreach (var caption in new[] { "Form_PreviewUntil", "Form_PreviewSince", "Form_PreviewUntilStarts", "Form_PreviewSinceStarts" })
         {
             foreach (var form in new[] { "One", "Few", "Many" })
             {
                 var unit = set.GetString($"Occasion_UnitDays_{form}")!;
                 var text = set.GetString($"{caption}_{form}")!;
-                Assert.True(text.StartsWith(unit + " ", StringComparison.Ordinal), $"{caption}_{form} ({language}): \"{text}\" does not start with \"{unit}\"");
+                Assert.True(text.StartsWith(unit + space, StringComparison.Ordinal), $"{caption}_{form} ({language}): \"{text}\" does not start with \"{unit}\"");
             }
         }
     }

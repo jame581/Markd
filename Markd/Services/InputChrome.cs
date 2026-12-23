@@ -26,6 +26,12 @@ public static class InputChrome
             StripControl(handler.PlatformView, "CalendarDatePicker");
             handler.PlatformView.HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Stretch;
         });
+        // MAUI's own conversion of the .NET format keeps only the day when it meets "yyyy年M月d日".
+        DatePickerHandler.Mapper.AppendToMapping(nameof(DatePicker.Format), (handler, picker) =>
+        {
+            if (picker.Format == "yyyy年M月d日")
+                handler.PlatformView.DateFormat = "{year.full}年{month.integer}月{day.integer}日";
+        });
 #endif
     }
 

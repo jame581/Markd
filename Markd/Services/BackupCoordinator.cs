@@ -148,7 +148,7 @@ public sealed class BackupCoordinator(
             parts.Add(Plural.Format("Import_Revived", outcome.Revived, culture));
         if (outcome.Skipped > 0)
             parts.Add(Plural.Format("Import_Skipped", outcome.Skipped, culture));
-        return parts.Count == 0 ? Strings.Import_NothingNew : string.Join(" ", parts);
+        return parts.Count == 0 ? Strings.Import_NothingNew : string.Join(Strings.Format_SentenceGap, parts);
     }
 
     /// <summary>

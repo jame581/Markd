@@ -287,7 +287,7 @@ namespace Markd.Platforms.Windows
                 {
                     var culture = LocalizationManager.Instance.Culture;
                     var text = WebUtility.HtmlEncode(message);
-                    var html = $"<!doctype html><html lang=\"{culture.TwoLetterISOLanguageName}\"><head><meta charset=\"utf-8\">"
+                    var html = $"<!doctype html><html lang=\"{culture.Name}\"><head><meta charset=\"utf-8\">"
                         + $"<title>Markd</title></head><body style=\"font-family:sans-serif;margin:3em;text-align:center\">"
                         + $"<p>{text}</p></body></html>";
                     var bytes = Encoding.UTF8.GetBytes(html);

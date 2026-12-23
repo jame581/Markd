@@ -36,7 +36,8 @@
   <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto zařízení. Nic se nenahrává, takže se nic nesynchronizuje. Před výměnou telefonu proveďte export.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>O aplikaci Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>Použije se okamžitě, není třeba nic ukládat</value></data>
-  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
+  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français · 简体中文</value></data>
+  <data name="Settings_LanguageBeta" xml:space="preserve"><value>Tento překlad je nový. Našli jste chybu? Nahlaste ji na GitHubu.</value></data>
   <data name="Settings_DailyCheckTime" xml:space="preserve"><value>Čas denní kontroly</value></data>
   <data name="Settings_DailyCheckTimeSub" xml:space="preserve"><value>Kdy Markd zjišťuje, které milníky připadají na dnešek</value></data>
   <data name="Settings_LocalDatabase" xml:space="preserve"><value>Místní databáze</value></data>
@@ -55,6 +56,9 @@
   <data name="Format_ShortDate" xml:space="preserve"><value>d. M. yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd d. MMMM yyyy</value></data>
   <data name="Format_AnchorLongDate" xml:space="preserve"><value>d. MMMM yyyy</value></data>
+  <data name="Format_MonthYear" xml:space="preserve"><value>MMMM yyyy</value></data>
+  <data name="Format_PickerDate" xml:space="preserve"><value>d MMM yyyy</value></data>
+  <data name="Format_SentenceGap" xml:space="preserve"><value> </value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Dnes</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>za {0} den</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>za {0} dny</value></data>

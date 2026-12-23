@@ -55,6 +55,7 @@ public class SettingsViewModel : ViewModelBase
         ImportCommand = new AsyncRelayCommand(ImportAsync);
         OpenAboutCommand = new AsyncRelayCommand(() => _shellService.GoToAsync(nameof(AboutPage)));
         EraseAllCommand = new AsyncRelayCommand(EraseAllAsync);
+        ReportTranslationCommand = new AsyncRelayCommand(() => Launcher.Default.OpenAsync($"{AboutViewModel.RepositoryUrl}/issues"));
     }
 
     /// <summary>The Sync section. Views attach it while shown and detach it when they disappear.</summary>
@@ -70,7 +71,8 @@ public class SettingsViewModel : ViewModelBase
         new(LanguageSetting.English, "English"),
         new(LanguageSetting.Czech, "Čeština"),
         new(LanguageSetting.German, "Deutsch"),
-        new(LanguageSetting.French, "Français")
+        new(LanguageSetting.French, "Français"),
+        new(LanguageSetting.SimplifiedChinese, "简体中文 (Beta)")
     ];
 
     /// <summary>Half-hour slots for the desktop time dropdown, plus the saved time if it falls between them.</summary>
@@ -83,6 +85,10 @@ public class SettingsViewModel : ViewModelBase
     public IAsyncRelayCommand ImportCommand { get; }
     public IAsyncRelayCommand OpenAboutCommand { get; }
     public IAsyncRelayCommand EraseAllCommand { get; }
+    public IAsyncRelayCommand ReportTranslationCommand { get; }
+
+    /// <summary>Chinese has not been checked by a native speaker yet, so Settings asks for corrections while it is shown.</summary>
+    public bool IsBetaLanguage => LanguageSetting.LanguageOf(LocalizationManager.Instance.Culture) == LanguageSetting.SimplifiedChinese;
 
     public string SelectedTheme
     {
@@ -276,6 +282,7 @@ public class SettingsViewModel : ViewModelBase
             OnPropertyChanged(nameof(Languages));
             _selectedLanguage = Languages.First(l => l.Value == (selected ?? LanguageSetting.System));
             OnPropertyChanged(nameof(SelectedLanguage));
+            OnPropertyChanged(nameof(IsBetaLanguage));
             foreach (var option in ThemeOptions)
                 option.RefreshLabel();
         }

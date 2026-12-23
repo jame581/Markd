@@ -65,6 +65,12 @@
                                 SelectedItem="{Binding SelectedLanguage}"
                                 Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" />
                     </Grid>
+                    <Label Text="{loc:Tr Settings_LanguageBeta}" Style="{StaticResource M3RowSub}" Padding="16,4,16,12"
+                           TextDecorations="Underline" IsVisible="{Binding IsBetaLanguage}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ReportTranslationCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
                 </VerticalStackLayout>
 
                 <BoxView Style="{StaticResource SectionDivider}" />

@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Unit_Days_One" xml:space="preserve"><value>{0} 天</value></data>
+  <data name="Unit_Days_Few" xml:space="preserve"><value>{0} 天</value></data>
+  <data name="Unit_Days_Many" xml:space="preserve"><value>{0} 天</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="Settings_ThemeSystem" xml:space="preserve"><value>跟随系统</value></data>
+  <data name="Settings_ThemeLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="Settings_ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings_ThemeSystemShort" xml:space="preserve"><value>系统</value></data>
+  <data name="Settings_Export" xml:space="preserve"><value>导出备份</value></data>
+  <data name="Settings_Import" xml:space="preserve"><value>恢复备份</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>通知</value></data>
+  <data name="Settings_MilestoneAlerts" xml:space="preserve"><value>里程碑提醒</value></data>
+  <data name="Settings_MilestoneAlertsSub" xml:space="preserve"><value>在到达里程碑当天早上提醒</value></data>
+  <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>到达里程碑时显示庆祝画面</value></data>
+  <data name="Settings_TimeOfDay" xml:space="preserve"><value>提醒时间</value></data>
+  <data name="Settings_YourData" xml:space="preserve"><value>你的数据</value></data>
+  <data name="Settings_ExportSub" xml:space="preserve"><value>保存到文件夹、Google Drive 或 OneDrive，也可以分享。</value></data>
+  <data name="Settings_ImportSub" xml:space="preserve"><value>替换这部手机上的所有 Markd 数据</value></data>
+  <data name="Settings_ImportSubSynced" xml:space="preserve"><value>添加到各设备已有的内容中</value></data>
+  <data name="Settings_EraseAll" xml:space="preserve"><value>清除所有日子</value></data>
+  <data name="Settings_DataFootnotePhone" xml:space="preserve"><value>Markd 只在这台设备上保存一个 SQLite 文件。换手机前，请在上方开启同步或导出备份。</value></data>
+  <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd 只在这台设备上保存一个 SQLite 文件。不会上传任何内容，因此也不会同步。换手机前请先导出备份。</value></data>
+  <data name="Settings_AboutMarkd" xml:space="preserve"><value>关于 Markd</value></data>
+  <data name="Settings_ThemeSub" xml:space="preserve"><value>立即生效，无需保存</value></data>
+  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français · 简体中文</value></data>
+  <data name="Settings_LanguageBeta" xml:space="preserve"><value>中文翻译还是测试版。发现错误？欢迎在 GitHub 上告诉我们。</value></data>
+  <data name="Settings_DailyCheckTime" xml:space="preserve"><value>每日检查时间</value></data>
+  <data name="Settings_DailyCheckTimeSub" xml:space="preserve"><value>Markd 在此时检查当天到达的里程碑</value></data>
+  <data name="Settings_LocalDatabase" xml:space="preserve"><value>本地数据库</value></data>
+  <data name="Settings_ImportShort" xml:space="preserve"><value>导入</value></data>
+  <data name="Settings_EraseAllShort" xml:space="preserve"><value>全部清除</value></data>
+  <data name="Settings_EraseAllSub" xml:space="preserve"><value>清除所有日子和里程碑，保留分类和设置。</value></data>
+  <data name="Settings_EraseAllSubSynced" xml:space="preserve"><value>只清除这台设备上的 Markd 数据，并在此关闭同步。云端和其他设备上的内容不受影响。</value></data>
+  <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd 只在这台电脑上保存一个 SQLite 文件。换电脑前，请在上方开启同步或导出备份。</value></data>
+  <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd 只在这台电脑上保存一个 SQLite 文件。不会上传任何内容，因此也不会同步。换电脑前请先导出备份。</value></data>
+  <data name="Abbr_Year" xml:space="preserve"><value>年</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>个月</value></data>
+  <data name="Abbr_Day" xml:space="preserve"><value>天</value></data>
+  <data name="Abbr_Hour" xml:space="preserve"><value>时</value></data>
+  <data name="Abbr_Minute" xml:space="preserve"><value>分</value></data>
+  <data name="Abbr_Second" xml:space="preserve"><value>秒</value></data>
+  <data name="Format_ShortDate" xml:space="preserve"><value>yyyy年M月d日</value></data>
+  <data name="Format_LongDate" xml:space="preserve"><value>yyyy年M月d日 dddd</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>yyyy年M月d日 dddd</value></data>
+  <data name="Format_MonthYear" xml:space="preserve"><value>yyyy年M月</value></data>
+  <data name="Format_PickerDate" xml:space="preserve"><value>yyyy年M月d日</value></data>
+  <data name="Format_SentenceGap" xml:space="preserve"><value></value></data>
+  <data name="Occasion_Today" xml:space="preserve"><value>今天</value></data>
+  <data name="Occasion_DaysAway_One" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_DaysAway_Many" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_DaysPast_One" xml:space="preserve"><value>已过 {0} 天</value></data>
+  <data name="Occasion_DaysPast_Few" xml:space="preserve"><value>已过 {0} 天</value></data>
+  <data name="Occasion_DaysPast_Many" xml:space="preserve"><value>已过 {0} 天</value></data>
+  <data name="Occasion_DaysToGo_One" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_DaysToGo_Few" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_DaysToGo_Many" xml:space="preserve"><value>还有 {0} 天</value></data>
+  <data name="Occasion_Since" xml:space="preserve"><value>始于</value></data>
+  <data name="Occasion_Until" xml:space="preserve"><value>倒数至</value></data>
+  <data name="Occasion_SincePhrase" xml:space="preserve"><value>始于 {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>将始于</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>将始于 {0}</value></data>
+  <data name="Occasion_UntilPhrase" xml:space="preserve"><value>倒数至 {0}</value></data>
+  <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>天后</value></data>
+  <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>天后</value></data>
+  <data name="Occasion_UnitToGo_Many" xml:space="preserve"><value>天后</value></data>
+  <data name="Occasion_UnitDaysAgo_One" xml:space="preserve"><value>天前</value></data>
+  <data name="Occasion_UnitDaysAgo_Few" xml:space="preserve"><value>天前</value></data>
+  <data name="Occasion_UnitDaysAgo_Many" xml:space="preserve"><value>天前</value></data>
+  <data name="Occasion_UnitDays_One" xml:space="preserve"><value>天</value></data>
+  <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>天</value></data>
+  <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>天</value></data>
+  <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>后面没有里程碑了</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>没有里程碑</value></data>
+  <data name="Occasion_NextMilestone" xml:space="preserve"><value>下一个 · {0}</value></data>
+  <data name="Occasion_Uncategorised" xml:space="preserve"><value>未分类</value></data>
+  <data name="Occasion_Count_One" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Occasion_Count_Few" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Occasion_Count_Many" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Calendar_Short_Mon" xml:space="preserve"><value>一</value></data>
+  <data name="Calendar_Short_Tue" xml:space="preserve"><value>二</value></data>
+  <data name="Calendar_Short_Wed" xml:space="preserve"><value>三</value></data>
+  <data name="Calendar_Short_Thu" xml:space="preserve"><value>四</value></data>
+  <data name="Calendar_Short_Fri" xml:space="preserve"><value>五</value></data>
+  <data name="Calendar_Short_Sat" xml:space="preserve"><value>六</value></data>
+  <data name="Calendar_Short_Sun" xml:space="preserve"><value>日</value></data>
+  <data name="Home_Pinned" xml:space="preserve"><value>置顶</value></data>
+  <data name="Home_EmptyTitle" xml:space="preserve"><value>还没有记录任何日子</value></data>
+  <data name="Home_EmptyHint" xml:space="preserve"><value>选一个重要的日子（第一天、最后一天，或者你正在期待的那一天），Markd 会帮你一直数着。</value></data>
+  <data name="Home_AddFirst" xml:space="preserve"><value>添加第一个日子</value></data>
+  <data name="Home_EmptyFootnote" xml:space="preserve"><value>无需 Markd 账号，没有广告。除非你开启同步，否则所有日子只保存在这部手机上。</value></data>
+  <data name="Home_EmptyFootnoteNoSync" xml:space="preserve"><value>无需 Markd 账号，没有广告。所有内容只保存在这部手机上。</value></data>
+  <data name="Home_NewOccasion" xml:space="preserve"><value>新建日子</value></data>
+  <data name="Home_AboutMarkd" xml:space="preserve"><value>关于 Markd</value></data>
+  <data name="Detail_Milestones" xml:space="preserve"><value>里程碑</value></data>
+  <data name="Detail_AddMilestone" xml:space="preserve"><value>添加</value></data>
+  <data name="Detail_NoMilestones" xml:space="preserve"><value>还没有里程碑。添加一个，到了那天就会提醒你。</value></data>
+  <data name="Detail_Share" xml:space="preserve"><value>分享</value></data>
+  <data name="Detail_DeleteOccasion" xml:space="preserve"><value>删除日子</value></data>
+  <data name="Detail_ShareMilestone" xml:space="preserve"><value>分享里程碑</value></data>
+  <data name="Detail_RemoveMilestone" xml:space="preserve"><value>移除里程碑</value></data>
+  <data name="Detail_EditOccasion" xml:space="preserve"><value>编辑日子</value></data>
+  <data name="Detail_NoMilestonesDesktop" xml:space="preserve"><value>还没有里程碑。添加一个，标记值得留意的那一天。</value></data>
+  <data name="Form_Title" xml:space="preserve"><value>名称</value></data>
+  <data name="Form_TitlePlaceholder" xml:space="preserve"><value>你想记录什么？</value></data>
+  <data name="Form_Category" xml:space="preserve"><value>分类</value></data>
+  <data name="Form_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Form_NotesPlaceholder" xml:space="preserve"><value>这一天为什么重要</value></data>
+  <data name="Form_Counting" xml:space="preserve"><value>计数方式</value></data>
+  <data name="Form_SinceDate" xml:space="preserve"><value>从某天起</value></data>
+  <data name="Form_UntilDate" xml:space="preserve"><value>到某天为止</value></data>
+  <data name="Form_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Form_Colour" xml:space="preserve"><value>颜色</value></data>
+  <data name="Form_PinToHome" xml:space="preserve"><value>在主页置顶</value></data>
+  <data name="Form_PinToHomeSub" xml:space="preserve"><value>将替换当前置顶的日子</value></data>
+  <data name="Form_Emoji" xml:space="preserve"><value>表情</value></data>
+  <data name="Form_Direction" xml:space="preserve"><value>计数方向</value></data>
+  <data name="Form_CountingSince" xml:space="preserve"><value>正数</value></data>
+  <data name="Form_CountingUntil" xml:space="preserve"><value>倒数</value></data>
+  <data name="Form_Pin" xml:space="preserve"><value>置顶</value></data>
+  <data name="Form_PinToTopDesktop" xml:space="preserve"><value>显示在主页顶部</value></data>
+  <data name="Form_ChooseEmoji" xml:space="preserve"><value>选择表情</value></data>
+  <data name="Category_Title" xml:space="preserve"><value>分类</value></data>
+  <data name="Category_Empty" xml:space="preserve"><value>还没有分类。点“新建分类”，按你喜欢的方式整理日子。</value></data>
+  <data name="Category_Footnote" xml:space="preserve"><value>长按或点更多按钮可进行操作。删除分类后，其中的日子会移到“未分类”，不会一起被删除。</value></data>
+  <data name="Category_New" xml:space="preserve"><value>新建分类</value></data>
+  <data name="Category_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Category_NamePlaceholder" xml:space="preserve"><value>健康</value></data>
+  <data name="Category_Colour" xml:space="preserve"><value>颜色</value></data>
+  <data name="Category_Rename" xml:space="preserve"><value>重命名</value></data>
+  <data name="Category_ChangeColour" xml:space="preserve"><value>更改颜色</value></data>
+  <data name="Category_Edit" xml:space="preserve"><value>编辑分类</value></data>
+  <data name="Category_Delete" xml:space="preserve"><value>删除分类</value></data>
+  <data name="Category_EmptyDesktop" xml:space="preserve"><value>还没有分类。按你喜欢的方式整理日子吧。</value></data>
+  <data name="Category_FootnoteDesktop" xml:space="preserve"><value>删除分类不会删除其中的日子，它们会移到“未分类”。</value></data>
+  <data name="Category_SubtitleDesktop" xml:space="preserve"><value>按你喜欢的方式整理日子</value></data>
+  <data name="Category_EditorHint" xml:space="preserve"><value>分类出现的地方都会显示这个表情和颜色。</value></data>
+  <data name="Category_NamePlaceholderDesktop" xml:space="preserve"><value>家庭、健康、旅行…</value></data>
+  <data name="Calendar_Title" xml:space="preserve"><value>日历</value></data>
+  <data name="Calendar_ComingUp" xml:space="preserve"><value>即将到来</value></data>
+  <data name="Calendar_ComingUpEmpty" xml:space="preserve"><value>还没有可以期待的日子。添加一个日子，它的里程碑就会显示在这里。</value></data>
+  <data name="Calendar_DotsLegend" xml:space="preserve"><value>实心圆点是日子，浅色圆点是里程碑。</value></data>
+  <data name="Calendar_PreviousMonth" xml:space="preserve"><value>上个月</value></data>
+  <data name="Calendar_NextMonth" xml:space="preserve"><value>下个月</value></data>
+  <data name="Calendar_DotsLegendDesktop" xml:space="preserve"><value>实心圆点是日子，浅色圆点是里程碑。</value></data>
+  <data name="Calendar_ComingUpEmptyDesktop" xml:space="preserve"><value>近期没有里程碑。给某个日子添加里程碑吧。</value></data>
+  <data name="Calendar_ThisMonth" xml:space="preserve"><value>本月</value></data>
+  <data name="Calendar_SubtitleDesktop" xml:space="preserve"><value>本月的日子和里程碑</value></data>
+  <data name="About_Title" xml:space="preserve"><value>关于</value></data>
+  <data name="About_Description" xml:space="preserve"><value>一款开源的日子计数应用，帮你数着过去了多少天、还剩多少天。没有广告，没有付费墙，无需账号。</value></data>
+  <data name="About_Licence" xml:space="preserve"><value>许可证</value></data>
+  <data name="About_SourceCode" xml:space="preserve"><value>源代码</value></data>
+  <data name="About_Translations" xml:space="preserve"><value>翻译</value></data>
+  <data name="About_Acknowledgements" xml:space="preserve"><value>致谢</value></data>
+  <data name="About_Footer" xml:space="preserve"><value>使用 .NET MAUI 构建 · SQLite 数据保存在设备上</value></data>
+  <data name="About_LicenceValue" xml:space="preserve"><value>MIT，永久免费</value></data>
+  <data name="About_LicenceLink" xml:space="preserve"><value>阅读许可证</value></data>
+  <data name="About_SourceValue" xml:space="preserve"><value>在 GitHub 上开源</value></data>
+  <data name="About_SourceLink" xml:space="preserve"><value>查看代码仓库</value></data>
+  <data name="About_TranslationsLink" xml:space="preserve"><value>在 GitHub 上参与翻译</value></data>
+  <data name="About_AckValue" xml:space="preserve"><value>字体和程序库</value></data>
+  <data name="About_AckLink" xml:space="preserve"><value>查看致谢名单</value></data>
+  <data name="About_FooterDesktop" xml:space="preserve"><value>使用 .NET MAUI · EF Core + SQLite · CommunityToolkit · Figtree 和 IBM Plex Mono 构建</value></data>
+  <data name="About_SubtitleDesktop" xml:space="preserve"><value>版本、许可证和致谢</value></data>
+  <data name="Shell_Home" xml:space="preserve"><value>主页</value></data>
+  <data name="Shell_Calendar" xml:space="preserve"><value>日历</value></data>
+  <data name="Shell_Categories" xml:space="preserve"><value>分类</value></data>
+  <data name="Shell_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Milestone_AddTitle" xml:space="preserve"><value>添加里程碑</value></data>
+  <data name="Milestone_AddHint" xml:space="preserve"><value>到达当天早上，Markd 会提醒你。</value></data>
+  <data name="Milestone_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Milestone_NamePlaceholder" xml:space="preserve"><value>一千五百天</value></data>
+  <data name="Milestone_Days" xml:space="preserve"><value>天数</value></data>
+  <data name="Milestone_DaysPlaceholder" xml:space="preserve"><value>1500</value></data>
+  <data name="Milestone_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Milestone_Reached" xml:space="preserve"><value>里程碑达成</value></data>
+  <data name="Milestone_NotNow" xml:space="preserve"><value>以后再说</value></data>
+  <data name="Milestone_ShareThis" xml:space="preserve"><value>分享</value></data>
+  <data name="Milestone_AddHintDesktop" xml:space="preserve"><value>天数到达这个数字的那天，Markd 会为你标记。</value></data>
+  <data name="Milestone_WhatToCallIt" xml:space="preserve"><value>给它起个名字</value></data>
+  <data name="Milestone_NamePlaceholderDesktop" xml:space="preserve"><value>突破四位数</value></data>
+  <data name="Emoji_PickTitle" xml:space="preserve"><value>选择图标</value></data>
+  <data name="Desk_LightTheme" xml:space="preserve"><value>浅色主题</value></data>
+  <data name="Desk_DarkTheme" xml:space="preserve"><value>深色主题</value></data>
+  <data name="Desk_MoreIcons" xml:space="preserve"><value>更多图标</value></data>
+  <data name="Home_EmptyHintDesktop" xml:space="preserve"><value>选一个重要的日子：第一天、最后一天，或者你正在等待的那一天。Markd 会帮你数着天数。</value></data>
+  <data name="Home_AddFirstDesktop" xml:space="preserve"><value>创建第一个日子</value></data>
+  <data name="Home_EmptyFootnoteDesktop" xml:space="preserve"><value>无需 Markd 账号，没有广告。除非你开启同步，否则所有日子只保存在这台电脑上。</value></data>
+  <data name="Home_EmptyFootnoteDesktopNoSync" xml:space="preserve"><value>无需 Markd 账号，没有广告。所有内容只保存在这台电脑上。</value></data>
+  <data name="Home_AllOccasions" xml:space="preserve"><value>所有日子</value></data>
+  <data name="Settings_SubtitleDesktop" xml:space="preserve"><value>外观、通知和本地数据</value></data>
+  <data name="Common_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Common_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Common_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Settings_Version" xml:space="preserve"><value>版本 {0} · 构建 {1}</value></data>
+  <data name="Settings_EraseConfirmTitle" xml:space="preserve"><value>清除所有日子？</value></data>
+  <data name="Settings_EraseConfirmMessage" xml:space="preserve"><value>这台设备上的所有日子和里程碑都会被永久删除。分类和设置会保留。</value></data>
+  <data name="Settings_ErasedTitle" xml:space="preserve"><value>已清除所有日子</value></data>
+  <data name="Settings_ErasedDetail" xml:space="preserve"><value>现在可以重新开始了。</value></data>
+  <data name="Export_Saved" xml:space="preserve"><value>备份已保存</value></data>
+  <data name="Export_Failed" xml:space="preserve"><value>导出失败</value></data>
+  <data name="Export_ShareTitle" xml:space="preserve"><value>Markd 备份</value></data>
+  <data name="Export_CouldNotOpenFile" xml:space="preserve"><value>无法打开导出文件。</value></data>
+  <data name="Export_Title" xml:space="preserve"><value>导出</value></data>
+  <data name="Export_Encrypt" xml:space="preserve"><value>使用密码加密</value></data>
+  <data name="Export_Password" xml:space="preserve"><value>密码</value></data>
+  <data name="Export_ConfirmPassword" xml:space="preserve"><value>确认密码</value></data>
+  <data name="Export_PasswordWarning" xml:space="preserve"><value>Markd 无法找回忘记的密码。没有密码，就无法恢复这个备份。</value></data>
+  <data name="Export_PasswordTooShort" xml:space="preserve"><value>请至少使用 8 个字符。</value></data>
+  <data name="Export_PasswordMismatch" xml:space="preserve"><value>两次输入的密码不一致。</value></data>
+  <data name="Export_SaveTo" xml:space="preserve"><value>保存到…</value></data>
+  <data name="Export_Share" xml:space="preserve"><value>分享…</value></data>
+  <data name="Import_Complete" xml:space="preserve"><value>导入完成</value></data>
+  <data name="Import_Loaded" xml:space="preserve"><value>已载入 {0}。</value></data>
+  <data name="Import_Failed" xml:space="preserve"><value>导入失败</value></data>
+  <data name="Import_ConfirmTitle" xml:space="preserve"><value>替换当前数据？</value></data>
+  <data name="Import_ConfirmMessage" xml:space="preserve"><value>导入 Markd 备份会替换这台设备上的所有日子、分类、里程碑和设置。</value></data>
+  <data name="Import_PickerTitle" xml:space="preserve"><value>选择 Markd 备份文件</value></data>
+  <data name="Import_PasswordTitle" xml:space="preserve"><value>输入密码</value></data>
+  <data name="Import_PasswordMessage" xml:space="preserve"><value>{0} 已加密。</value></data>
+  <data name="Import_WrongPassword" xml:space="preserve"><value>密码错误，或文件已损坏。请重试。</value></data>
+  <data name="Import_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Import_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="Import_FileTooLarge" xml:space="preserve"><value>文件太大，不可能是 Markd 备份。</value></data>
+  <data name="Import_UnsupportedSchema" xml:space="preserve"><value>不支持的数据格式版本“{0}”。此应用支持版本 1 和 2。</value></data>
+  <data name="Import_EmptyFile" xml:space="preserve"><value>所选文件是空的。</value></data>
+  <data name="Import_InvalidJson" xml:space="preserve"><value>所选文件不是有效的 Markd JSON 备份文件。</value></data>
+  <data name="Import_MissingSchemaVersion" xml:space="preserve"><value>所选文件缺少数据格式版本。</value></data>
+  <data name="Import_MissingCategoryName" xml:space="preserve"><value>所选文件中有一个分类缺少名称。</value></data>
+  <data name="Import_MissingOccasionTitle" xml:space="preserve"><value>所选文件中有一个日子缺少名称。</value></data>
+  <data name="Import_MissingMilestoneLabel" xml:space="preserve"><value>所选文件中有一个里程碑缺少名称。</value></data>
+  <data name="Package_PasswordRequired" xml:space="preserve"><value>此文件已加密，请输入密码。</value></data>
+  <data name="Package_WrongPassword" xml:space="preserve"><value>密码错误，或文件已损坏。</value></data>
+  <data name="Package_Truncated" xml:space="preserve"><value>文件不完整。</value></data>
+  <data name="Package_UnsupportedVersion" xml:space="preserve"><value>此文件由较新版本的 Markd 创建。</value></data>
+  <data name="Package_UnsupportedKdf" xml:space="preserve"><value>此文件使用了不支持的加密方式。</value></data>
+  <data name="Package_InvalidIterations" xml:space="preserve"><value>此文件的加密设置无效。</value></data>
+  <data name="Backup_UnexpectedError" xml:space="preserve"><value>出了点问题，请重试。</value></data>
+  <data name="Notification_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Notification_Snooze" xml:space="preserve"><value>稍后提醒</value></data>
+  <data name="Notification_TitleSince_One" xml:space="preserve"><value>{0} 天 {1}</value></data>
+  <data name="Notification_TitleSince_Few" xml:space="preserve"><value>{0} 天 {1}</value></data>
+  <data name="Notification_TitleSince_Many" xml:space="preserve"><value>{0} 天 {1}</value></data>
+  <data name="Notification_TitleUntil_One" xml:space="preserve"><value>还有 {0} 天 {1}</value></data>
+  <data name="Notification_TitleUntil_Few" xml:space="preserve"><value>还有 {0} 天 {1}</value></data>
+  <data name="Notification_TitleUntil_Many" xml:space="preserve"><value>还有 {0} 天 {1}</value></data>
+  <data name="Notification_DescriptionSince" xml:space="preserve"><value>“{0}”今天到达“{1}”。点按查看天数。</value></data>
+  <data name="Notification_DescriptionUntil" xml:space="preserve"><value>“{0}”到达里程碑“{1}”，{2}。</value></data>
+  <data name="Notification_DaysLeft_One" xml:space="preserve"><value>还剩 {0} 天</value></data>
+  <data name="Notification_DaysLeft_Few" xml:space="preserve"><value>还剩 {0} 天</value></data>
+  <data name="Notification_DaysLeft_Many" xml:space="preserve"><value>还剩 {0} 天</value></data>
+  <data name="Category_NotFoundById" xml:space="preserve"><value>找不到分类“{0}”。</value></data>
+  <data name="Occasion_NotFoundById" xml:space="preserve"><value>找不到日子 {0}。</value></data>
+  <data name="Occasion_NotFound" xml:space="preserve"><value>找不到这个日子。</value></data>
+  <data name="Category_NameRequired" xml:space="preserve"><value>请输入分类名称。</value></data>
+  <data name="Category_AddedTitle" xml:space="preserve"><value>已添加分类</value></data>
+  <data name="Category_SavedTitle" xml:space="preserve"><value>已保存分类</value></data>
+  <data name="Category_ReadyDetail" xml:space="preserve"><value>“{0}”可以使用了。</value></data>
+  <data name="Category_DeleteConfirmTitle" xml:space="preserve"><value>删除“{0}”？</value></data>
+  <data name="Category_DeleteConfirmMessage" xml:space="preserve"><value>其中的日子会保留，并移到“未分类”。</value></data>
+  <data name="Category_DeletedUndo" xml:space="preserve"><value>已删除“{0}”</value></data>
+  <data name="Category_DeletedTitle" xml:space="preserve"><value>已删除分类</value></data>
+  <data name="Category_DeletedDetail" xml:space="preserve"><value>“{0}”已删除，其中的日子已移到“未分类”。</value></data>
+  <data name="Category_RowEmpty" xml:space="preserve"><value>空 · 还没有日子</value></data>
+  <data name="Milestone_LabelRequired" xml:space="preserve"><value>请输入里程碑名称。</value></data>
+  <data name="Milestone_ThresholdInvalid" xml:space="preserve"><value>里程碑天数必须大于 0。</value></data>
+  <data name="Milestone_Sentence_Since_One" xml:space="preserve"><value>“{1}”已经 {0} 天了。</value></data>
+  <data name="Milestone_Sentence_Since_Few" xml:space="preserve"><value>“{1}”已经 {0} 天了。</value></data>
+  <data name="Milestone_Sentence_Since_Many" xml:space="preserve"><value>“{1}”已经 {0} 天了。</value></data>
+  <data name="Milestone_Sentence_Until_One" xml:space="preserve"><value>距离“{1}”还有 {0} 天。</value></data>
+  <data name="Milestone_Sentence_Until_Few" xml:space="preserve"><value>距离“{1}”还有 {0} 天。</value></data>
+  <data name="Milestone_Sentence_Until_Many" xml:space="preserve"><value>距离“{1}”还有 {0} 天。</value></data>
+  <data name="Milestone_Sentence_LastTracked" xml:space="preserve"><value>这是你设置的最后一个里程碑。</value></data>
+  <data name="Milestone_Sentence_NextUp_One" xml:space="preserve"><value>下一个是“{0}”，还有 {1} 天。</value></data>
+  <data name="Milestone_Sentence_NextUp_Few" xml:space="preserve"><value>下一个是“{0}”，还有 {1} 天。</value></data>
+  <data name="Milestone_Sentence_NextUp_Many" xml:space="preserve"><value>下一个是“{0}”，还有 {1} 天。</value></data>
+  <data name="About_AcknowledgementsBody" xml:space="preserve"><value>Figtree 和 IBM Plex Mono 字体依据 SIL Open Font License 1.1 使用。
+
+使用 .NET MAUI、EF Core（SQLite）、CommunityToolkit.Mvvm、CommunityToolkit.Maui 和 Plugin.LocalNotification 构建。</value></data>
+  <data name="Calendar_NothingMarked" xml:space="preserve"><value>这个月没有日子或里程碑。</value></data>
+  <data name="Calendar_MonthSummary_One" xml:space="preserve"><value>标记了 {0} 个日期。实心圆点是日子，浅色圆点是里程碑。</value></data>
+  <data name="Calendar_MonthSummary_Few" xml:space="preserve"><value>标记了 {0} 个日期。实心圆点是日子，浅色圆点是里程碑。</value></data>
+  <data name="Calendar_MonthSummary_Many" xml:space="preserve"><value>标记了 {0} 个日期。实心圆点是日子，浅色圆点是里程碑。</value></data>
+  <data name="Home_Subtitle" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Home_OccasionCount_One" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Home_OccasionCount_Few" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Home_OccasionCount_Many" xml:space="preserve"><value>{0} 个日子</value></data>
+  <data name="Home_CategoryCount_One" xml:space="preserve"><value>{0} 个分类</value></data>
+  <data name="Home_CategoryCount_Few" xml:space="preserve"><value>{0} 个分类</value></data>
+  <data name="Home_CategoryCount_Many" xml:space="preserve"><value>{0} 个分类</value></data>
+  <data name="Home_NothingTracked" xml:space="preserve"><value>还没有记录</value></data>
+  <data name="Share_Title" xml:space="preserve"><value>分享“{0}”</value></data>
+  <data name="Share_DaysSince_One" xml:space="preserve"><value>从 {1}起，已经 {0} 天</value></data>
+  <data name="Share_DaysSince_Few" xml:space="preserve"><value>从 {1}起，已经 {0} 天</value></data>
+  <data name="Share_DaysSince_Many" xml:space="preserve"><value>从 {1}起，已经 {0} 天</value></data>
+  <data name="Share_DaysUntil_One" xml:space="preserve"><value>距离 {1}还有 {0} 天</value></data>
+  <data name="Share_DaysUntil_Few" xml:space="preserve"><value>距离 {1}还有 {0} 天</value></data>
+  <data name="Share_DaysUntil_Many" xml:space="preserve"><value>距离 {1}还有 {0} 天</value></data>
+  <data name="Share_NextMilestone" xml:space="preserve"><value>下一个里程碑：{0} · {1}</value></data>
+  <data name="Share_NextMilestoneShort" xml:space="preserve"><value>下一个里程碑：{0}</value></data>
+  <data name="Detail_NoNotes" xml:space="preserve"><value>还没有备注。</value></data>
+  <data name="Detail_PinAction" xml:space="preserve"><value>置顶</value></data>
+  <data name="Detail_UnpinAction" xml:space="preserve"><value>取消置顶</value></data>
+  <data name="Detail_MilestoneCount_One" xml:space="preserve"><value>{0} 个</value></data>
+  <data name="Detail_MilestoneCount_Few" xml:space="preserve"><value>{0} 个</value></data>
+  <data name="Detail_MilestoneCount_Many" xml:space="preserve"><value>{0} 个</value></data>
+  <data name="Detail_DeleteConfirmTitle" xml:space="preserve"><value>删除“{0}”？</value></data>
+  <data name="Detail_DeleteConfirmMessage_One" xml:space="preserve"><value>它的计数、备注和 {0} 个里程碑会一起删除。此操作无法撤销。</value></data>
+  <data name="Detail_DeleteConfirmMessage_Few" xml:space="preserve"><value>它的计数、备注和 {0} 个里程碑会一起删除。此操作无法撤销。</value></data>
+  <data name="Detail_DeleteConfirmMessage_Many" xml:space="preserve"><value>它的计数、备注和 {0} 个里程碑会一起删除。此操作无法撤销。</value></data>
+  <data name="Detail_OccasionDeletedUndo" xml:space="preserve"><value>已删除“{0}”</value></data>
+  <data name="Detail_OccasionDeletedTitle" xml:space="preserve"><value>已删除日子</value></data>
+  <data name="Detail_OccasionDeletedDetail" xml:space="preserve"><value>“{0}”已删除。</value></data>
+  <data name="Detail_UnpinnedTitle" xml:space="preserve"><value>已取消置顶</value></data>
+  <data name="Detail_PinnedTitle" xml:space="preserve"><value>已在主页置顶</value></data>
+  <data name="Detail_UnpinnedDetail" xml:space="preserve"><value>“{0}”不再置顶。</value></data>
+  <data name="Detail_PinnedDetail" xml:space="preserve"><value>“{0}”现在显示在主页顶部。</value></data>
+  <data name="Detail_MilestoneAddedTitle" xml:space="preserve"><value>已添加里程碑</value></data>
+  <data name="Detail_MilestoneAlreadyPassed" xml:space="preserve"><value>“{0}”已经过了里程碑“{1}”。</value></data>
+  <data name="Detail_MilestoneAtDays_One" xml:space="preserve"><value>“{0}”：{1} 天。</value></data>
+  <data name="Detail_MilestoneAtDays_Few" xml:space="preserve"><value>“{0}”：{1} 天。</value></data>
+  <data name="Detail_MilestoneAtDays_Many" xml:space="preserve"><value>“{0}”：{1} 天。</value></data>
+  <data name="Detail_RemoveMilestoneConfirm" xml:space="preserve"><value>移除“{0}”？</value></data>
+  <data name="Detail_MilestoneRemovedUndo" xml:space="preserve"><value>已移除“{0}”</value></data>
+  <data name="Detail_MilestoneRemovedTitle" xml:space="preserve"><value>已移除里程碑</value></data>
+  <data name="Detail_MilestoneRemovedDetail" xml:space="preserve"><value>“{0}”已移除。</value></data>
+  <data name="Detail_MilestoneReachedOn" xml:space="preserve"><value>{0}达成</value></data>
+  <data name="Form_SubtitleNew" xml:space="preserve"><value>选个日期，起个名字</value></data>
+  <data name="Form_SubtitleEdit" xml:space="preserve"><value>按“保存更改”后生效</value></data>
+  <data name="Form_CreateOccasion" xml:space="preserve"><value>创建日子</value></data>
+  <data name="Form_SaveChanges" xml:space="preserve"><value>保存更改</value></data>
+  <data name="Form_TitleRequired" xml:space="preserve"><value>请输入名称。</value></data>
+  <data name="Form_PreviewUntilStarts_One" xml:space="preserve"><value>天后开始计数（{0}）</value></data>
+  <data name="Form_PreviewUntilStarts_Few" xml:space="preserve"><value>天后开始计数（{0}）</value></data>
+  <data name="Form_PreviewUntilStarts_Many" xml:space="preserve"><value>天后开始计数（{0}）</value></data>
+  <data name="Form_PreviewStartsToday" xml:space="preserve"><value>天，从今天（{0}）开始计数</value></data>
+  <data name="Form_PreviewSinceStarts_One" xml:space="preserve"><value>天，从 {0}开始计数</value></data>
+  <data name="Form_PreviewSinceStarts_Few" xml:space="preserve"><value>天，从 {0}开始计数</value></data>
+  <data name="Form_PreviewSinceStarts_Many" xml:space="preserve"><value>天，从 {0}开始计数</value></data>
+  <data name="Form_PreviewUntil_One" xml:space="preserve"><value>天后就是 {0}</value></data>
+  <data name="Form_PreviewUntil_Few" xml:space="preserve"><value>天后就是 {0}</value></data>
+  <data name="Form_PreviewUntil_Many" xml:space="preserve"><value>天后就是 {0}</value></data>
+  <data name="Form_PreviewSince_One" xml:space="preserve"><value>天前是 {0}</value></data>
+  <data name="Form_PreviewSince_Few" xml:space="preserve"><value>天前是 {0}</value></data>
+  <data name="Form_PreviewSince_Many" xml:space="preserve"><value>天前是 {0}</value></data>
+  <data name="Form_OccasionCreatedTitle" xml:space="preserve"><value>已创建日子</value></data>
+  <data name="Form_ChangesSavedTitle" xml:space="preserve"><value>已保存更改</value></data>
+  <data name="Form_SavedSince" xml:space="preserve"><value>{0} · 从 {1}开始计数</value></data>
+  <data name="Form_SavedUntil" xml:space="preserve"><value>{0} · 倒数至 {1}</value></data>
+  <data name="Sync_ConflictsHeader_One" xml:space="preserve"><value>有 {0} 个日子或分类在两台设备上都被修改过</value></data>
+  <data name="Sync_ConflictsHeader_Few" xml:space="preserve"><value>有 {0} 个日子或分类在两台设备上都被修改过</value></data>
+  <data name="Sync_ConflictsHeader_Many" xml:space="preserve"><value>有 {0} 个日子或分类在两台设备上都被修改过</value></data>
+  <data name="Sync_KindOccasion" xml:space="preserve"><value>日子</value></data>
+  <data name="Sync_KindCategory" xml:space="preserve"><value>分类</value></data>
+  <data name="Sync_KindMilestone" xml:space="preserve"><value>里程碑</value></data>
+  <data name="Sync_ThisDevice" xml:space="preserve"><value>这台设备</value></data>
+  <data name="Sync_ThisDeviceDeleted" xml:space="preserve"><value>这台设备：已删除</value></data>
+  <data name="Sync_OtherDevice" xml:space="preserve"><value>另一台设备</value></data>
+  <data name="Sync_OtherDeviceDeleted" xml:space="preserve"><value>另一台设备：已删除</value></data>
+  <data name="Sync_Newer" xml:space="preserve"><value>较新</value></data>
+  <data name="Sync_FieldDate" xml:space="preserve"><value>日期</value></data>
+  <data name="Sync_FieldDirection" xml:space="preserve"><value>计数方向</value></data>
+  <data name="Sync_FieldChanged" xml:space="preserve"><value>修改时间</value></data>
+  <data name="Sync_ValueNone" xml:space="preserve"><value>未设置</value></data>
+  <data name="Sync_FieldPinned" xml:space="preserve"><value>在主页置顶</value></data>
+  <data name="Sync_ValueYes" xml:space="preserve"><value>是</value></data>
+  <data name="Sync_ValueNo" xml:space="preserve"><value>否</value></data>
+  <data name="Sync_ChangedToday" xml:space="preserve"><value>今天</value></data>
+  <data name="Sync_ChangedDaysAgo_One" xml:space="preserve"><value>{0} 天前</value></data>
+  <data name="Sync_ChangedDaysAgo_Few" xml:space="preserve"><value>{0} 天前</value></data>
+  <data name="Sync_ChangedDaysAgo_Many" xml:space="preserve"><value>{0} 天前</value></data>
+  <data name="Sync_Intro" xml:space="preserve"><value>通过你自己的云存储，让所有设备上的日子保持一致。数据经过加密，Markd 没有服务器。</value></data>
+  <data name="Sync_SetupWarning" xml:space="preserve"><value>如果忘记同步口令，云端副本将无法读取。设备上的数据不受影响。</value></data>
+  <data name="Sync_StatusOff" xml:space="preserve"><value>已关闭</value></data>
+  <data name="Sync_StatusSyncing" xml:space="preserve"><value>正在同步</value></data>
+  <data name="Sync_StatusJustNow" xml:space="preserve"><value>刚刚同步</value></data>
+  <data name="Sync_StatusMinutesAgo_One" xml:space="preserve"><value>{0} 分钟前同步</value></data>
+  <data name="Sync_StatusMinutesAgo_Few" xml:space="preserve"><value>{0} 分钟前同步</value></data>
+  <data name="Sync_StatusMinutesAgo_Many" xml:space="preserve"><value>{0} 分钟前同步</value></data>
+  <data name="Sync_StatusHoursAgo_One" xml:space="preserve"><value>{0} 小时前同步</value></data>
+  <data name="Sync_StatusHoursAgo_Few" xml:space="preserve"><value>{0} 小时前同步</value></data>
+  <data name="Sync_StatusHoursAgo_Many" xml:space="preserve"><value>{0} 小时前同步</value></data>
+  <data name="Sync_StatusDaysAgo_One" xml:space="preserve"><value>{0} 天前同步</value></data>
+  <data name="Sync_StatusDaysAgo_Few" xml:space="preserve"><value>{0} 天前同步</value></data>
+  <data name="Sync_StatusDaysAgo_Many" xml:space="preserve"><value>{0} 天前同步</value></data>
+  <data name="Sync_StatusConflicts_One" xml:space="preserve"><value>同步已暂停：有 {0} 个冲突待解决</value></data>
+  <data name="Sync_StatusConflicts_Few" xml:space="preserve"><value>同步已暂停：有 {0} 个冲突待解决</value></data>
+  <data name="Sync_StatusConflicts_Many" xml:space="preserve"><value>同步已暂停：有 {0} 个冲突待解决</value></data>
+  <data name="Sync_StatusNeedsPassphrase" xml:space="preserve"><value>请输入同步口令</value></data>
+  <data name="Sync_StatusSignInAgain" xml:space="preserve"><value>请重新登录</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>离线，稍后会自动重试</value></data>
+  <data name="Sync_StatusUpdateApp" xml:space="preserve"><value>云端数据来自较新版本的 Markd，请更新应用</value></data>
+  <data name="Sync_StatusUnreadable" xml:space="preserve"><value>无法读取云端数据</value></data>
+  <data name="Sync_StatusProviderUnavailable" xml:space="preserve"><value>{0} 在这台设备上不可用</value></data>
+  <data name="Sync_StatusFailed" xml:space="preserve"><value>同步失败，稍后会自动重试</value></data>
+  <data name="Sync_StatusDescription" xml:space="preserve"><value>同步状态</value></data>
+  <data name="Sync_ActionResolve" xml:space="preserve"><value>解决</value></data>
+  <data name="Sync_ActionEnterPassphrase" xml:space="preserve"><value>输入口令</value></data>
+  <data name="Sync_ActionSignIn" xml:space="preserve"><value>重新登录</value></data>
+  <data name="Sync_ActionReplaceCloud" xml:space="preserve"><value>替换云端数据</value></data>
+  <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>这只会清除这台设备上的 Markd 数据，并在此关闭同步：所有日子、里程碑和分类都会从这台设备上移除。云端和其他设备上的内容不受影响，重新连接后就会恢复。设置会保留。</value></data>
+  <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>这台设备上尚未同步的更改将会丢失。</value></data>
+  <data name="Settings_EraseFailed" xml:space="preserve"><value>无法清除日子</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>无法保存设置</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>无法应用恢复的设置</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>请重新启动 Markd 以应用设置。</value></data>
+  <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>添加这个备份？</value></data>
+  <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>备份会添加到各设备已有的内容中。不会删除任何内容，已有的日子会保持当前版本。</value></data>
+  <data name="Import_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Import_LegacyMayDuplicate" xml:space="preserve"><value>此备份来自 Markd 1.0。备份之后修改过的日子可能会出现两次。</value></data>
+  <data name="Import_Added_One" xml:space="preserve"><value>已添加 {0} 个日子。</value></data>
+  <data name="Import_Added_Few" xml:space="preserve"><value>已添加 {0} 个日子。</value></data>
+  <data name="Import_Added_Many" xml:space="preserve"><value>已添加 {0} 个日子。</value></data>
+  <data name="Import_Revived_One" xml:space="preserve"><value>已恢复 {0} 个之前删除的日子。</value></data>
+  <data name="Import_Revived_Few" xml:space="preserve"><value>已恢复 {0} 个之前删除的日子。</value></data>
+  <data name="Import_Revived_Many" xml:space="preserve"><value>已恢复 {0} 个之前删除的日子。</value></data>
+  <data name="Import_Skipped_One" xml:space="preserve"><value>{0} 个日子已存在。</value></data>
+  <data name="Import_Skipped_Few" xml:space="preserve"><value>{0} 个日子已存在。</value></data>
+  <data name="Import_Skipped_Many" xml:space="preserve"><value>{0} 个日子已存在。</value></data>
+  <data name="Import_NothingNew" xml:space="preserve"><value>没有新内容可添加。</value></data>
+  <data name="Sync_ConnectFailed" xml:space="preserve"><value>无法连接到云端</value></data>
+  <data name="Sync_PassphraseChanged" xml:space="preserve"><value>同步口令已更改</value></data>
+  <data name="Sync_PassphraseNotStored" xml:space="preserve"><value>云端已改用新口令。请在这台设备上重新输入。</value></data>
+  <data name="Sync_PassphraseChangeFailed" xml:space="preserve"><value>无法更改同步口令</value></data>
+  <data name="Sync_ReplaceFailed" xml:space="preserve"><value>无法替换云端数据</value></data>
+  <data name="Sync_ReplaceConfirmTitle" xml:space="preserve"><value>用这台设备的数据替换云端数据？</value></data>
+  <data name="Sync_ReplaceConfirmMessage" xml:space="preserve"><value>云端将改为保存这台设备上的日子，并使用新的同步口令。其他设备需要输入新口令，之后会把各自的日子加回来，因此在这里删除的日子可能会再次出现。</value></data>
+  <data name="Sync_DisconnectConfirmTitle" xml:space="preserve"><value>断开这台设备的连接？</value></data>
+  <data name="Sync_DisconnectConfirmMessage" xml:space="preserve"><value>你的数据会保留在这台设备上。重新连接之前，这里不再同步。</value></data>
+  <data name="Sync_Disconnect" xml:space="preserve"><value>断开连接</value></data>
+  <data name="Sync_DeleteCloudTitle" xml:space="preserve"><value>同时删除云端数据？</value></data>
+  <data name="Sync_DeleteCloudMessage" xml:space="preserve"><value>仍然连接的设备会重新上传它们的日子。要彻底删除云端副本，请先断开那些设备。</value></data>
+  <data name="Sync_DeleteCloud" xml:space="preserve"><value>删除云端数据</value></data>
+  <data name="Sync_KeepCloud" xml:space="preserve"><value>保留</value></data>
+  <data name="Sync_DisconnectFailed" xml:space="preserve"><value>无法断开连接，请重试。</value></data>
+  <data name="Sync_FailOffline" xml:space="preserve"><value>无法连接云端。请检查网络后重试。</value></data>
+  <data name="Sync_FailWrongPassphrase" xml:space="preserve"><value>这个同步口令无法打开云端数据。</value></data>
+  <data name="Sync_FailCreateRaceLost" xml:space="preserve"><value>另一台设备刚刚用自己的口令设置了同步。请重新连接并输入那个口令。</value></data>
+  <data name="Sync_SignInWaiting" xml:space="preserve"><value>正在等待你在浏览器中登录…</value></data>
+  <data name="Sync_SignInFailedDetail" xml:space="preserve"><value>登录失败。请检查网络后重试。</value></data>
+  <data name="Sync_SignInMissingPermission" xml:space="preserve"><value>Markd 需要权限才能在你的云存储中保存自己的数据。请重新登录并允许访问。</value></data>
+  <data name="Sync_BrowserDone" xml:space="preserve"><value>已登录。你可以关闭此标签页并返回 Markd。</value></data>
+  <data name="Sync_BrowserFailed" xml:space="preserve"><value>登录未完成。请返回 Markd 重试。</value></data>
+  <data name="Sync_DisconnectSignInFirst" xml:space="preserve"><value>请重新登录以删除云端副本，或者断开连接并保留它。</value></data>
+  <data name="Sync_SectionTitle" xml:space="preserve"><value>同步</value></data>
+  <data name="Sync_ConnectSub" xml:space="preserve"><value>连接这台设备</value></data>
+  <data name="Sync_SyncNow" xml:space="preserve"><value>立即同步</value></data>
+  <data name="Sync_ChangePassphrase" xml:space="preserve"><value>更改同步口令</value></data>
+  <data name="Sync_DisconnectDevice" xml:space="preserve"><value>断开这台设备的连接</value></data>
+  <data name="Sync_ReplaceWithThisDevice" xml:space="preserve"><value>用这台设备的数据替换云端数据</value></data>
+  <data name="Sync_ConflictsExplain" xml:space="preserve"><value>在你做出选择之前，同步会暂停。内容以你选择的版本为准，另一台设备上单独做的置顶或分类更改仍会保留。</value></data>
+  <data name="Sync_AllFromThisDevice" xml:space="preserve"><value>全部用这台设备的</value></data>
+  <data name="Sync_AllFromOtherDevice" xml:space="preserve"><value>全部用另一台设备的</value></data>
+  <data name="Sync_AllNewest" xml:space="preserve"><value>全部用最新的</value></data>
+  <data name="Sync_Compare" xml:space="preserve"><value>比较</value></data>
+  <data name="Sync_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Sync_Later" xml:space="preserve"><value>稍后</value></data>
+  <data name="Sync_PassphraseCreateTitle" xml:space="preserve"><value>设置同步口令</value></data>
+  <data name="Sync_PassphraseCreateMessage" xml:space="preserve"><value>它用于加密你的云端数据。其他设备连接时也需要它。</value></data>
+  <data name="Sync_PassphraseEnterTitle" xml:space="preserve"><value>输入同步口令</value></data>
+  <data name="Sync_PassphraseEnterMessage" xml:space="preserve"><value>云端已有同步数据。请输入你在另一台设备上设置的口令。</value></data>
+  <data name="Sync_PassphraseChangedTitle" xml:space="preserve"><value>输入新的同步口令</value></data>
+  <data name="Sync_PassphraseChangedMessage" xml:space="preserve"><value>口令已在另一台设备上更改。请输入新口令以继续同步。</value></data>
+  <data name="Sync_PassphraseMissingMessage" xml:space="preserve"><value>这台设备需要重新输入同步口令。请输入你在其他设备上使用的口令。</value></data>
+  <data name="Sync_PassphraseChangeTitle" xml:space="preserve"><value>更改同步口令</value></data>
+  <data name="Sync_PassphraseChangeMessage" xml:space="preserve"><value>其他设备下次同步时会要求输入新口令。</value></data>
+  <data name="Sync_PassphraseField" xml:space="preserve"><value>同步口令</value></data>
+  <data name="Sync_PassphraseRepeat" xml:space="preserve"><value>再次输入口令</value></data>
+  <data name="Sync_PassphraseForgot" xml:space="preserve"><value>忘记了？</value></data>
+  <data name="Sync_PassphraseTooShort" xml:space="preserve"><value>请至少使用 8 个字符。</value></data>
+  <data name="Sync_PassphraseMismatch" xml:space="preserve"><value>两次输入的口令不一致。</value></data>
+  <data name="Sync_PassphraseContinue" xml:space="preserve"><value>继续</value></data>
+  <data name="Sync_Connect" xml:space="preserve"><value>连接</value></data>
+  <data name="Sync_ConnectProvider" xml:space="preserve"><value>连接 {0}</value></data>
+  <data name="Sync_Change" xml:space="preserve"><value>更改</value></data>
+  <data name="Sync_ReplaceSub" xml:space="preserve"><value>适用于忘记同步口令，或云端数据无法读取的情况。</value></data>
+</root>

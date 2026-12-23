@@ -27,7 +27,7 @@ Standalone packages (Android `.apk`, Windows `.zip`) are attached to each [GitHu
 - Categories with their own emoji and colour
 - Month calendar of anchor dates and milestone dates, plus what is coming up next
 - Light, dark and system themes
-- English, Czech, German and French, switched live from Settings or following the device language
+- English, Czech, German, French and Simplified Chinese (beta), switched live from Settings or following the device language
 - Backups: export to a password-protected `.markd` file (AES-256-GCM, key from PBKDF2-SHA256) or plain JSON, saved through the system file picker (so to Google Drive or OneDrive when their apps are installed) or sent with the share sheet. Restoring asks for the password and replaces the data on the device after a confirmation.
 
 ## Screenshots

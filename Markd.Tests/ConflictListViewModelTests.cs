@@ -160,7 +160,7 @@ public class ConflictListViewModelTests
         Assert.Equal("Home", requested.Local.Single(f => f.Label == "Category").Value);
         Assert.Equal("3 days ago", requested.Local.Single(f => f.Label == "Changed").Value);
         Assert.Equal("1 day ago", requested.Remote.Single(f => f.Label == "Changed").Value);
-        Assert.Equal("Since", requested.Local.Single(f => f.Label == "Direction").Value);
+        Assert.Equal("Counting since", requested.Local.Single(f => f.Label == "Direction").Value);
     }
 
     [Fact]

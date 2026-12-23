@@ -36,7 +36,8 @@
   <data name="Settings_DataFootnotePhoneNoSync" xml:space="preserve"><value>Markd keeps one SQLite file on this device. Nothing is uploaded, so nothing syncs. Export before you switch phones.</value></data>
   <data name="Settings_AboutMarkd" xml:space="preserve"><value>About Markd</value></data>
   <data name="Settings_ThemeSub" xml:space="preserve"><value>Applies immediately, no save needed</value></data>
-  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français</value></data>
+  <data name="Settings_LanguageSub" xml:space="preserve"><value>English · Čeština · Deutsch · Français · 简体中文</value></data>
+  <data name="Settings_LanguageBeta" xml:space="preserve"><value>This translation is new. Found a mistake? Report it on GitHub.</value></data>
   <data name="Settings_DailyCheckTime" xml:space="preserve"><value>Daily check time</value></data>
   <data name="Settings_DailyCheckTimeSub" xml:space="preserve"><value>When Markd looks for milestones due today</value></data>
   <data name="Settings_LocalDatabase" xml:space="preserve"><value>Local database</value></data>
@@ -55,6 +56,9 @@
   <data name="Format_ShortDate" xml:space="preserve"><value>d MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd, d MMMM yyyy</value></data>
   <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd, d MMMM yyyy</value></data>
+  <data name="Format_MonthYear" xml:space="preserve"><value>MMMM yyyy</value></data>
+  <data name="Format_PickerDate" xml:space="preserve"><value>d MMM yyyy</value></data>
+  <data name="Format_SentenceGap" xml:space="preserve"><value> </value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Today</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>{0} day away</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>{0} days away</value></data>

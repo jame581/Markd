@@ -305,7 +305,7 @@ public sealed class MsalAuthService : ICloudAuthService
     {
         var culture = LocalizationManager.Instance.Culture;
         string Page(string message) =>
-            $"<!doctype html><html lang=\"{culture.TwoLetterISOLanguageName}\"><head><meta charset=\"utf-8\">"
+            $"<!doctype html><html lang=\"{culture.Name}\"><head><meta charset=\"utf-8\">"
             + "<title>Markd</title></head><body style=\"font-family:sans-serif;margin:3em;text-align:center\">"
             + $"<p>{WebUtility.HtmlEncode(message)}</p></body></html>";
 
