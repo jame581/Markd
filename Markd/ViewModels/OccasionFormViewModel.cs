@@ -171,9 +171,6 @@ public class OccasionFormViewModel : ViewModelBase
     /// <summary>The count the occasion will read, shown live in the preview card.</summary>
     public int PreviewDays => Math.Abs(PreviewSignedDays);
 
-    /// <summary>The plural-correct unit word next to <see cref="PreviewDays"/> (e.g. "day"/"days", "den"/"dny"/"dní").</summary>
-    public string PreviewDaysUnit => Plural.Format("Occasion_UnitDays", PreviewDays);
-
     public string PreviewCaption
     {
         get
@@ -358,7 +355,6 @@ public class OccasionFormViewModel : ViewModelBase
     {
         OnPropertyChanged(nameof(AnchorDateText));
         OnPropertyChanged(nameof(PreviewDays));
-        OnPropertyChanged(nameof(PreviewDaysUnit));
         OnPropertyChanged(nameof(PreviewCaption));
     }
 

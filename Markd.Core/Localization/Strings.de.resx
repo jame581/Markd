@@ -47,13 +47,14 @@
   <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd speichert eine einzige SQLite-Datei auf diesem PC. Schalten Sie oben die Synchronisierung ein oder exportieren Sie eine Sicherung, bevor Sie auf einen anderen Rechner wechseln.</value></data>
   <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd speichert eine einzige SQLite-Datei auf diesem PC. Nichts wird hochgeladen, also wird nichts synchronisiert. Exportieren Sie Ihre Daten, bevor Sie auf einen anderen Rechner wechseln.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>J</value></data>
-  <data name="Abbr_Month" xml:space="preserve"><value>M</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>Mon</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>T</value></data>
   <data name="Abbr_Hour" xml:space="preserve"><value>Std</value></data>
   <data name="Abbr_Minute" xml:space="preserve"><value>Min</value></data>
   <data name="Abbr_Second" xml:space="preserve"><value>s</value></data>
   <data name="Format_ShortDate" xml:space="preserve"><value>d. MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd, d. MMMM yyyy</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd, d. MMMM yyyy</value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Heute</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>in {0} Tag</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>in {0} Tagen</value></data>
@@ -67,6 +68,8 @@
   <data name="Occasion_Since" xml:space="preserve"><value>Seit</value></data>
   <data name="Occasion_Until" xml:space="preserve"><value>Bis</value></data>
   <data name="Occasion_SincePhrase" xml:space="preserve"><value>seit {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>Beginnt</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>beginnt am {0}</value></data>
   <data name="Occasion_UntilPhrase" xml:space="preserve"><value>bis {0}</value></data>
   <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>Tag übrig</value></data>
   <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>Tage übrig</value></data>
@@ -78,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>Tage</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>Tage</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>Kein weiterer Meilenstein</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>Kein Meilenstein</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Nächster · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Ohne Kategorie</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} Anlass</value></data>
@@ -407,6 +411,9 @@ Entwickelt mit .NET MAUI, EF Core mit SQLite, CommunityToolkit.Mvvm, CommunityTo
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Nur dieses Gerät wird geleert und die Synchronisierung hier ausgeschaltet: Alle Anlässe, Meilensteine und Kategorien werden von diesem Gerät entfernt. Die Cloud und Ihre anderen Geräte behalten alles, und beim erneuten Verbinden kommt es zurück. Einstellungen bleiben erhalten.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Änderungen auf diesem Gerät, die noch nicht synchronisiert wurden, gehen verloren.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Anlässe konnten nicht gelöscht werden</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Die Einstellung konnte nicht gespeichert werden</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Die wiederhergestellten Einstellungen konnten nicht übernommen werden</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Starten Sie Markd neu, um sie zu übernehmen.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Diese Sicherung hinzufügen?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>Die Sicherung wird zu dem hinzugefügt, was Ihre Geräte bereits haben. Nichts wird gelöscht, und Anlässe, die schon hier sind, behalten ihren aktuellen Stand.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Hinzufügen</value></data>

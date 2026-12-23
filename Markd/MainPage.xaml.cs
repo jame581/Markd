@@ -19,7 +19,6 @@ public partial class MainPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: true);
         SnackbarFeedbackService.Anchor = NavBar;
         await _viewModel.LoadAsync();
         _viewModel.StartTimer();

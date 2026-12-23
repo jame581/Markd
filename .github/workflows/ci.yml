@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.4xx
+          dotnet-version: 11.0.1xx
       - name: Markd.Core.Tests
         run: dotnet test --project Markd.Core.Tests/Markd.Core.Tests.csproj -c Release
       - name: Markd.Tests
@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
         with:
-          dotnet-version: 10.0.4xx
+          dotnet-version: 11.0.1xx
       - name: Generator self-test
         run: dotnet run tools/sitegen.cs -- --self-test
       - name: Pages match the template and strings

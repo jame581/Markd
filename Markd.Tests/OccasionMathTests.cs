@@ -139,7 +139,7 @@ public class OccasionMathTests
         using var _ = new CultureScope("cs-CZ");
         var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
 
-        Assert.Equal("3r 11m 4d 08h 41min 09s", OccasionMath.FormatBreakdown(occasion, new DateTime(2026, 9, 18, 8, 41, 9), Zone));
+        Assert.Equal("3r 11měs 4d 08h 41min 09s", OccasionMath.FormatBreakdown(occasion, new DateTime(2026, 9, 18, 8, 41, 9), Zone));
     }
 
     [Fact]
@@ -188,6 +188,69 @@ public class OccasionMathTests
         using var _ = new CultureScope("cs-CZ");
         var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
         Assert.Equal("od 14. 10. 2022", OccasionMath.AnchorPhrase(occasion, Zone));
+    }
+
+    [Fact]
+    public void AnchorPhrase_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("starts 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 13)));
+        Assert.Equal("since 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 14)));
+    }
+
+    [Fact]
+    public void AnchorPhrase_UntilInTheFuture_StaysUntil()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Until };
+
+        Assert.Equal("until 14 Oct 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+    }
+
+    [Fact]
+    public void DirectionLabel_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Starts", OccasionMath.DirectionLabel(occasion, Zone, new DateTime(2022, 10, 13)));
+        Assert.Equal("Since", OccasionMath.DirectionLabel(occasion, Zone, new DateTime(2022, 10, 14)));
+    }
+
+    [Fact]
+    public void AnchorLongPhrase_SinceInTheFuture_IsASentenceStart()
+    {
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Starts Friday, 14 October 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+        Assert.Equal("Since Friday, 14 October 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 11, 1)));
+    }
+
+    [Fact]
+    public void AnchorPhrase_SinceInTheFuture_Czech()
+    {
+        using var _ = new CultureScope("cs-CZ");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("začíná 14. 10. 2022", OccasionMath.AnchorPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+    }
+
+    [Fact]
+    public void AnchorLongPhrase_Czech_LeavesOutTheWeekday()
+    {
+        using var _ = new CultureScope("cs-CZ");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Začíná 14. října 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
+        Assert.Equal("Od 14. října 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 11, 1)));
+    }
+
+    [Fact]
+    public void AnchorLongPhrase_SinceInTheFuture_German()
+    {
+        using var _ = new CultureScope("de-DE");
+        var occasion = new Occasion { AnchorDate = AnniversaryAnchor, Direction = OccasionDirection.Since };
+
+        Assert.Equal("Beginnt am Freitag, 14. Oktober 2022", OccasionMath.AnchorLongPhrase(occasion, Zone, new DateTime(2022, 10, 1)));
     }
 
     [Theory]

@@ -27,8 +27,14 @@
                     <dc:RailItem x:Name="AboutItem" Grid.Row="4" Glyph="WinInfo" Section="about" AutomationId="rail-about"
                                  ToolTipProperties.Text="{loc:Tr About_Title}" SemanticProperties.Description="{loc:Tr About_Title}" Clicked="OnRailItemClicked" />
                     <!-- Sync activity: spins while syncing, a warning when sync needs the user, hidden otherwise -->
-                    <c:SyncActivityIcon x:Name="SyncItem" Grid.Row="6" Size="38" IconSize="16" SyncGlyph="WinSync" WarningGlyph="WinWarning"
-                                        HorizontalOptions="Center" AutomationId="rail-sync" Tapped="OnSyncTapped" />
+                    <!-- The surface takes the click and the keyboard focus and carries the status for screen readers; the
+                         shell shows it while the mark is shown. -->
+                    <dc:HoverSurface x:Name="SyncRailItem" Grid.Row="6" WidthRequest="38" HeightRequest="38" CornerRadius="8"
+                                     HorizontalOptions="Center" IsVisible="False" AutomationId="rail-sync" Clicked="OnSyncTapped"
+                                     SemanticProperties.Description="{loc:Tr Sync_StatusDescription}">
+                        <c:SyncActivityIcon x:Name="SyncItem" Size="38" IconSize="16" SyncGlyph="WinSync" WarningGlyph="WinWarning"
+                                            InputTransparent="True" AutomationProperties.IsInAccessibleTree="False" />
+                    </dc:HoverSurface>
                     <dc:RailItem x:Name="ThemeItem" Grid.Row="7" HeightRequest="36" AutomationId="rail-theme" Clicked="OnThemeClicked" />
                 </Grid>
                 <BoxView WidthRequest="1" HorizontalOptions="End" />

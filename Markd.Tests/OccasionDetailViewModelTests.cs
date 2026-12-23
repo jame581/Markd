@@ -1,3 +1,4 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Markd.Core.Domain;
 using Markd.Core.Services;
 using Markd.Services;
@@ -16,6 +17,7 @@ public static class OccasionDetailViewModelTests
         await PinCommand_PinsUnpinnedOccasion();
         await PinCommand_RaisesPinStateForTheSameTrackedInstance();
         await LoadAsync_AfterAnEdit_RaisesTheNewTitle();
+        await LoadAsync_SinceInTheFuture_SaysStarts();
         await RemoveMilestoneCommand_ConfirmsBeforeRemovingOnIos();
         await RemoveMilestoneCommand_RemovesAndToastsOnWindows();
         await RemoveMilestoneCommand_OffersUndoOnAndroid();
@@ -115,6 +117,44 @@ public static class OccasionDetailViewModelTests
         await viewModel.LoadAsync(occasion.Id);
 
         Ensure(raised.Contains(nameof(OccasionDetailViewModel.Title)) && viewModel.Title == "Lisbon, finally", "Reload after an edit did not raise the new title.");
+    }
+
+    /// <summary>
+    /// Switches the app language, so it runs from a GlobalCultureCollection test. "No milestone ahead" comes from a
+    /// value that stays null across the reload, so only the language refresh itself can re-render it.
+    /// </summary>
+    public static async Task LanguageSwitch_RerendersTextWhoseValueDidNotChange()
+    {
+        var occasion = SampleOccasions.OurAnniversary();
+        occasion.Milestones.Clear();
+        var viewModel = Create(new FakeOccasionService(occasion), new FakeAppShellService(DevicePlatform.WinUI));
+        await viewModel.LoadAsync(occasion.Id);
+        Ensure(viewModel.NextMilestoneHeading == "No milestone ahead", "Expected the English heading first.");
+
+        var raised = new List<string?>();
+        viewModel.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+        using var _ = new CultureScope("cs-CZ");
+        WeakReferenceMessenger.Default.Send(new LanguageChangedMessage());
+
+        var czech = Markd.Core.Localization.Strings.ResourceManager.GetString(
+            "Occasion_NoMilestoneAhead", System.Globalization.CultureInfo.GetCultureInfo("cs-CZ"));
+        Ensure(viewModel.NextMilestoneHeading == czech, "Expected the Czech heading.");
+        Ensure(raised.Contains(string.Empty) || raised.Contains(nameof(OccasionDetailViewModel.NextMilestoneHeading)),
+            "Expected the heading to be raised so bindings re-read it.");
+    }
+
+    private static async Task LoadAsync_SinceInTheFuture_SaysStarts()
+    {
+        var occasion = SampleOccasions.EllasAge();
+        occasion.AnchorDate = LocalMidnightUtc(22);
+        var viewModel = Create(new FakeOccasionService(occasion), new FakeAppShellService(DevicePlatform.WinUI));
+
+        await viewModel.LoadAsync(occasion.Id);
+
+        Ensure(viewModel.DirectionLabel == "Starts", $"Direction label was '{viewModel.DirectionLabel}'.");
+        Ensure(viewModel.DirectionChipText == "STARTS", $"Chip was '{viewModel.DirectionChipText}'.");
+        Ensure(viewModel.AnchorLong.StartsWith("Starts ", StringComparison.Ordinal), $"Long anchor was '{viewModel.AnchorLong}'.");
+        Ensure(viewModel.UnitLabel == "to go", $"Unit was '{viewModel.UnitLabel}'.");
     }
 
     private static async Task RemoveMilestoneCommand_ConfirmsBeforeRemovingOnIos()

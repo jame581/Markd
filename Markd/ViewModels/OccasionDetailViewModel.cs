@@ -69,9 +69,7 @@ public class OccasionDetailViewModel : ViewModelBase
     public string CategoryName => CurrentOccasion?.Category?.Name ?? OccasionGroup.UncategorisedName;
     public DateTime? LocalAnchorDate => CurrentOccasion is null ? null : OccasionDates.ToLocalDate(CurrentOccasion.AnchorDate);
     public string AnchorShort => LocalAnchorDate is { } date ? OccasionMath.FormatShortDate(date) : string.Empty;
-    public string AnchorLong => CurrentOccasion is null || LocalAnchorDate is not { } date
-        ? string.Empty
-        : $"{OccasionMath.DirectionLabel(CurrentOccasion)} {OccasionMath.FormatLongDate(date)}";
+    public string AnchorLong => CurrentOccasion is null ? string.Empty : OccasionMath.AnchorLongPhrase(CurrentOccasion);
     public string DirectionLabel => CurrentOccasion is null ? string.Empty : OccasionMath.DirectionLabel(CurrentOccasion);
     public string DirectionChipText => DirectionLabel.ToUpperInvariant();
     public string NotesText => string.IsNullOrWhiteSpace(CurrentOccasion?.Notes) ? Strings.Detail_NoNotes : CurrentOccasion!.Notes!.Trim();
@@ -118,7 +116,6 @@ public class OccasionDetailViewModel : ViewModelBase
                 OnPropertyChanged(nameof(HasNextMilestone));
                 OnPropertyChanged(nameof(NextMilestoneHeading));
                 OnPropertyChanged(nameof(NextMilestoneStatus));
-                OnPropertyChanged(nameof(NextMilestoneShort));
                 OnPropertyChanged(nameof(NextMilestoneProgress));
             }
         }
@@ -126,8 +123,8 @@ public class OccasionDetailViewModel : ViewModelBase
 
     public bool HasNextMilestone => NextMilestone is not null;
     public string NextMilestoneHeading => NextMilestone is null ? Strings.Occasion_NoMilestoneAhead : string.Format(LocalizationManager.Instance.Culture, Strings.Occasion_NextMilestone, NextMilestone.Label);
-    public string NextMilestoneStatus => NextMilestone?.DaysToGoText ?? "—";
-    public string NextMilestoneShort => NextMilestone is null ? "—" : Plural.Format("Unit_Days", NextMilestone.DaysAway);
+    // Empty with no milestone ahead: the heading beside it already says so.
+    public string NextMilestoneStatus => NextMilestone?.DaysToGoText ?? string.Empty;
     public double NextMilestoneProgress => NextMilestone?.Progress ?? 1;
 
     public IAsyncRelayCommand EditCommand { get; }
@@ -369,7 +366,13 @@ public class OccasionDetailViewModel : ViewModelBase
             NextMilestone?.Label));
     }
 
-    protected override void OnLanguageChanged() => OnOccasionsChanged(new OccasionsChangedMessage());
+    protected override void OnLanguageChanged()
+    {
+        // The reload rebuilds what comes from data; text whose value stays the same (no milestone ahead) still
+        // needs the base refresh to be read again in the new language.
+        base.OnLanguageChanged();
+        OnOccasionsChanged(new OccasionsChangedMessage());
+    }
 
     private void OnOccasionsChanged(OccasionsChangedMessage message)
     {

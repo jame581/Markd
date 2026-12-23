@@ -26,6 +26,9 @@ namespace Markd.Services
         public const int OpenActionId = 100;
         public const int SnoozeActionId = 101;
         private const int MaxScheduled = 48;
+#if ANDROID || IOS
+        private const string PermissionAskedKey = "notification_permission_asked";
+#endif
 
         private readonly IOccasionService _occasionService;
         private readonly IAppSettingsService _appSettingsService;
@@ -152,11 +155,20 @@ namespace Markd.Services
                 if (!settings.NotificationsEnabled)
                     return;
 
-                if (requestPermission && !await center.AreNotificationsEnabled())
+                var upcoming = await GetUpcomingAsync(settings);
+
+                // The plugin schedules nothing without the permission, so ask before scheduling.
+                if (!await center.AreNotificationsEnabled()
+                    && MilestoneSchedule.ShouldAskPermission(
+                        requestPermission, upcoming.Count > 0, Preferences.Default.Get(PermissionAskedKey, false)))
+                {
+                    // Set first: another rebuild can run while the system dialog is open and must not ask again.
+                    Preferences.Default.Set(PermissionAskedKey, true);
                     await center.RequestNotificationPermission();
 
-                var upcoming = MilestoneSchedule.Upcoming(
-                    await _occasionService.GetAllAsync(), settings, DateTime.Now, MaxScheduled);
+                    // Occasions may have changed while the dialog was open.
+                    upcoming = await GetUpcomingAsync(settings);
+                }
 
                 foreach (var entry in upcoming)
                     await center.Show(CreateRequest(entry.Occasion, entry.Milestone, entry.When));
@@ -207,13 +219,25 @@ namespace Markd.Services
 #endif
 
 #if ANDROID || IOS
+        private async Task<IReadOnlyList<ScheduledMilestone>> GetUpcomingAsync(AppSettings settings) =>
+            MilestoneSchedule.Upcoming(await _occasionService.GetAllAsync(), settings, DateTime.Now, MaxScheduled);
+
+        private static NotificationRequestSchedule CreateSchedule(DateTime when)
+        {
+            var schedule = new NotificationRequestSchedule { NotifyTime = when };
+            schedule.Android.ScheduleMode = AndroidScheduleMode.InexactAllowWhileIdle;
+            // The plugin drops an alert that arrives more than a minute late by default, and an inexact alarm can.
+            schedule.Android.AllowedDelay = MilestoneSchedule.AllowedDelay(when);
+            return schedule;
+        }
+
         private static NotificationRequest CreateRequest(Occasion occasion, Milestone milestone, DateTime when)
         {
             var since = occasion.Direction == OccasionDirection.Since;
             var culture = LocalizationManager.Instance.Culture;
             var titleKey = since ? "Notification_TitleSince" : "Notification_TitleUntil";
             var titlePattern = Strings.ResourceManager.GetString($"{titleKey}_{Plural.Select(milestone.ThresholdDays, culture)}", culture) ?? titleKey;
-            var request = new NotificationRequest
+            return new NotificationRequest
             {
                 NotificationId = milestone.Id,
                 Title = string.Format(culture, titlePattern, milestone.ThresholdDays, occasion.Emoji).Trim(),
@@ -222,10 +246,8 @@ namespace Markd.Services
                     : string.Format(culture, Strings.Notification_DescriptionUntil, occasion.Title, milestone.Label, Plural.Format("Notification_DaysLeft", milestone.ThresholdDays, culture)),
                 CategoryType = NotificationCategoryType.Event,
                 ReturningData = occasion.Id.ToString(System.Globalization.CultureInfo.InvariantCulture),
-                Schedule = new NotificationRequestSchedule { NotifyTime = when }
+                Schedule = CreateSchedule(when)
             };
-            request.Schedule.Android.ScheduleMode = AndroidScheduleMode.InexactAllowWhileIdle;
-            return request;
         }
 
         private void OnNotificationActionTapped(NotificationActionEventArgs e)
@@ -233,10 +255,13 @@ namespace Markd.Services
             if (e.Request is null)
                 return;
 
+            // Android removes a notification when its body is tapped, but not when one of its buttons is.
+            if (e.ActionId is SnoozeActionId or OpenActionId)
+                LocalNotificationCenter.Current.Clear(e.Request.NotificationId);
+
             if (e.ActionId == SnoozeActionId)
             {
-                e.Request.Schedule = new NotificationRequestSchedule { NotifyTime = DateTime.Now.AddHours(1) };
-                e.Request.Schedule.Android.ScheduleMode = AndroidScheduleMode.InexactAllowWhileIdle;
+                e.Request.Schedule = CreateSchedule(DateTime.Now.AddHours(1));
                 _ = LocalNotificationCenter.Current.Show(e.Request);
                 return;
             }

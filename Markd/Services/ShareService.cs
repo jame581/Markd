@@ -29,7 +29,10 @@ public sealed class ShareService : IShareService
     {
         var title = string.Format(LocalizationManager.Instance.Culture, Strings.Share_Title, request.Occasion.Title);
         var dateText = OccasionMath.FormatShortDate(OccasionDates.ToLocalDate(request.Occasion.AnchorDate));
-        var daysPhrase = FormatDaysPhrase(request.Occasion.Direction, request.Days, dateText);
+        // Before a Since occasion starts its count is negative: say "22 days until" rather than "-22 days since".
+        var daysPhrase = OccasionMath.HasNotStarted(request.Occasion)
+            ? FormatDaysPhrase(OccasionDirection.Until, Math.Abs(request.Days), dateText)
+            : FormatDaysPhrase(request.Occasion.Direction, request.Days, dateText);
         var text = $"{request.Occasion.Emoji} {request.Occasion.Title}\n" +
                    $"{daysPhrase}\n" +
                    $"{request.TimeBreakdown}";

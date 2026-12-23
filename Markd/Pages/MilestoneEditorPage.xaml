@@ -21,10 +21,10 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Spacing="14" Padding="0,0,8,0">
-                        <m:OutlinedField Label="{loc:Tr Milestone_Name}">
+                        <m:OutlinedField SurfaceKey="SurfaceContainerHigh" Label="{loc:Tr Milestone_Name}">
                             <Entry x:Name="LabelEntry" Text="{Binding Label}" Placeholder="{loc:Tr Milestone_NamePlaceholder}" FontSize="16" />
                         </m:OutlinedField>
-                        <m:OutlinedField Label="{loc:Tr Milestone_Days}">
+                        <m:OutlinedField SurfaceKey="SurfaceContainerHigh" Label="{loc:Tr Milestone_Days}">
                             <Entry x:Name="ThresholdEntry" Text="{Binding ThresholdDays}" Placeholder="{loc:Tr Milestone_DaysPlaceholder}"
                                    Keyboard="Numeric" FontFamily="PlexMonoMedium" FontSize="16" />
                         </m:OutlinedField>

@@ -4,10 +4,25 @@ using Microsoft.Maui.Controls.Shapes;
 
 namespace Markd.Desktop.Controls;
 
+/// <summary>What assistive technology announces a surface as.</summary>
+public enum HoverSurfaceRole
+{
+    /// <summary>A button: Invoke.</summary>
+    Button,
+
+    /// <summary>One choice among several (a surface with selection styling): selectable, announced with its state.</summary>
+    Choice,
+
+    /// <summary>An on/off switch.</summary>
+    Toggle
+}
+
 /// <summary>
 /// A clickable desktop surface. Hover is a first-class state: the fill swaps to <see cref="HoverKey"/>
 /// under the pointer, and a selected surface takes <see cref="SelectedKey"/> / <see cref="SelectedStrokeKey"/>.
 /// Keys are colour tokens from Colors.xaml ("SurfaceCard" → SurfaceCardLight / SurfaceCardDark); null means transparent.
+/// A surface with a Command or a Clicked handler is a control: on Windows <see cref="HoverSurfaceHandler"/> makes it a
+/// tab stop that Enter and Space click, and announces it by <see cref="Role"/>.
 /// </summary>
 public class HoverSurface : Border
 {
@@ -30,6 +45,12 @@ public class HoverSurface : Border
     public static readonly BindableProperty IsHoveredProperty =
         BindableProperty.Create(nameof(IsHovered), typeof(bool), typeof(HoverSurface), false, propertyChanged: (b, _, _) => ((HoverSurface)b).Apply());
 
+    public static readonly BindableProperty IsFocusWithinProperty =
+        BindableProperty.Create(nameof(IsFocusWithin), typeof(bool), typeof(HoverSurface), false, propertyChanged: (b, _, _) => ((HoverSurface)b).UpdateRevealed());
+
+    public static readonly BindableProperty IsRevealedProperty =
+        BindableProperty.Create(nameof(IsRevealed), typeof(bool), typeof(HoverSurface), false);
+
     public static readonly BindableProperty CommandProperty =
         BindableProperty.Create(nameof(Command), typeof(ICommand), typeof(HoverSurface));
 
@@ -42,8 +63,8 @@ public class HoverSurface : Border
         Apply();
 
         var pointer = new PointerGestureRecognizer();
-        pointer.PointerEntered += (_, _) => IsHovered = true;
-        pointer.PointerExited += (_, _) => IsHovered = false;
+        pointer.PointerEntered += (_, _) => { IsHovered = true; UpdateRevealed(); };
+        pointer.PointerExited += (_, _) => { IsHovered = false; UpdateRevealed(); };
         GestureRecognizers.Add(pointer);
 
         var tap = new TapGestureRecognizer();
@@ -51,7 +72,21 @@ public class HoverSurface : Border
         GestureRecognizers.Add(tap);
     }
 
-    public event EventHandler? Clicked;
+    private EventHandler? _clicked;
+
+    public event EventHandler? Clicked
+    {
+        add
+        {
+            _clicked += value;
+            Handler?.UpdateValue(nameof(IsInteractive));
+        }
+        remove
+        {
+            _clicked -= value;
+            Handler?.UpdateValue(nameof(IsInteractive));
+        }
+    }
 
     public string? NormalKey { get => (string?)GetValue(NormalKeyProperty); set => SetValue(NormalKeyProperty, value); }
     public string? HoverKey { get => (string?)GetValue(HoverKeyProperty); set => SetValue(HoverKeyProperty, value); }
@@ -65,8 +100,51 @@ public class HoverSurface : Border
     /// <summary>True while the pointer is over the surface; bind hover-revealed children to it.</summary>
     public bool IsHovered { get => (bool)GetValue(IsHoveredProperty); private set => SetValue(IsHoveredProperty, value); }
 
+    /// <summary>True while keyboard focus is on the surface or inside it (set by the platform handler).</summary>
+    public bool IsFocusWithin { get => (bool)GetValue(IsFocusWithinProperty); internal set => SetValue(IsFocusWithinProperty, value); }
+
+    /// <summary>
+    /// Hovered or focused within: bind hover-revealed children to it, through their Opacity rather than IsVisible, so
+    /// the keyboard can still reach them (a hidden child is never a tab stop).
+    /// </summary>
+    public bool IsRevealed { get => (bool)GetValue(IsRevealedProperty); private set => SetValue(IsRevealedProperty, value); }
+
+    /// <summary>Whether clicking does anything. Only such surfaces take keyboard focus and count as controls.</summary>
+    public virtual bool IsInteractive => Command is not null || _clicked is not null;
+
+    /// <summary>A surface with selection styling is one choice among several; anything else is a button.</summary>
+    public virtual HoverSurfaceRole Role =>
+        SelectedKey is not null || SelectedStrokeKey is not null ? HoverSurfaceRole.Choice : HoverSurfaceRole.Button;
+
+    /// <summary>The name to announce when no SemanticProperties.Description is set: the text it shows.</summary>
+    public virtual string? AccessibleText
+    {
+        get
+        {
+            var texts = new List<string>();
+            Collect(this, texts);
+            return texts.Count == 0 ? null : string.Join(", ", texts);
+
+            static void Collect(IVisualTreeElement element, List<string> texts)
+            {
+                foreach (var child in element.GetVisualChildren())
+                {
+                    if (child is VisualElement { IsVisible: false })
+                        continue;
+                    if (child is Label { Text: { Length: > 0 } text })
+                        texts.Add(text);
+                    else
+                        Collect(child, texts);
+                }
+            }
+        }
+    }
+
     public ICommand? Command { get => (ICommand?)GetValue(CommandProperty); set => SetValue(CommandProperty, value); }
     public object? CommandParameter { get => GetValue(CommandParameterProperty); set => SetValue(CommandParameterProperty, value); }
+
+    /// <summary>A click from the keyboard or a screen reader.</summary>
+    internal void Activate() => OnClicked();
 
     protected virtual void OnClicked()
     {
@@ -75,8 +153,17 @@ public class HoverSurface : Border
 
         if (Command?.CanExecute(CommandParameter) == true)
             Command.Execute(CommandParameter);
-        Clicked?.Invoke(this, EventArgs.Empty);
+        _clicked?.Invoke(this, EventArgs.Empty);
     }
+
+    protected override void OnPropertyChanged(string? propertyName = null)
+    {
+        base.OnPropertyChanged(propertyName);
+        if (propertyName == nameof(Command))
+            Handler?.UpdateValue(nameof(IsInteractive));
+    }
+
+    private void UpdateRevealed() => IsRevealed = IsHovered || IsFocusWithin;
 
     private void Apply()
     {

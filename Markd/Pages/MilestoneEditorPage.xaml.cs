@@ -10,9 +10,6 @@ public partial class MilestoneEditorPage : ContentPage
     public MilestoneEditorPage()
     {
         InitializeComponent();
-#if ANDROID
-        Platforms.Android.KeyboardAwareDialog.Attach(this);
-#endif
         _viewModel = ServiceHelper.GetRequiredService<MilestoneEditorViewModel>();
         BindingContext = _viewModel;
     }

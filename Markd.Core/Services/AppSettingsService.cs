@@ -7,14 +7,18 @@ namespace Markd.Core.Services
     public class AppSettingsService : IAppSettingsService
     {
         private readonly MarkdDbContext db;
+        private readonly UiContextGate gate;
 
-        public AppSettingsService(MarkdDbContext db)
+        /// <param name="gate">Shared with the sync refresh in the app. Defaults to a gate of its own.</param>
+        public AppSettingsService(MarkdDbContext db, UiContextGate? gate = null)
         {
             this.db = db;
+            this.gate = gate ?? new();
         }
 
         public async Task<AppSettings> GetAsync()
         {
+            using var entered = await gate.EnterAsync();
             var settings = await db.AppSettings.FirstOrDefaultAsync();
 
             if (settings is null)
@@ -29,6 +33,7 @@ namespace Markd.Core.Services
 
         public async Task SaveAsync(AppSettings settings)
         {
+            using var entered = await gate.EnterAsync();
             var existing = await db.AppSettings.FindAsync(settings.Id);
 
             if (existing is null)

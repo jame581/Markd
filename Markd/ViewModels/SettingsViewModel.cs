@@ -18,6 +18,7 @@ public class SettingsViewModel : ViewModelBase
     private readonly IAppShellService _shellService;
     private readonly BackupCoordinator _backup;
     private readonly NotificationService _notificationService;
+    private readonly IFeedbackService _feedback;
     private readonly SemaphoreSlim _saveGate = new(1, 1);
     private AppSettings _settings = new();
     private bool _isLoading;
@@ -31,6 +32,7 @@ public class SettingsViewModel : ViewModelBase
         IAppShellService shellService,
         BackupCoordinator backup,
         NotificationService notificationService,
+        IFeedbackService feedback,
         SyncSettingsViewModel sync)
     {
         Sync = sync;
@@ -38,6 +40,7 @@ public class SettingsViewModel : ViewModelBase
         _shellService = shellService;
         _backup = backup;
         _notificationService = notificationService;
+        _feedback = feedback;
 
         ThemeOptions =
         [
@@ -212,11 +215,11 @@ public class SettingsViewModel : ViewModelBase
             _settings.NotificationsEnabled = NotificationsEnabled;
             _settings.NotificationTimeOfDay = NotificationTimeOfDay;
             await _settingsService.SaveAsync(_settings);
-            ErrorMessage = null;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            ErrorMessage = ex.Message;
+            // Settings has no error line: a toast says so. The raw message is database text, not for users.
+            await _feedback.ShowErrorAsync(Strings.Settings_SaveFailed, Strings.Backup_UnexpectedError);
         }
         finally
         {
@@ -242,9 +245,10 @@ public class SettingsViewModel : ViewModelBase
             await LoadAsync();              // re-applies theme and language from the imported settings
             await _notificationService.RescheduleAsync();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            ErrorMessage = ex.Message;
+            // The data is in; only the theme and language from the backup wait for the next start.
+            await _feedback.ShowErrorAsync(Strings.Settings_ApplyRestoredFailed, Strings.Settings_ApplyRestoredFailedDetail);
         }
     }
 

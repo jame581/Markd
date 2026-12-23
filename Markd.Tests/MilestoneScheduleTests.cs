@@ -128,4 +128,31 @@ public class MilestoneScheduleTests
 
         Assert.Equal(Now.Date.AddDays(2).AddHours(21), entry.When);
     }
+
+    [Fact]
+    public void A_late_alert_is_allowed_for_the_rest_of_its_day()
+    {
+        var when = new DateTime(2026, 9, 22, 9, 0, 0);
+
+        Assert.Equal(TimeSpan.FromHours(15), MilestoneSchedule.AllowedDelay(when));
+    }
+
+    [Fact]
+    public void An_alert_late_in_the_evening_outlasts_the_hour_Android_may_hold_it()
+    {
+        var when = new DateTime(2026, 9, 22, 23, 30, 0);
+
+        Assert.Equal(TimeSpan.FromHours(2), MilestoneSchedule.AllowedDelay(when));
+    }
+
+    [Theory]
+    [InlineData(false, true, false, true)]   // An upcoming milestone and never asked: ask.
+    [InlineData(false, true, true, false)]   // Already asked once: never nag on later starts.
+    [InlineData(false, false, false, false)] // Nothing to alert about yet: wait for the first milestone.
+    [InlineData(true, false, true, true)]    // The user just changed the alert settings: always ask.
+    public void Asks_for_permission_when_an_alert_needs_it(
+        bool requested, bool hasUpcoming, bool askedBefore, bool expected)
+    {
+        Assert.Equal(expected, MilestoneSchedule.ShouldAskPermission(requested, hasUpcoming, askedBefore));
+    }
 }

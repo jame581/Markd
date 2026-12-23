@@ -27,13 +27,9 @@
 
                 <Border Style="{StaticResource M3TonalCard}" StrokeShape="RoundRectangle 20" Padding="18">
                     <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                        <HorizontalStackLayout Spacing="7" HorizontalOptions="Center">
-                            <Label Text="{Binding PreviewDays}" Style="{StaticResource M3OnContainer}"
-                                   FontFamily="FigtreeExtraBold" FontSize="46" CharacterSpacing="-0.48" LineHeight="0.9" />
-                            <Label Text="{Binding PreviewDaysUnit}" Style="{StaticResource M3OnContainer}"
-                                   FontFamily="FigtreeSemiBold" FontSize="17" Opacity="0.72"
-                                   VerticalOptions="End" Margin="0,0,0,7" />
-                        </HorizontalStackLayout>
+                        <!-- The caption starts with the unit ("days until 28 Dec"), as on the desktop. -->
+                        <Label Text="{Binding PreviewDays}" Style="{StaticResource M3OnContainer}" HorizontalOptions="Center"
+                               FontFamily="FigtreeExtraBold" FontSize="46" CharacterSpacing="-0.48" LineHeight="0.9" />
                         <Label Text="{Binding PreviewCaption}" Style="{StaticResource M3OnContainer}"
                                FontSize="13" Opacity="0.8" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>

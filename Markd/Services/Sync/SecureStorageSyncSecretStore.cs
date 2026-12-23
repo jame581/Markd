@@ -37,7 +37,25 @@ public sealed class SecureStorageSyncSecretStore(ILogger<SecureStorageSyncSecret
             // Rethrown, as the contract asks: a passphrase the cloud already uses but this device did not keep must
             // be reported (the sync service asks for it again), and a clear that failed must not pass as done.
             logger.LogWarning(ex, "Writing the sync passphrase to secure storage failed");
+            if (passphrase is not null)
+                TryRemove();
             throw;
+        }
+    }
+
+    /// <summary>
+    /// After a failed write the old passphrase no longer matches the cloud (a change already uploaded under the new
+    /// one), and a failed write can leave Android's encrypted entry unreadable: drop it, so sync simply asks.
+    /// </summary>
+    private void TryRemove()
+    {
+        try
+        {
+            SecureStorage.Default.Remove(Key);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Removing the old sync passphrase after a failed write failed too");
         }
     }
 }

@@ -45,22 +45,29 @@ public sealed class EmojiPickerPage : ContentPage
         var title = new Label { FontFamily = "FigtreeSemiBold", FontSize = 22, Margin = new Thickness(4, 0) };
         title.SetBinding(Label.TextProperty, Tr.Bind("Emoji_PickTitle"));
 
+        // All: the card stays clear of the system bars. The scroll view keeps every emoji and Cancel reachable when the
+        // space left is shorter than the card (a phone in landscape).
         Content = new Grid
         {
+            SafeAreaEdges = SafeAreaEdges.All,
             Children =
             {
-                new Border
+                new ScrollView
                 {
-                    Style = (Style)Application.Current.Resources["M3DialogCard"],
-                    Padding = new Thickness(20, 24, 16, 12),
-                    Content = new VerticalStackLayout
+                    VerticalOptions = LayoutOptions.Center,
+                    Content = new Border
                     {
-                        Spacing = 14,
-                        Children =
+                        Style = (Style)Application.Current.Resources["M3DialogCard"],
+                        Padding = new Thickness(20, 24, 16, 12),
+                        Content = new VerticalStackLayout
                         {
-                            title,
-                            grid,
-                            cancel
+                            Spacing = 14,
+                            Children =
+                            {
+                                title,
+                                grid,
+                                cancel
+                            }
                         }
                     }
                 }

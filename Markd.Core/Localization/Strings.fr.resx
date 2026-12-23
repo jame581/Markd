@@ -47,13 +47,14 @@
   <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Activez la synchronisation ci-dessus ou exportez une sauvegarde avant de changer d'ordinateur.</value></data>
   <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd conserve un seul fichier SQLite sur ce PC. Rien n'est envoyé en ligne, donc rien n'est synchronisé. Exportez vos données avant de changer d'ordinateur.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>a</value></data>
-  <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>mois</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>j</value></data>
   <data name="Abbr_Hour" xml:space="preserve"><value>h</value></data>
   <data name="Abbr_Minute" xml:space="preserve"><value>min</value></data>
   <data name="Abbr_Second" xml:space="preserve"><value>s</value></data>
   <data name="Format_ShortDate" xml:space="preserve"><value>d MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd d MMMM yyyy</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd d MMMM yyyy</value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Aujourd'hui</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>dans {0} jour</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>dans {0} jours</value></data>
@@ -67,6 +68,8 @@
   <data name="Occasion_Since" xml:space="preserve"><value>Depuis</value></data>
   <data name="Occasion_Until" xml:space="preserve"><value>Jusqu'à</value></data>
   <data name="Occasion_SincePhrase" xml:space="preserve"><value>depuis le {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>Commence</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>commence le {0}</value></data>
   <data name="Occasion_UntilPhrase" xml:space="preserve"><value>jusqu'au {0}</value></data>
   <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>jour restant</value></data>
   <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>jours restants</value></data>
@@ -78,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>jours</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>jours</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>Aucune étape à venir</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>Aucune étape</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Prochaine · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Sans catégorie</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} événement</value></data>
@@ -407,6 +411,9 @@ Conçu avec .NET MAUI, EF Core avec SQLite, CommunityToolkit.Mvvm, CommunityTool
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Seul cet appareil est vidé et la synchronisation y est désactivée : tous les événements, étapes et catégories sont supprimés de cet appareil. Le cloud et vos autres appareils conservent tout, et une nouvelle connexion le rétablit. Les paramètres sont conservés.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Les modifications de cet appareil qui n'ont pas encore été synchronisées seront perdues.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Impossible d'effacer les événements</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Impossible d'enregistrer le paramètre</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Impossible d'appliquer les paramètres restaurés</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Redémarrez Markd pour les appliquer.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Ajouter cette sauvegarde ?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>La sauvegarde s'ajoute à ce que vos appareils ont déjà. Rien n'est supprimé, et les événements déjà présents gardent leur version actuelle.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Ajouter</value></data>

@@ -5,10 +5,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Markd.Core.Services
 {
-    public class CategoryService(MarkdDbContext db) : ICategoryService
+    /// <param name="contextGate">Shared with the sync refresh in the app. Defaults to a gate of its own.</param>
+    public class CategoryService(MarkdDbContext db, UiContextGate? contextGate = null) : ICategoryService
     {
+        private readonly UiContextGate gate = contextGate ?? new();
+
         public async Task<List<Category>> GetAllAsync()
         {
+            using var entered = await gate.EnterAsync();
             return await db.Categories
                 .OrderBy(c => c.Name)
                 .ToListAsync();
@@ -16,10 +20,17 @@ namespace Markd.Core.Services
 
         public async Task<Category?> GetByIdAsync(int id)
         {
+            using var entered = await gate.EnterAsync();
             return await db.Categories.FirstOrDefaultAsync(c => c.Id == id);
         }
 
         public async Task<Category> CreateAsync(Category category)
+        {
+            using var entered = await gate.EnterAsync();
+            return await AddAsync(category);
+        }
+
+        private async Task<Category> AddAsync(Category category)
         {
             db.Categories.Add(category);
             await db.SaveChangesAsync();
@@ -28,6 +39,7 @@ namespace Markd.Core.Services
 
         public async Task<Category> UpdateAsync(Category category)
         {
+            using var entered = await gate.EnterAsync();
             var existing = await db.Categories.FirstOrDefaultAsync(c => c.Id == category.Id)
                 ?? throw new InvalidOperationException(string.Format(LocalizationManager.Instance.Culture, Strings.Category_NotFoundById, category.Id));
 
@@ -41,6 +53,7 @@ namespace Markd.Core.Services
 
         public async Task DeleteAsync(int id)
         {
+            using var entered = await gate.EnterAsync();
             var category = await db.Categories.FirstOrDefaultAsync(c => c.Id == id);
             if (category == null)
                 return;
@@ -55,6 +68,7 @@ namespace Markd.Core.Services
 
         public async Task<Category> RestoreAsync(Category snapshot)
         {
+            using var entered = await gate.EnterAsync();
             // Already live again (undo pressed twice, or a sync brought it back): never a copy.
             var live = await db.Categories.FirstOrDefaultAsync(c => c.SyncId == snapshot.SyncId);
             if (live is not null)
@@ -69,7 +83,7 @@ namespace Markd.Core.Services
                 return tombstone;
             }
 
-            return await CreateAsync(new Category
+            return await AddAsync(new Category
             {
                 Name = snapshot.Name,
                 Emoji = snapshot.Emoji,

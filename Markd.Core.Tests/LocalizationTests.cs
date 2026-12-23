@@ -219,3 +219,28 @@ public partial class ResourceParityTests
         }
     }
 }
+
+public class FormPreviewCaptionTests
+{
+    // The form preview shows the number above the caption, so every caption starts with the day word itself, in the
+    // same plural form, or the phone and desktop read "22 do 28. 12." with no unit.
+    [Theory]
+    [InlineData("")]
+    [InlineData("cs")]
+    [InlineData("de")]
+    [InlineData("fr")]
+    public void EveryCountedCaption_StartsWithTheDayWordOfItsPluralForm(string language)
+    {
+        var culture = language.Length == 0 ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(language);
+        var set = Strings.ResourceManager.GetResourceSet(culture, createIfNotExists: true, tryParents: false)!;
+        foreach (var caption in new[] { "Form_PreviewUntil", "Form_PreviewSince", "Form_PreviewUntilStarts", "Form_PreviewSinceStarts" })
+        {
+            foreach (var form in new[] { "One", "Few", "Many" })
+            {
+                var unit = set.GetString($"Occasion_UnitDays_{form}")!;
+                var text = set.GetString($"{caption}_{form}")!;
+                Assert.True(text.StartsWith(unit + " ", StringComparison.Ordinal), $"{caption}_{form} ({language}): \"{text}\" does not start with \"{unit}\"");
+            }
+        }
+    }
+}

@@ -17,6 +17,7 @@ public partial class HomeView : ContentView, IDesktopSection
     private readonly OccasionDetailViewModel _detail;
     private int? _selectedId;
     private int? _pendingSelectId;
+    private bool _userChose;   // the selection came from the user (a click or a saved form), not the fallback
     private bool _narrow;
     private bool _showingNarrowDetail;
 
@@ -84,6 +85,7 @@ public partial class HomeView : ContentView, IDesktopSection
             return;
 
         _selectedId = id;
+        _userChose |= openDetail;   // a click or a route; reloads select with openDetail false
         foreach (var summary in _list.AllSummaries)
             summary.IsSelected = summary.Id == id;
 
@@ -111,15 +113,41 @@ public partial class HomeView : ContentView, IDesktopSection
         }
 
         var target = _pendingSelectId ?? _selectedId;
+        _userChose |= _pendingSelectId is not null;
         _pendingSelectId = null;
-        if (target is null || _list.FindSummary(target.Value) is null)
+        var fallback = target is null || _list.FindSummary(target.Value) is null;
+        if (fallback)
         {
             // Nothing chosen yet, or the selection was deleted: fall back to the pinned occasion, then the first row.
+            // The list stays at the top: the detail pane shows the fallback, and the pinned one may be far down.
             _showingNarrowDetail = false;
+            _userChose = false;
             target = (_list.FeaturedSummary ?? _list.AllSummaries[0]).Id;
         }
 
-        await SelectAsync(target.Value, openDetail: false);
+        await SelectAsync(target!.Value, openDetail: false);
+        if (!fallback && _userChose)
+            ScrollSelectedIntoView();
+    }
+
+    /// <summary>
+    /// A reload replaces the list's groups, which scrolls the CollectionView back to the top: bring the selected row
+    /// back on screen (also a newly created occasion).
+    /// </summary>
+    private void ScrollSelectedIntoView()
+    {
+        if (_selectedId is not { } id)
+            return;
+
+        foreach (var group in _list.OccasionGroups)
+        {
+            if (group.FirstOrDefault(s => s.Id == id) is { } summary)
+            {
+                // On the next tick: WinUI applies the reset and the new groups after this handler returns.
+                Dispatcher.Dispatch(() => ListPane.ScrollTo(summary, group, ScrollToPosition.MakeVisible, animate: false));
+                return;
+            }
+        }
     }
 
     private async void OnOccasionClicked(object? sender, EventArgs e)
@@ -153,7 +181,7 @@ public partial class HomeView : ContentView, IDesktopSection
             columns[2].Width = GridLength.Star;
             ListPane.IsVisible = true;
             DetailPane.IsVisible = _detail.HasOccasion;
-            ListStack.Padding = new Thickness(26, 18, 14, 40);
+            ListPane.Margin = new Thickness(26, 0, 14, 0);
         }
         else if (_showingNarrowDetail)
         {
@@ -170,7 +198,7 @@ public partial class HomeView : ContentView, IDesktopSection
             columns[2].Width = new GridLength(0);
             ListPane.IsVisible = true;
             DetailPane.IsVisible = false;
-            ListStack.Padding = new Thickness(26, 18, 26, 40);
+            ListPane.Margin = new Thickness(26, 0, 26, 0);
         }
 
         PaneDivider.IsVisible = !_narrow;

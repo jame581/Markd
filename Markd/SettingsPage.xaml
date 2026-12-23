@@ -22,7 +22,8 @@
         </Style>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <!-- No bottom inset here: the navigation bar continues behind the system navigation bar and insets itself. -->
+    <Grid RowDefinitions="Auto,*,Auto" SafeAreaEdges="Container, Container, Container, None">
         <m:MediumTopAppBar Title="{loc:Tr Settings_Title}" />
 
         <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
@@ -62,7 +63,7 @@
                         <Picker Grid.ColumnSpan="2" ItemsSource="{Binding Languages}"
                                 ItemDisplayBinding="{Binding Label, x:DataType=vm:LanguageOption}"
                                 SelectedItem="{Binding SelectedLanguage}"
-                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" TitleColor="Transparent" />
+                                Title="{loc:Tr Settings_Language}" Opacity="0.02" TextColor="Transparent" />
                     </Grid>
                 </VerticalStackLayout>
 

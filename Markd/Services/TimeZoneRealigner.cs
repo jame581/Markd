@@ -17,10 +17,12 @@ namespace Markd.Services;
 /// </summary>
 /// <param name="currentZone">Reads the device's zone afresh. Defaults to clearing .NET's cached local zone first.</param>
 /// <param name="time">Drives the once-a-minute check. Defaults to the system clock.</param>
+/// <param name="contextGate">Guards the UI context, shared with the UI services. Defaults to a gate of its own.</param>
 public sealed class TimeZoneRealigner(
     IServiceProvider services, IUiDispatcher dispatcher, SyncGate gate, Func<TimeZoneInfo>? currentZone = null,
-    TimeProvider? time = null)
+    TimeProvider? time = null, UiContextGate? contextGate = null)
 {
+    private readonly UiContextGate _contextGate = contextGate ?? new();
     private static readonly TimeSpan CheckInterval = TimeSpan.FromMinutes(1);
 
     private readonly Func<TimeZoneInfo> _currentZone = currentZone ?? ReadLocalZone;
@@ -77,12 +79,13 @@ public sealed class TimeZoneRealigner(
         }
 
         // Even with nothing realigned, "today" moved with the zone, so the counts are reloaded either way.
-        await dispatcher.InvokeAsync(() =>
+        await dispatcher.InvokeAsync(async () =>
         {
-            // Root-resolved: the context the UI services use, which still tracks the old instants.
-            services.GetRequiredService<MarkdDbContext>().ChangeTracker.Clear();
+            // Root-resolved: the context the UI services use, which still tracks the old instants. Not in the middle
+            // of a UI service call (see UiContextGate).
+            using (await _contextGate.EnterAsync())
+                services.GetRequiredService<MarkdDbContext>().ChangeTracker.Clear();
             WeakReferenceMessenger.Default.Send(new OccasionsChangedMessage(null, this));
-            return Task.CompletedTask;
         });
         return true;
     }

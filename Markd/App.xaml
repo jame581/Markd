@@ -11,6 +11,7 @@
             </ResourceDictionary.MergedDictionaries>
             <converters:HasTextConverter x:Key="HasText" />
             <converters:InvertedBoolConverter x:Key="InvertBool" />
+            <converters:BoolToOpacityConverter x:Key="BoolToOpacity" />
             <converters:HexToColorConverter x:Key="HexToColor" />
         </ResourceDictionary>
     </Application.Resources>

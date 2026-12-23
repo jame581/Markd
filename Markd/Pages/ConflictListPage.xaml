@@ -16,6 +16,8 @@
             <Setter Property="FontSize" Value="13.5" />
             <Setter Property="Padding" Value="14,0" />
             <Setter Property="Margin" Value="0,0,8,8" />
+            <!-- FlexLayout shrinks these by a pixel or two even when the row has room, which drops the last word. -->
+            <Setter Property="FlexLayout.Shrink" Value="0" />
         </Style>
         <Style x:Key="Chip" TargetType="Border">
             <Setter Property="StrokeShape" Value="RoundRectangle 12" />

@@ -11,7 +11,8 @@
              Shell.NavBarIsVisible="False"
              Shell.TabBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,*,Auto">
+    <!-- No bottom inset here: the navigation bar continues behind the system navigation bar and insets itself. -->
+    <Grid RowDefinitions="Auto,*,Auto" SafeAreaEdges="Container, Container, Container, None">
 
         <m:MediumTopAppBar Title="Markd">
             <HorizontalStackLayout>

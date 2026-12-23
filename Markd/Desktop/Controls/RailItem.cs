@@ -46,6 +46,9 @@ public sealed class RailItem : HoverSurface
     /// <summary>The section key this item opens ("home", "calendar"…); null for the theme toggle.</summary>
     public string? Section { get; set; }
 
+    /// <summary>A section is one choice among the destinations; the theme item is an action.</summary>
+    public override HoverSurfaceRole Role => Section is null ? HoverSurfaceRole.Button : HoverSurfaceRole.Choice;
+
     private void UpdateState()
     {
         _bar.IsVisible = IsSelected;

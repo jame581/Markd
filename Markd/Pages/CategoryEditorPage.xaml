@@ -19,7 +19,7 @@
                     <Label Text="{Binding EditorTitle}" FontFamily="FigtreeSemiBold" FontSize="22" />
 
                     <VerticalStackLayout Spacing="14" Padding="0,0,8,0">
-                        <m:OutlinedField Label="{loc:Tr Category_Name}">
+                        <m:OutlinedField SurfaceKey="SurfaceContainerHigh" Label="{loc:Tr Category_Name}">
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                                 <Entry Text="{Binding EditorName}" Placeholder="{loc:Tr Category_NamePlaceholder}" FontSize="16" VerticalOptions="Center" />
                                 <Border Grid.Column="1" WidthRequest="36" HeightRequest="36" StrokeShape="RoundRectangle 18"

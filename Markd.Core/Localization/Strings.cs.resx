@@ -25,7 +25,7 @@
   <data name="Settings_Notifications" xml:space="preserve"><value>Oznámení</value></data>
   <data name="Settings_MilestoneAlerts" xml:space="preserve"><value>Upozornění na milníky</value></data>
   <data name="Settings_MilestoneAlertsSub" xml:space="preserve"><value>Ráno v den, kdy milník nastane</value></data>
-  <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zobrazí okamžik milníku, jakmile nastane</value></data>
+  <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zobrazí oslavu, jakmile milník nastane</value></data>
   <data name="Settings_TimeOfDay" xml:space="preserve"><value>Čas upozornění</value></data>
   <data name="Settings_YourData" xml:space="preserve"><value>Vaše data</value></data>
   <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk nebo OneDrive, nebo ji nasdílejte.</value></data>
@@ -47,13 +47,14 @@
   <data name="Settings_DataFootnoteDesktop" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Před přechodem na jiný počítač zapněte výše synchronizaci nebo exportujte zálohu.</value></data>
   <data name="Settings_DataFootnoteDesktopNoSync" xml:space="preserve"><value>Markd uchovává jeden soubor SQLite v tomto počítači. Nic se nenahrává, takže se nic nesynchronizuje. Před přechodem na jiný počítač proveďte export.</value></data>
   <data name="Abbr_Year" xml:space="preserve"><value>r</value></data>
-  <data name="Abbr_Month" xml:space="preserve"><value>m</value></data>
+  <data name="Abbr_Month" xml:space="preserve"><value>měs</value></data>
   <data name="Abbr_Day" xml:space="preserve"><value>d</value></data>
   <data name="Abbr_Hour" xml:space="preserve"><value>h</value></data>
   <data name="Abbr_Minute" xml:space="preserve"><value>min</value></data>
   <data name="Abbr_Second" xml:space="preserve"><value>s</value></data>
   <data name="Format_ShortDate" xml:space="preserve"><value>d. M. yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd d. MMMM yyyy</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>d. MMMM yyyy</value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Dnes</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>za {0} den</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>za {0} dny</value></data>
@@ -67,6 +68,8 @@
   <data name="Occasion_Since" xml:space="preserve"><value>Od</value></data>
   <data name="Occasion_Until" xml:space="preserve"><value>Do</value></data>
   <data name="Occasion_SincePhrase" xml:space="preserve"><value>od {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>Začíná</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>začíná {0}</value></data>
   <data name="Occasion_UntilPhrase" xml:space="preserve"><value>do {0}</value></data>
   <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>zbývá</value></data>
   <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>zbývají</value></data>
@@ -78,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>dny</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>dní</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>Žádný další milník</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>Žádný milník</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Další · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Bez kategorie</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} událost</value></data>
@@ -145,13 +149,13 @@
   <data name="Calendar_Title" xml:space="preserve"><value>Kalendář</value></data>
   <data name="Calendar_ComingUp" xml:space="preserve"><value>Blíží se</value></data>
   <data name="Calendar_ComingUpEmpty" xml:space="preserve"><value>Zatím není co odpočítávat. Přidejte událost a její milníky se zobrazí zde.</value></data>
-  <data name="Calendar_DotsLegend" xml:space="preserve"><value>Plné tečky jsou výchozí data · vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_DotsLegend" xml:space="preserve"><value>Plné tečky jsou data událostí · vybledlé tečky jsou milníky.</value></data>
   <data name="Calendar_PreviousMonth" xml:space="preserve"><value>Předchozí měsíc</value></data>
   <data name="Calendar_NextMonth" xml:space="preserve"><value>Další měsíc</value></data>
-  <data name="Calendar_DotsLegendDesktop" xml:space="preserve"><value>Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_DotsLegendDesktop" xml:space="preserve"><value>Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
   <data name="Calendar_ComingUpEmptyDesktop" xml:space="preserve"><value>Zatím se nic neblíží. Přidejte milníky k některé události.</value></data>
   <data name="Calendar_ThisMonth" xml:space="preserve"><value>Tento měsíc</value></data>
-  <data name="Calendar_SubtitleDesktop" xml:space="preserve"><value>Výchozí data a milníky v průběhu měsíce</value></data>
+  <data name="Calendar_SubtitleDesktop" xml:space="preserve"><value>Data událostí a milníky v průběhu měsíce</value></data>
   <data name="About_Title" xml:space="preserve"><value>O aplikaci</value></data>
   <data name="About_Description" xml:space="preserve"><value>Open-source aplikace pro sledování času a událostí, kolik dní uběhlo / kolik dní zbývá. Žádné reklamy, žádné placené funkce, žádný účet.</value></data>
   <data name="About_Licence" xml:space="preserve"><value>Licence</value></data>
@@ -283,10 +287,10 @@
   <data name="About_AcknowledgementsBody" xml:space="preserve"><value>Figtree a IBM Plex Mono se používají v souladu s licencí SIL Open Font License 1.1.
 
 Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, CommunityToolkit.Maui a Plugin.LocalNotification.</value></data>
-  <data name="Calendar_NothingMarked" xml:space="preserve"><value>V tomto měsíci není žádné výchozí datum ani milník.</value></data>
-  <data name="Calendar_MonthSummary_One" xml:space="preserve"><value>{0} datum označeno. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
-  <data name="Calendar_MonthSummary_Few" xml:space="preserve"><value>{0} data označena. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
-  <data name="Calendar_MonthSummary_Many" xml:space="preserve"><value>{0} dat označeno. Plné tečky jsou výchozí data, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_NothingMarked" xml:space="preserve"><value>V tomto měsíci není žádné datum události ani milník.</value></data>
+  <data name="Calendar_MonthSummary_One" xml:space="preserve"><value>{0} datum označeno. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_MonthSummary_Few" xml:space="preserve"><value>{0} data označena. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
+  <data name="Calendar_MonthSummary_Many" xml:space="preserve"><value>{0} dat označeno. Plné tečky jsou data událostí, vybledlé tečky jsou milníky.</value></data>
   <data name="Home_Subtitle" xml:space="preserve"><value>{0} · {1}</value></data>
   <data name="Home_OccasionCount_One" xml:space="preserve"><value>{0} událost</value></data>
   <data name="Home_OccasionCount_Few" xml:space="preserve"><value>{0} události</value></data>
@@ -336,19 +340,19 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Form_CreateOccasion" xml:space="preserve"><value>Vytvořit událost</value></data>
   <data name="Form_SaveChanges" xml:space="preserve"><value>Uložit změny</value></data>
   <data name="Form_TitleRequired" xml:space="preserve"><value>Zadejte název.</value></data>
-  <data name="Form_PreviewUntilStarts_One" xml:space="preserve"><value>do zahájení počítání {0}</value></data>
-  <data name="Form_PreviewUntilStarts_Few" xml:space="preserve"><value>do zahájení počítání {0}</value></data>
-  <data name="Form_PreviewUntilStarts_Many" xml:space="preserve"><value>do zahájení počítání {0}</value></data>
+  <data name="Form_PreviewUntilStarts_One" xml:space="preserve"><value>den do zahájení počítání {0}</value></data>
+  <data name="Form_PreviewUntilStarts_Few" xml:space="preserve"><value>dny do zahájení počítání {0}</value></data>
+  <data name="Form_PreviewUntilStarts_Many" xml:space="preserve"><value>dní do zahájení počítání {0}</value></data>
   <data name="Form_PreviewStartsToday" xml:space="preserve"><value>počítání začíná dnes, {0}</value></data>
-  <data name="Form_PreviewSinceStarts_One" xml:space="preserve"><value>od {0}, odtud se počítá</value></data>
-  <data name="Form_PreviewSinceStarts_Few" xml:space="preserve"><value>od {0}, odtud se počítá</value></data>
-  <data name="Form_PreviewSinceStarts_Many" xml:space="preserve"><value>od {0}, odtud se počítá</value></data>
-  <data name="Form_PreviewUntil_One" xml:space="preserve"><value>do {0}</value></data>
-  <data name="Form_PreviewUntil_Few" xml:space="preserve"><value>do {0}</value></data>
-  <data name="Form_PreviewUntil_Many" xml:space="preserve"><value>do {0}</value></data>
-  <data name="Form_PreviewSince_One" xml:space="preserve"><value>od {0}</value></data>
-  <data name="Form_PreviewSince_Few" xml:space="preserve"><value>od {0}</value></data>
-  <data name="Form_PreviewSince_Many" xml:space="preserve"><value>od {0}</value></data>
+  <data name="Form_PreviewSinceStarts_One" xml:space="preserve"><value>den od {0}, odtud se počítá</value></data>
+  <data name="Form_PreviewSinceStarts_Few" xml:space="preserve"><value>dny od {0}, odtud se počítá</value></data>
+  <data name="Form_PreviewSinceStarts_Many" xml:space="preserve"><value>dní od {0}, odtud se počítá</value></data>
+  <data name="Form_PreviewUntil_One" xml:space="preserve"><value>den do {0}</value></data>
+  <data name="Form_PreviewUntil_Few" xml:space="preserve"><value>dny do {0}</value></data>
+  <data name="Form_PreviewUntil_Many" xml:space="preserve"><value>dní do {0}</value></data>
+  <data name="Form_PreviewSince_One" xml:space="preserve"><value>den od {0}</value></data>
+  <data name="Form_PreviewSince_Few" xml:space="preserve"><value>dny od {0}</value></data>
+  <data name="Form_PreviewSince_Many" xml:space="preserve"><value>dní od {0}</value></data>
   <data name="Form_OccasionCreatedTitle" xml:space="preserve"><value>Událost vytvořena</value></data>
   <data name="Form_ChangesSavedTitle" xml:space="preserve"><value>Změny uloženy</value></data>
   <data name="Form_SavedSince" xml:space="preserve"><value>{0} · počítá se od {1}</value></data>
@@ -407,6 +411,9 @@ Vytvořeno pomocí .NET MAUI, EF Core se SQLite, CommunityToolkit.Mvvm, Communit
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>Vymažou se jen data v tomto zařízení a synchronizace se na něm vypne: všechny události, milníky a kategorie z něj zmizí. Cloud a vaše ostatní zařízení si všechno ponechají a po novém připojení se data vrátí. Nastavení zůstanou zachována.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Změny v tomto zařízení, které se ještě nesynchronizovaly, budou ztraceny.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Události se nepodařilo smazat</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Nastavení se nepodařilo uložit</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Obnovená nastavení se nepodařilo použít</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Projeví se po restartu Markd.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Přidat tuto zálohu?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>Záloha se přidá k tomu, co už vaše zařízení mají. Nic se nesmaže a události, které tu už jsou, si ponechají svou současnou podobu.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Přidat</value></data>

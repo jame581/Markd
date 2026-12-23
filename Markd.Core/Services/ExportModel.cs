@@ -13,6 +13,7 @@ namespace Markd.Core.Services
         public string SchemaVersion { get; set; } = CurrentSchemaVersion;
         public string AppVersion { get; set; } = "0.0.0";
         public DateTime ExportedAt { get; set; }
+        /// <summary>Written by 1.0 and 1.1 (the computer's name) and never read. No longer written: kept so those files parse.</summary>
         public string? DeviceId { get; set; }
 
         /// <summary>Identifies one lineage of the cloud file.</summary>

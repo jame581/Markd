@@ -17,7 +17,6 @@ public partial class SettingsPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        SystemBars.Apply(withNavigationBar: true);
         SnackbarFeedbackService.Anchor = NavBar;
         _viewModel.Sync.Attach();
         await _viewModel.LoadAsync();

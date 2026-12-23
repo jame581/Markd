@@ -39,6 +39,11 @@ public sealed class DeskToggle : HoverSurface
 
     public bool IsToggled { get => (bool)GetValue(IsToggledProperty); set => SetValue(IsToggledProperty, value); }
 
+    public override HoverSurfaceRole Role => HoverSurfaceRole.Toggle;
+
+    /// <summary>It flips itself when clicked, with or without a command.</summary>
+    public override bool IsInteractive => true;
+
     protected override void OnClicked()
     {
         IsToggled = !IsToggled;

@@ -1,6 +1,8 @@
+using CommunityToolkit.Mvvm.Messaging;
 using Markd.Core.Services;
 using Markd.Services;
 using Markd.Services.Sync;
+using Markd.ViewModels;
 
 namespace Markd
 {
@@ -11,6 +13,7 @@ namespace Markd
         private readonly Queue<MilestoneMoment> _moments = new();
         private bool _showingMoment;
         private bool _syncStarted;
+        private bool _hadWindow;
 
         public App(IServiceProvider services, NotificationService notificationService)
         {
@@ -28,7 +31,12 @@ namespace Markd
             // Apply the saved theme before the first page renders. SQLite access is synchronous under the hood.
             var settings = _services.GetRequiredService<IAppSettingsService>().GetAsync().GetAwaiter().GetResult();
             ThemeService.Apply(settings.Theme);
-            LanguageService.Apply(settings.Language);
+            var hadWindow = _hadWindow;
+            _hadWindow = true;
+            // A new window over a running app, for example when Android recreates the activity after the device
+            // language changed ("system" then resolves to the new one): the view models that already exist re-render.
+            if (LanguageService.Apply(settings.Language) && hadWindow)
+                Dispatcher.Dispatch(() => WeakReferenceMessenger.Default.Send(new LanguageChangedMessage()));
 
 #if WINDOWS
             var window = Desktop.DesktopWindow.Create(_services);

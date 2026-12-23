@@ -4,9 +4,9 @@
 	<Import Project="..\Markd.Secrets.props" Condition="Exists('..\Markd.Secrets.props')" />
 
 	<PropertyGroup>
-		<TargetFrameworks>net10.0-android</TargetFrameworks>
-		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net10.0-ios;net10.0-maccatalyst</TargetFrameworks>
-		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net10.0-windows10.0.19041.0</TargetFrameworks>
+		<TargetFrameworks>net11.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('linux'))">$(TargetFrameworks);net11.0-ios;net11.0-maccatalyst</TargetFrameworks>
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
 
 		<!-- Note for MacCatalyst:
 		The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
@@ -31,13 +31,17 @@
 		<ApplicationId>com.janmesarc.markd</ApplicationId>
 
 		<!-- Versions: a release tag must be v + ApplicationDisplayVersion. CI sets ApplicationVersion to the run number. -->
-		<ApplicationDisplayVersion>1.1.0</ApplicationDisplayVersion>
+		<ApplicationDisplayVersion>1.2.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 
 		<!-- Unpackaged by default, which is what the GitHub release zip ships. The Store needs a
 		     packaged build, so the microsoft-store release job overrides this to MSIX. Milestone toasts
 		     need package identity, so test them locally with -p:WindowsPackageType=MSIX. -->
 		<WindowsPackageType>None</WindowsPackageType>
+
+		<!-- MAUI 11 moved Windows to the CollectionView2 handler, which leaves the desktop Home list's rows and group
+		     headers unbound (blank cards). Keep the previous handler until that is fixed upstream. -->
+		<UseWindowsCollectionView2Handler>false</UseWindowsCollectionView2Handler>
 
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
@@ -84,19 +88,18 @@
 
 	<ItemGroup>
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-		<PackageReference Include="CommunityToolkit.Maui" Version="15.0.1" />
-		<!-- Pinned to 10.0.100: Resizetizer 10.0.101 fails on SVGs with <text> (splash.svg), dotnet/maui#38507. -->
-		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.100" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.12" />
-		<PackageReference Include="Plugin.LocalNotification" Version="14.1.2" />
+		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="Plugin.LocalNotification" Version="14.2.0" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
-		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.13" />
-		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.13" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
+		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.ios" Version="2.1.14" />
 	</ItemGroup>
 
 	<!-- DPAPI for the sync passphrase file (Platforms/Windows/DpapiSyncSecretStore.cs). -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.12" />
+	  <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
 	</ItemGroup>
 
 	<!-- Google sign-in on Android (AuthorizationClient, Platforms/Android/GoogleAndroidAuthService.cs). -->
@@ -104,20 +107,27 @@
 	  <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="122.0.0" />
 	  <!-- It lifts Fragment, Lifecycle and Collection past the versions MAUI's own -ktx packages pin, which puts the same
 	       classes in two jars (D8 "defined multiple times"). These keep the -ktx packages in step with what it resolves. -->
-	  <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.0" />
+	  <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.1" />
 	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData" Version="2.11.0.1" />
 	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.LiveData.Core.Ktx" Version="2.11.0.1" />
 	  <PackageReference Include="Xamarin.AndroidX.Lifecycle.Process" Version="2.11.0.1" />
-	  <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.6.0.1" />
+	  <PackageReference Include="Xamarin.AndroidX.Collection.Ktx" Version="1.7.0" />
 	</ItemGroup>
+
+	<!-- R8 shrinks the Java code of release builds (Play flags apps without it). Obfuscation stays at the .NET 10 default
+	     (disabled), so Java names called from C# or by reflection survive. R8 failures only show at runtime: after changing
+	     this or an Android package, test sign-in, sync and notifications on a release build. -->
+	<PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and '$(Configuration)' == 'Release'">
+	  <AndroidLinkTool>r8</AndroidLinkTool>
+	</PropertyGroup>
 
 	<!-- Microsoft sign-in for OneDrive (Services/Sync/MsalAuthService.cs) on Android and Windows. The cache helper
 	     (DPAPI token cache file) is only used on Windows: MSAL keeps its own cache on Android. -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="Microsoft.Identity.Client" Version="4.92.0" />
+	  <PackageReference Include="Microsoft.Identity.Client" Version="4.93.0" />
 	</ItemGroup>
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.92.0" />
+	  <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
 	</ItemGroup>
 
 	<ItemGroup>
@@ -148,9 +158,9 @@
 	<Target Name="GenerateCloudConfig" BeforeTargets="XamlPreCompile;CoreCompile;BeforeCompile">
 		<PropertyGroup>
 			<_CloudConfigFile>$(IntermediateOutputPath)CloudConfig.g.cs</_CloudConfigFile>
-			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleId>
-			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgGoogleSecret>
-			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('&quot;', '\&quot;'))</_CfgMicrosoftId>
+			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleId>
+			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleSecret>
+			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgMicrosoftId>
 		</PropertyGroup>
 		<ItemGroup>
 			<_CloudConfigLine Include="// &lt;auto-generated /&gt;" />

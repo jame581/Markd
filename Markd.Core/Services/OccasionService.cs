@@ -6,13 +6,17 @@ using Microsoft.EntityFrameworkCore;
 namespace Markd.Core.Services
 {
     /// <param name="zone">The device's time zone, which fixes the calendar day of a chosen anchor. Defaults to local.</param>
-    public class OccasionService(MarkdDbContext db, TimeZoneInfo? zone = null) : IOccasionService
+    /// <param name="contextGate">Shared with the sync refresh in the app. Defaults to a gate of its own.</param>
+    public class OccasionService(MarkdDbContext db, TimeZoneInfo? zone = null, UiContextGate? contextGate = null) : IOccasionService
     {
+        private readonly UiContextGate gate = contextGate ?? new();
+
         // Read each time, not kept: the app holds this service for its lifetime and the device may change zone.
         private TimeZoneInfo Zone => zone ?? TimeZoneInfo.Local;
 
         public async Task<Occasion> CreateAsync(Occasion occasion)
         {
+            using var entered = await gate.EnterAsync();
             occasion.CreatedAt = DateTime.UtcNow;
             occasion.AnchorDay = OccasionDates.ToLocalDay(occasion.AnchorDate, Zone);
 
@@ -23,6 +27,7 @@ namespace Markd.Core.Services
 
         public async Task<Occasion> RestoreAsync(Occasion snapshot)
         {
+            using var entered = await gate.EnterAsync();
             // Already live again (undo pressed twice, or a sync brought it back): nothing to restore, never a copy.
             var live = await db.Occasions.FirstOrDefaultAsync(o => o.SyncId == snapshot.SyncId);
             if (live is not null)
@@ -61,22 +66,25 @@ namespace Markd.Core.Services
         private async Task<Occasion> ReviveAsync(Occasion tombstone)
         {
             var deletedAt = tombstone.DeletedAt;
-            if (tombstone.IsPinned)
+            await SaveAtomicallyAsync(async () =>
             {
-                // Saved on its own first: within one SaveChanges the update order is not guaranteed, and the unique
-                // pin index would reject the revived pin landing before the old one is cleared.
-                await UnpinAllAsync(tombstone.Id);
+                if (tombstone.IsPinned)
+                {
+                    // Saved on its own first: within one SaveChanges the update order is not guaranteed, and the
+                    // unique pin index would reject the revived pin landing before the old one is cleared.
+                    await UnpinAllAsync(tombstone.Id);
+                    await db.SaveChangesAsync();
+                }
+
+                tombstone.DeletedAt = null;
+                tombstone.CategoryId = tombstone.CategoryId is { } categoryId && await db.Categories.AnyAsync(c => c.Id == categoryId)
+                    ? categoryId
+                    : null;
+                foreach (var milestone in tombstone.Milestones.Where(m => m.DeletedAt == deletedAt))
+                    milestone.DeletedAt = null;
+
                 await db.SaveChangesAsync();
-            }
-
-            tombstone.DeletedAt = null;
-            tombstone.CategoryId = tombstone.CategoryId is { } categoryId && await db.Categories.AnyAsync(c => c.Id == categoryId)
-                ? categoryId
-                : null;
-            foreach (var milestone in tombstone.Milestones.Where(m => m.DeletedAt == deletedAt))
-                milestone.DeletedAt = null;
-
-            await db.SaveChangesAsync();
+            });
 
             // The unfiltered load also attached milestones deleted before the occasion; they stay tombstoned.
             Forget(tombstone, tombstone.Milestones.Where(m => m.DeletedAt != null).ToList());
@@ -85,6 +93,7 @@ namespace Markd.Core.Services
 
         public async Task DeleteAsync(int id)
         {
+            using var entered = await gate.EnterAsync();
             var occasion = await db.Occasions.Include(o => o.Milestones).FirstOrDefaultAsync(o => o.Id == id);
             if (occasion == null)
                 return;
@@ -97,6 +106,7 @@ namespace Markd.Core.Services
 
         public async Task PurgeOccasionsAsync()
         {
+            using var entered = await gate.EnterAsync();
             // One transaction: a failure part way must not leave events without their milestones.
             await using (var transaction = await db.Database.BeginTransactionAsync())
             {
@@ -111,6 +121,7 @@ namespace Markd.Core.Services
 
         public async Task PurgeAllAsync()
         {
+            using var entered = await gate.EnterAsync();
             // One transaction: a failure part way must not leave events without their milestones or categories.
             await using (var transaction = await db.Database.BeginTransactionAsync())
             {
@@ -163,6 +174,7 @@ namespace Markd.Core.Services
 
         public async Task<List<Occasion>> GetAllAsync()
         {
+            using var entered = await gate.EnterAsync();
             return await db.Occasions
                 .Include(o => o.Category)
                 .Include(o => o.Milestones)
@@ -172,6 +184,7 @@ namespace Markd.Core.Services
 
         public async Task<Occasion?> GetByIdAsync(int id)
         {
+            using var entered = await gate.EnterAsync();
             return await db.Occasions
                 .Include(o => o.Category)
                 .Include(o => o.Milestones)
@@ -182,6 +195,7 @@ namespace Markd.Core.Services
 
         public async Task<List<(Occasion, Milestone)>> GetPendingMilestonesAsync()
         {
+            using var entered = await gate.EnterAsync();
             var occasions = await db.Occasions
                 .Include(o => o.Milestones)
                 .ToListAsync();
@@ -204,6 +218,7 @@ namespace Markd.Core.Services
 
         public async Task<IReadOnlyList<CalendarMark>> GetCalendarMarksAsync(int year, int month)
         {
+            using var entered = await gate.EnterAsync();
             var monthStartLocal = DateTime.SpecifyKind(new DateTime(year, month, 1), DateTimeKind.Local);
             var monthEndLocal = monthStartLocal.AddMonths(1);
             var monthStartUtc = monthStartLocal.ToUniversalTime();
@@ -275,6 +290,7 @@ namespace Markd.Core.Services
 
         public async Task<Occasion> UpdateAsync(Occasion occasion)
         {
+            using var entered = await gate.EnterAsync();
             var existing = await db.Occasions
                 .FirstOrDefaultAsync(o => o.Id == occasion.Id);
 
@@ -317,6 +333,7 @@ namespace Markd.Core.Services
 
         public async Task SetPinnedAsync(int id)
         {
+            using var entered = await gate.EnterAsync();
             // Look it up first: unpinning the others for a missing (or just deleted) occasion would leave those
             // changes tracked for the next unrelated save.
             var occasion = await db.Occasions.FirstOrDefaultAsync(o => o.Id == id);
@@ -332,7 +349,7 @@ namespace Markd.Core.Services
         /// old pin is saved on its own first, with this one's pin held back: within one SaveChanges EF does not order
         /// updates by the filtered unique pin index, so the new pin could land before the old one is cleared.
         /// </summary>
-        private async Task SaveAsync(Occasion occasion)
+        private Task SaveAsync(Occasion occasion) => SaveAtomicallyAsync(async () =>
         {
             if (occasion.IsPinned)
             {
@@ -348,10 +365,31 @@ namespace Markd.Core.Services
             }
 
             await db.SaveChangesAsync();
+        });
+
+        /// <summary>
+        /// Runs one or more saves as one: a failure rolls them all back and forgets everything tracked, since the
+        /// tracker would otherwise hold a half-applied change (an old pin cleared, a revive) for the next unrelated
+        /// save to write. Callers read again by id, so a detached entity they still hold does no harm.
+        /// </summary>
+        private async Task SaveAtomicallyAsync(Func<Task> saves)
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync();
+            try
+            {
+                await saves();
+                await transaction.CommitAsync();
+            }
+            catch
+            {
+                db.ChangeTracker.Clear();
+                throw;
+            }
         }
 
         public async Task<Milestone> AddMilestoneAsync(int occasionId, int thresholdDays, string label)
         {
+            using var entered = await gate.EnterAsync();
             if (!await db.Occasions.AnyAsync(o => o.Id == occasionId))
                 throw new InvalidOperationException(string.Format(LocalizationManager.Instance.Culture, Strings.Occasion_NotFoundById, occasionId));
 
@@ -369,6 +407,7 @@ namespace Markd.Core.Services
 
         public async Task RemoveMilestoneAsync(int milestoneId)
         {
+            using var entered = await gate.EnterAsync();
             var milestone = await db.Milestones.Include(m => m.Occasion).FirstOrDefaultAsync(m => m.Id == milestoneId);
             if (milestone == null)
                 return;
@@ -393,6 +432,7 @@ namespace Markd.Core.Services
 
         public async Task MarkMilestoneNotifiedAsync(int milestoneId)
         {
+            using var entered = await gate.EnterAsync();
             var milestone = await db.Milestones.FirstOrDefaultAsync(m => m.Id == milestoneId);
             if (milestone is null) return;
             milestone.Notified = true;

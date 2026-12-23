@@ -54,6 +54,7 @@
   <data name="Abbr_Second" xml:space="preserve"><value>s</value></data>
   <data name="Format_ShortDate" xml:space="preserve"><value>d MMM yyyy</value></data>
   <data name="Format_LongDate" xml:space="preserve"><value>dddd, d MMMM yyyy</value></data>
+  <data name="Format_AnchorLongDate" xml:space="preserve"><value>dddd, d MMMM yyyy</value></data>
   <data name="Occasion_Today" xml:space="preserve"><value>Today</value></data>
   <data name="Occasion_DaysAway_One" xml:space="preserve"><value>{0} day away</value></data>
   <data name="Occasion_DaysAway_Few" xml:space="preserve"><value>{0} days away</value></data>
@@ -67,6 +68,8 @@
   <data name="Occasion_Since" xml:space="preserve"><value>Since</value></data>
   <data name="Occasion_Until" xml:space="preserve"><value>Until</value></data>
   <data name="Occasion_SincePhrase" xml:space="preserve"><value>since {0}</value></data>
+  <data name="Occasion_Starts" xml:space="preserve"><value>Starts</value></data>
+  <data name="Occasion_StartsPhrase" xml:space="preserve"><value>starts {0}</value></data>
   <data name="Occasion_UntilPhrase" xml:space="preserve"><value>until {0}</value></data>
   <data name="Occasion_UnitToGo_One" xml:space="preserve"><value>to go</value></data>
   <data name="Occasion_UnitToGo_Few" xml:space="preserve"><value>to go</value></data>
@@ -78,6 +81,7 @@
   <data name="Occasion_UnitDays_Few" xml:space="preserve"><value>days</value></data>
   <data name="Occasion_UnitDays_Many" xml:space="preserve"><value>days</value></data>
   <data name="Occasion_NoMilestoneAhead" xml:space="preserve"><value>No milestone ahead</value></data>
+  <data name="Occasion_NoMilestone" xml:space="preserve"><value>No milestone</value></data>
   <data name="Occasion_NextMilestone" xml:space="preserve"><value>Next · {0}</value></data>
   <data name="Occasion_Uncategorised" xml:space="preserve"><value>Uncategorised</value></data>
   <data name="Occasion_Count_One" xml:space="preserve"><value>{0} occasion</value></data>
@@ -311,7 +315,7 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Detail_MilestoneCount_Few" xml:space="preserve"><value>{0} tracked</value></data>
   <data name="Detail_MilestoneCount_Many" xml:space="preserve"><value>{0} tracked</value></data>
   <data name="Detail_DeleteConfirmTitle" xml:space="preserve"><value>Delete “{0}”?</value></data>
-  <data name="Detail_DeleteConfirmMessage_One" xml:space="preserve"><value>Its counter, notes and {0} milestone is deleted with it. This cannot be undone.</value></data>
+  <data name="Detail_DeleteConfirmMessage_One" xml:space="preserve"><value>Its counter, notes and {0} milestone are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_DeleteConfirmMessage_Few" xml:space="preserve"><value>Its counter, notes and {0} milestones are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_DeleteConfirmMessage_Many" xml:space="preserve"><value>Its counter, notes and {0} milestones are deleted with it. This cannot be undone.</value></data>
   <data name="Detail_OccasionDeletedUndo" xml:space="preserve"><value>“{0}” deleted</value></data>
@@ -407,6 +411,9 @@ Built with .NET MAUI, EF Core with SQLite, CommunityToolkit.Mvvm, CommunityToolk
   <data name="Settings_EraseConfirmMessageSynced" xml:space="preserve"><value>This clears this device only and turns sync off here: every occasion, milestone and category is removed from this device. The cloud and your other devices keep everything, and connecting again brings it back. Settings stay.</value></data>
   <data name="Settings_EraseUnsyncedWarning" xml:space="preserve"><value>Changes on this device that have not synced yet will be lost.</value></data>
   <data name="Settings_EraseFailed" xml:space="preserve"><value>Couldn't erase the occasions</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Couldn't save the setting</value></data>
+  <data name="Settings_ApplyRestoredFailed" xml:space="preserve"><value>Couldn't apply the restored settings</value></data>
+  <data name="Settings_ApplyRestoredFailedDetail" xml:space="preserve"><value>Restart Markd to apply them.</value></data>
   <data name="Import_ConfirmTitleSynced" xml:space="preserve"><value>Add this backup?</value></data>
   <data name="Import_ConfirmMessageSynced" xml:space="preserve"><value>This adds the backup to what your devices already have. Nothing is deleted, and occasions that are already here keep their current version.</value></data>
   <data name="Import_Add" xml:space="preserve"><value>Add</value></data>
