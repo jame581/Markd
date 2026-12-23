@@ -1,0 +1,108 @@
+{
+  "lang": "zh-Hans",
+  "languageName": "简体中文",
+  "languageSwitcherLabel": "语言",
+  "meta": {
+    "title": "Markd：数着重要的日子",
+    "description": "Markd 帮你数着重要的日子过去了多少天、还有多少天，还能设置里程碑。Windows 和 Android 免费使用，没有广告，无需 Markd 账号。"
+  },
+  "nav": {
+    "label": "页面导航",
+    "features": "功能",
+    "privacy": "隐私",
+    "download": "下载"
+  },
+  "hero": {
+    "eyebrow": "适用于 Windows 和 Android 的日子计数应用",
+    "title": "数着重要的日子。",
+    "text": "记下一个日期，Markd 就会帮你数着已经过去多少天，或者还有多少天：某个第一天、一段坚持、一个生日、一次旅行。途中的里程碑会告诉你，什么时候该庆祝一下。",
+    "small": "免费 · 没有广告 · 无需 Markd 账号",
+    "desktopAlt": "Windows 版 Markd：主页按分类显示日子，置顶的日子正在计数",
+    "phoneAlt": "Android 版 Markd：主页上置顶的日子正在计数"
+  },
+  "badges": {
+    "googlePlay": {
+      "src": "assets/badges/google-play-en.png",
+      "alt": "前往 Google Play 下载"
+    },
+    "microsoftStore": {
+      "src": "assets/badges/microsoft-store-en.svg",
+      "srcDark": "assets/badges/microsoft-store-en-light.svg",
+      "alt": "从 Microsoft Store 下载"
+    }
+  },
+  "images": {
+    "homeDesktopLight": "assets/screenshots/desktop-home-light.png",
+    "homeDesktopDark": "assets/screenshots/desktop-home-dark.png",
+    "homePhoneLight": "assets/screenshots/phone-home-light.png",
+    "homePhoneDark": "assets/screenshots/phone-home-dark.png",
+    "milestoneDesktopLight": "assets/screenshots/desktop-milestone-light.png",
+    "milestoneDesktopDark": "assets/screenshots/desktop-milestone-dark.png",
+    "calendarPhoneLight": "assets/screenshots/phone-calendar-light.png",
+    "calendarPhoneDark": "assets/screenshots/phone-calendar-dark.png",
+    "categoriesPhoneLight": "assets/screenshots/phone-categories-light.png",
+    "categoriesPhoneDark": "assets/screenshots/phone-categories-dark.png"
+  },
+  "features": {
+    "title": "计数应用该有的都有，不该有的都没有。",
+    "text": "Markd 把你在意的日期安静地收在一处，替你数着。",
+    "since": {
+      "title": "正数，也能倒数",
+      "text": "从某个第一天开始往上数，或者倒数到一次旅行。每个日子的天数一目了然，下方还有准确的年、月、日，最重要的那个可以一直置顶在主页。",
+      "imageAlt": "Android 版主页，有正数和倒数的日子"
+    },
+    "milestones": {
+      "title": "值得停下来庆祝的里程碑",
+      "text": "100 天、一年、1000 天。Markd 会记住前面的里程碑，显示离下一个还有多远，并在到达的那一刻为你庆祝。",
+      "imageAlt": "Windows 版的里程碑画面：730 天，搬进公寓两周年"
+    },
+    "calendar": {
+      "title": "一眼看完整个月",
+      "text": "日历会显示当月所有的日子和里程碑，生日和纪念日再也不会来得措手不及。",
+      "imageAlt": "Android 版日历，标出了各个日子",
+      "secondImageAlt": "Android 版分类，每个分类都有自己的颜色"
+    },
+    "reminders": {
+      "title": "准时的提醒",
+      "text": "里程碑到来时，Android 和 Windows 都会通知你。"
+    },
+    "backups": {
+      "title": "可以上锁的备份",
+      "text": "把所有内容导出为一个文件，需要时还可以用密码保护，并在任何设备上恢复。"
+    },
+    "languages": {
+      "title": "你的语言，浅色或深色",
+      "text": "支持 English、Čeština、Deutsch、Français 和简体中文，浅色和深色主题可跟随设备。中文翻译刚刚推出，欢迎在 GitHub 上指正。"
+    }
+  },
+  "privacy": {
+    "title": "隐私是默认设置",
+    "text": "你记录的日期可能很私密。Markd 把它们保存在你的设备上，未经你的选择，任何与你有关的信息都不会离开设备。",
+    "policyLink": "阅读隐私政策（英文）",
+    "noAccount": {
+      "strong": "无需 Markd 账号。",
+      "text": "不用注册。"
+    },
+    "noAds": {
+      "strong": "没有广告，没有分析。",
+      "text": "Markd 不会跟踪你的使用情况。"
+    },
+    "onDevice": {
+      "strong": "保存在你的设备上。",
+      "text": "你的日子只存储在你使用的手机或电脑上。"
+    },
+    "sync": {
+      "badge": "1.1 版新增",
+      "strong": "可选的加密同步。",
+      "text": "通过你自己的 OneDrive 或 Google Drive，让手机和电脑保持一致。数据离开设备之前，会先用你自己的口令加密。默认关闭，由你决定是否开启。"
+    }
+  },
+  "cta": {
+    "title": "开始计数吧。",
+    "text": "Windows 和 Android 免费使用。"
+  },
+  "footer": {
+    "privacy": "隐私政策（英文）",
+    "source": "GitHub 上的源代码"
+  }
+}
