@@ -15,8 +15,7 @@
             <CollectionView x:Name="ListPane" ItemsSource="{Binding OccasionGroups}" IsGrouped="True" SelectionMode="None"
                             Margin="26,0,14,0">
                 <CollectionView.ItemsLayout>
-                    <!-- WinUI applies the spacing on both sides of a row, so 4 gives the 8px gap of the design. -->
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="4" />
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
                 </CollectionView.ItemsLayout>
                 <CollectionView.Header>
                     <BoxView HeightRequest="6" Color="Transparent" />

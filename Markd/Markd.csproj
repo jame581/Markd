@@ -39,10 +39,6 @@
 		     need package identity, so test them locally with -p:WindowsPackageType=MSIX. -->
 		<WindowsPackageType>None</WindowsPackageType>
 
-		<!-- MAUI 11 moved Windows to the CollectionView2 handler, which leaves the desktop Home list's rows and group
-		     headers unbound (blank cards). Keep the previous handler until that is fixed upstream. -->
-		<UseWindowsCollectionView2Handler>false</UseWindowsCollectionView2Handler>
-
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
 		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">29.0</SupportedOSPlatformVersion>
