@@ -90,7 +90,7 @@
 		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 		<PackageReference Include="CommunityToolkit.Maui" Version="17.0.0" />
 		<PackageReference Include="Microsoft.Maui.Controls" Version="11.0.10" />
-		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="11.0.1" />
 		<PackageReference Include="Plugin.LocalNotification" Version="14.2.0" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
 		<PackageReference Include="SQLitePCLRaw.lib.e_sqlite3.android" Version="2.1.14" />
@@ -99,12 +99,12 @@
 
 	<!-- DPAPI for the sync passphrase file (Platforms/Windows/DpapiSyncSecretStore.cs). -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.0" />
+	  <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
 	</ItemGroup>
 
 	<!-- Google sign-in on Android (AuthorizationClient, Platforms/Android/GoogleAndroidAuthService.cs). -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
-	  <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="122.0.0" />
+	  <PackageReference Include="Xamarin.GooglePlayServices.Auth" Version="122.0.0.1" />
 	  <!-- It lifts Fragment, Lifecycle and Collection past the versions MAUI's own -ktx packages pin, which puts the same
 	       classes in two jars (D8 "defined multiple times"). These keep the -ktx packages in step with what it resolves. -->
 	  <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.1" />
@@ -124,10 +124,10 @@
 	<!-- Microsoft sign-in for OneDrive (Services/Sync/MsalAuthService.cs) on Android and Windows. The cache helper
 	     (DPAPI token cache file) is only used on Windows: MSAL keeps its own cache on Android. -->
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="Microsoft.Identity.Client" Version="4.93.0" />
+	  <PackageReference Include="Microsoft.Identity.Client" Version="4.94.0" />
 	</ItemGroup>
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">
-	  <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.93.0" />
+	  <PackageReference Include="Microsoft.Identity.Client.Extensions.Msal" Version="4.94.0" />
 	</ItemGroup>
 
 	<ItemGroup>
