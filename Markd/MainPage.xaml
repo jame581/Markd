@@ -22,7 +22,10 @@
         </m:MediumTopAppBar>
 
         <!-- Populated -->
+        <!-- KeepScrollOffset: the default mode scrolls to the first item when the list reloads (Android, MAUI 11.0.20),
+             which hides the pinned card in the header. -->
         <CollectionView Grid.Row="1"
+                        ItemsUpdatingScrollMode="KeepScrollOffset"
                         ItemsSource="{Binding UnpinnedGroups}"
                         IsGrouped="True"
                         SelectionMode="None"
