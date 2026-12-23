@@ -16,9 +16,13 @@
                 </Grid>
                 <VerticalStackLayout Spacing="10" IsVisible="{Binding Encrypt}">
                     <Label Text="{loc:Tr Export_Password}" FontSize="12.5" Style="{StaticResource SecondaryText}" />
-                    <Entry x:Name="PasswordEntry" Text="{Binding Password}" IsPassword="True" FontSize="14" />
+                    <Border Style="{StaticResource DeskInput}">
+                        <Entry x:Name="PasswordEntry" Text="{Binding Password}" IsPassword="True" FontSize="14" />
+                    </Border>
                     <Label Text="{loc:Tr Export_ConfirmPassword}" FontSize="12.5" Style="{StaticResource SecondaryText}" />
-                    <Entry Text="{Binding ConfirmPassword}" IsPassword="True" FontSize="14" />
+                    <Border Style="{StaticResource DeskInput}">
+                        <Entry Text="{Binding ConfirmPassword}" IsPassword="True" FontSize="14" />
+                    </Border>
                     <Label Text="{loc:Tr Export_PasswordWarning}" FontSize="12.5" LineHeight="1.4" Style="{StaticResource SecondaryText}" />
                 </VerticalStackLayout>
                 <Label Text="{Binding ErrorMessage}" Style="{StaticResource DangerText}" FontSize="12.5"
