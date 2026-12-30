@@ -28,7 +28,7 @@
   <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zeigt eine Meldung an, sobald ein Meilenstein erreicht ist</value></data>
   <data name="Settings_TimeOfDay" xml:space="preserve"><value>Uhrzeit</value></data>
   <data name="Settings_YourData" xml:space="preserve"><value>Ihre Daten</value></data>
-  <data name="Settings_ExportSub" xml:space="preserve"><value>In einem Ordner, in Google Drive oder OneDrive speichern oder teilen.</value></data>
+  <data name="Settings_ExportSub" xml:space="preserve"><value>In einem Ordner, in Google Drive, OneDrive oder Dropbox speichern oder teilen.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Ersetzt alles auf diesem Smartphone</value></data>
   <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Ergänzt, was Ihre Geräte bereits haben</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Alle Anlässe löschen</value></data>

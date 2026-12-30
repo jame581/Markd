@@ -1,12 +1,12 @@
 # Privacy policy
 
-Last updated: 2026-12-01
+Last updated: 2026-12-30
 
 This policy covers Markd (listed in the Microsoft Store as Markd Day Counter) on Windows and
 Android. The part about cloud sync applies to Markd 1.1 and later.
 
-Markd stores the occasions, milestones, categories, notes and settings you enter on your own
-device. If you turn on sync, an encrypted copy also goes to your own Google Drive or OneDrive, and
+Markd stores the occasions, milestones, categories, notes and settings you enter on your own device.
+If you turn on sync, an encrypted copy also goes to your own Google Drive, OneDrive or Dropbox, and
 nowhere else.
 
 ## What is collected
@@ -34,41 +34,46 @@ account id described under Cloud sync, so they are covered by the same backup.
 
 Sync is optional and off by default. Markd works fully without it.
 
-**What it stores.** When you turn sync on and sign in with Google or Microsoft, Markd keeps one file
-in a hidden folder that belongs only to Markd in your own Google Drive (the app data folder, scope
-`drive.appdata`) or your own OneDrive (the `Apps/Markd` app folder, permission
-`Files.ReadWrite.AppFolder`). Markd cannot see, list or change any of your other files in either
-service.
+**What it stores.** When you turn sync on and sign in with Google, Microsoft or Dropbox, Markd keeps
+one file in a folder that belongs only to Markd: in your own Google Drive (the hidden app data
+folder, scope `drive.appdata`), your own OneDrive (the `Apps/Markd` app folder, permission
+`Files.ReadWrite.AppFolder`) or, in Markd 1.3 and later, your own Dropbox (the
+`Apps/Markd Day Counter` app folder, permissions `files.metadata.read`, `files.content.read` and
+`files.content.write`). Markd cannot see, list or change any of your other files in these services.
 
 **Encryption.** The file is encrypted on your device with your sync passphrase before it is
 uploaded. Nobody, including the developer, can read it without that passphrase. If you lose the
 passphrase, the cloud copy can no longer be read. Your data on your devices is never affected.
 
 **Account details.** Markd reads the email address and account id of the account you sign in with
-(for Google through the openid and email scopes, for Microsoft through the User.Read permission).
+(for Google through the openid and email scopes, for Microsoft through the User.Read
+permission, for Dropbox through the account_info.read permission).
 They are used only to show which account is connected and to recognise it again. They are kept on
 your device, in Markd's database and with the sign-in data described below, and are not sent
 anywhere else. On Android, the database (but not the sign-in data) can be part of your device
 backup, as described above.
 
 **Sign-in data.** On Windows, Markd keeps the Google refresh token (with the Google account id and
-email address) and the Microsoft sign-in cache (which includes the Microsoft account id and email
-address) in files that are encrypted for your Windows user (DPAPI) in Markd's data folder. On
-Android, Google sign-in is handled by Google Play services on your phone, and Markd keeps the Google
-account id and email address in its private app settings. The Microsoft sign-in cache, which
-includes the account id and email address, is kept by the Microsoft sign-in library inside Markd's
-private app storage. Neither is part of the Android device backup. None of this is sent to the
-developer. There is no Markd server.
+email address), the Dropbox refresh token (with the Dropbox account id and email address) and the
+Microsoft sign-in cache (which includes the Microsoft account id and email address) in files that
+are encrypted for your Windows user (DPAPI) in Markd's data folder. On Android, Google sign-in is
+handled by Google Play services on your phone, and Markd keeps the Google account id and email
+address in its private app settings. The Microsoft sign-in cache, which includes the account id and
+email address, is kept by the Microsoft sign-in library inside Markd's private app storage. The
+Dropbox refresh token, account id and email address are kept encrypted in Android's secure storage.
+None of these is part of the Android device backup. None of this is sent to the developer. There is
+no Markd server.
 
-**Network.** Sync talks only to Google's or Microsoft's servers. On Android, Markd uses the
-network state permission to notice when the device is back online, so it can sync then, and to tell
-a lost connection apart from other sign-in errors.
+**Network.** Sync talks only to the servers of the service you chose: Google's, Microsoft's or
+Dropbox's. On Android, Markd uses the network state permission to notice when the device is back
+online, so it can sync then, and to tell a lost connection apart from other sign-in errors.
 
 **Disconnecting.** Disconnecting removes the sign-in from that device and offers to delete the cloud
 file. A device that is still connected uploads its data again when it finds the cloud file gone, so
 to remove the cloud copy for good, disconnect your other devices first. To remove Markd's access for
 all your devices, use your account settings: in your Google Account under Security and third-party
-access, or in your Microsoft account under Privacy and apps and services.
+access, in your Microsoft account under Privacy and apps and services, or in your Dropbox settings
+under Connected apps.
 
 **Google user data.** Markd's use and transfer of information received from Google APIs adheres to
 the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
@@ -101,8 +106,8 @@ Uninstalling Markd from the Microsoft Store or from Android removes all of its d
 including categories and settings. The portable Windows zip keeps its data in a
 `com.janmesarc.markd` folder under `%LOCALAPPDATA%`; delete that folder to remove it. If you used
 sync, disconnect all your devices and choose to delete the cloud file on the last one, or delete the
-Markd app folder data from Google Drive or OneDrive yourself. Backup files you exported stay
-wherever you saved them until you delete them.
+Markd app folder data from Google Drive, OneDrive or Dropbox yourself. Backup files you exported
+stay wherever you saved them until you delete them.
 
 ## Changes
 

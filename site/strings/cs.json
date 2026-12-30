@@ -94,7 +94,7 @@
     "sync": {
       "badge": "Novinka 1.1",
       "strong": "Volitelná šifrovaná synchronizace.",
-      "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive nebo Google Drive. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
+      "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive, Google Drive nebo Dropbox. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
     }
   },
   "cta": {

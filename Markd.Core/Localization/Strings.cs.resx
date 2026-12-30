@@ -28,7 +28,7 @@
   <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>Zobrazí oslavu, jakmile milník nastane</value></data>
   <data name="Settings_TimeOfDay" xml:space="preserve"><value>Čas upozornění</value></data>
   <data name="Settings_YourData" xml:space="preserve"><value>Vaše data</value></data>
-  <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk nebo OneDrive, nebo ji nasdílejte.</value></data>
+  <data name="Settings_ExportSub" xml:space="preserve"><value>Uložte do složky, na Google Disk, OneDrive nebo Dropbox, nebo ji nasdílejte.</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>Nahradí vše v telefonu</value></data>
   <data name="Settings_ImportSubSynced" xml:space="preserve"><value>Přidá se k tomu, co už vaše zařízení mají</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>Smazat všechny události</value></data>

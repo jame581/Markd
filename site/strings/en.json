@@ -94,7 +94,7 @@
     "sync": {
       "badge": "New in 1.1",
       "strong": "Optional sync, encrypted.",
-      "text": "Keep your phone and PC in step through your own OneDrive or Google Drive. Your data is encrypted with your own passphrase before it leaves the device. Off until you turn it on."
+      "text": "Keep your phone and PC in step through your own OneDrive, Google Drive or Dropbox. Your data is encrypted with your own passphrase before it leaves the device. Off until you turn it on."
     }
   },
   "cta": {

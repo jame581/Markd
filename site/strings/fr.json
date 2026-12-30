@@ -94,7 +94,7 @@
     "sync": {
       "badge": "Nouveau en 1.1",
       "strong": "Synchronisation facultative, chiffrée.",
-      "text": "Gardez votre téléphone et votre PC synchronisés via votre propre OneDrive ou Google Drive. Vos données sont chiffrées avec votre propre phrase secrète avant de quitter l'appareil. Désactivée tant que vous ne l'activez pas."
+      "text": "Gardez votre téléphone et votre PC synchronisés via votre propre OneDrive, Google Drive ou Dropbox. Vos données sont chiffrées avec votre propre phrase secrète avant de quitter l'appareil. Désactivée tant que vous ne l'activez pas."
     }
   },
   "cta": {

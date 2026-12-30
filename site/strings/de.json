@@ -94,7 +94,7 @@
     "sync": {
       "badge": "Neu in 1.1",
       "strong": "Optionale Synchronisierung, verschlüsselt.",
-      "text": "Halten Sie Smartphone und PC über Ihr eigenes OneDrive oder Google Drive auf demselben Stand. Ihre Daten werden mit Ihrer eigenen Passphrase verschlüsselt, bevor sie das Gerät verlassen. Ausgeschaltet, bis Sie sie einschalten."
+      "text": "Halten Sie Smartphone und PC über Ihr eigenes OneDrive, Google Drive oder Dropbox auf demselben Stand. Ihre Daten werden mit Ihrer eigenen Passphrase verschlüsselt, bevor sie das Gerät verlassen. Ausgeschaltet, bis Sie sie einschalten."
     }
   },
   "cta": {

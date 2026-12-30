@@ -28,7 +28,7 @@
   <data name="Settings_MilestoneAlertsSubDesktop" xml:space="preserve"><value>到达里程碑时显示庆祝画面</value></data>
   <data name="Settings_TimeOfDay" xml:space="preserve"><value>提醒时间</value></data>
   <data name="Settings_YourData" xml:space="preserve"><value>你的数据</value></data>
-  <data name="Settings_ExportSub" xml:space="preserve"><value>保存到文件夹、Google Drive 或 OneDrive，也可以分享。</value></data>
+  <data name="Settings_ExportSub" xml:space="preserve"><value>保存到文件夹、Google Drive、OneDrive 或 Dropbox，也可以分享。</value></data>
   <data name="Settings_ImportSub" xml:space="preserve"><value>替换这部手机上的所有 Markd 数据</value></data>
   <data name="Settings_ImportSubSynced" xml:space="preserve"><value>添加到各设备已有的内容中</value></data>
   <data name="Settings_EraseAll" xml:space="preserve"><value>清除所有日子</value></data>
