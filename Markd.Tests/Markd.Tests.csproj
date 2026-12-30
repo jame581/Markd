@@ -57,6 +57,12 @@
     <Compile Include="..\Markd\Services\Sync\Cloud\GoogleDriveProvider.cs" Link="Services\Sync\Cloud\GoogleDriveProvider.cs" />
     <Compile Include="..\Markd\Services\Sync\Cloud\OneDriveProvider.cs" Link="Services\Sync\Cloud\OneDriveProvider.cs" />
     <Compile Include="..\Markd\Services\Sync\Cloud\DropboxProvider.cs" Link="Services\Sync\Cloud\DropboxProvider.cs" />
+    <Compile Include="..\Markd\Services\Sync\Cloud\DropboxOAuthClient.cs" Link="Services\Sync\Cloud\DropboxOAuthClient.cs" />
+    <Compile Include="..\Markd\Services\Sync\Cloud\ICodeFlowBrowser.cs" Link="Services\Sync\Cloud\ICodeFlowBrowser.cs" />
+    <Compile Include="..\Markd\Services\Sync\Cloud\LoopbackBrowser.cs" Link="Services\Sync\Cloud\LoopbackBrowser.cs" />
+    <Compile Include="..\Markd\Services\Sync\Cloud\AppRedirectBrowser.cs" Link="Services\Sync\Cloud\AppRedirectBrowser.cs" />
+    <Compile Include="..\Markd\Services\Sync\ISecretText.cs" Link="Services\Sync\ISecretText.cs" />
+    <Compile Include="..\Markd\Services\Sync\DropboxAuthService.cs" Link="Services\Sync\DropboxAuthService.cs" />
     <Compile Include="..\Markd\Services\Sync\ISignInWaitService.cs" Link="Services\Sync\ISignInWaitService.cs" />
     <Compile Include="..\Markd\Services\Sync\ISyncDataRefresher.cs" Link="Services\Sync\ISyncDataRefresher.cs" />
     <Compile Include="..\Markd\Services\Sync\INetworkStatus.cs" Link="Services\Sync\INetworkStatus.cs" />
