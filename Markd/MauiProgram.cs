@@ -154,8 +154,8 @@ namespace Markd
 
         /// <summary>
         /// Every provider this app knows, with whether this build and device can use it. Google needs its desktop
-        /// client id on Windows and Play services on Android; OneDrive needs the Microsoft client id on Android and
-        /// Windows. Other platforms only keep their names.
+        /// client id on Windows and Play services on Android; OneDrive needs the Microsoft client id and Dropbox its
+        /// app key on Android and Windows. Other platforms only keep their names.
         /// </summary>
         private static List<CloudProviderRegistration> CloudProviders(IServiceProvider sp, string dataDirectory)
         {
@@ -182,6 +182,36 @@ namespace Markd
             ICloudAuthService? microsoftAuth = null;
 #endif
 
+            ICloudAuthService? dropboxAuth = null;
+#if ANDROID || WINDOWS
+            if (CloudConfig.HasDropbox)
+            {
+                var logger = sp.GetRequiredService<ILogger<DropboxAuthService>>();
+#if WINDOWS
+                // Port 53682 is registered with Dropbox. When it is busy a free one is used, which Dropbox accepts too
+                // although its documentation does not say so.
+                ICodeFlowBrowser browser = new LoopbackBrowser(
+                    "Dropbox",
+                    url => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }),
+                    logger,
+                    preferredPort: 53682);
+                ISecretText store = new Platforms.Windows.DpapiSecretText(
+                    Path.Combine(dataDirectory, "dropbox-token.bin"), "Markd.Sync.DropboxToken");
+#else
+                ICodeFlowBrowser browser = new AppRedirectBrowser(
+                    Platforms.Android.DropboxRedirectActivity.RedirectUri,
+                    url => MainThread.InvokeOnMainThreadAsync(() => Browser.Default.OpenAsync(url, BrowserLaunchMode.SystemPreferred)),
+                    new Platforms.Android.SecureStorageSecretText("markd.sync.dropbox.pending"),
+                    TimeProvider.System,
+                    logger);
+                ISecretText store = new Platforms.Android.SecureStorageSecretText("markd.sync.dropbox.token");
+#endif
+                dropboxAuth = new DropboxAuthService(
+                    new DropboxOAuthClient(new HttpClient { Timeout = TimeSpan.FromSeconds(30) }, CloudConfig.DropboxAppKey),
+                    browser, store, logger);
+            }
+#endif
+
             // Brand name, not localized.
             var providers = new List<CloudProviderRegistration>
             {
@@ -200,6 +230,12 @@ namespace Markd
                         microsoftAuth!,
                         sp.GetRequiredService<ILogger<OneDriveProvider>>()),
                     microsoftAuth),
+                new(DropboxProvider.ProviderId, "Dropbox", dropboxAuth is not null,
+                    () => new DropboxProvider(
+                        new HttpClient { Timeout = TimeSpan.FromSeconds(60) },
+                        dropboxAuth!,
+                        sp.GetRequiredService<ILogger<DropboxProvider>>()),
+                    dropboxAuth),
             };
 #if DEBUG
             providers.Add(DebugLocalFolder.Registration);

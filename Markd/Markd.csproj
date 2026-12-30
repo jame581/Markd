@@ -161,6 +161,7 @@
 			<_CfgGoogleId>$(MarkdGoogleDesktopClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleId>
 			<_CfgGoogleSecret>$(MarkdGoogleDesktopClientSecret.Replace('\', '\\').Replace('"', '\"'))</_CfgGoogleSecret>
 			<_CfgMicrosoftId>$(MarkdMicrosoftClientId.Replace('\', '\\').Replace('"', '\"'))</_CfgMicrosoftId>
+			<_CfgDropboxKey>$(MarkdDropboxAppKey.Replace('\', '\\').Replace('"', '\"'))</_CfgDropboxKey>
 		</PropertyGroup>
 		<ItemGroup>
 			<_CloudConfigLine Include="// &lt;auto-generated /&gt;" />
@@ -170,8 +171,10 @@
 			<_CloudConfigLine Include="public const string GoogleDesktopClientId = &quot;$(_CfgGoogleId)&quot;%3B" />
 			<_CloudConfigLine Include="public const string GoogleDesktopClientSecret = &quot;$(_CfgGoogleSecret)&quot;%3B" />
 			<_CloudConfigLine Include="public const string MicrosoftClientId = &quot;$(_CfgMicrosoftId)&quot;%3B" />
+			<_CloudConfigLine Include="public const string DropboxAppKey = &quot;$(_CfgDropboxKey)&quot;%3B" />
 			<_CloudConfigLine Include="public static bool HasGoogleDesktop =&gt; GoogleDesktopClientId.Length &gt; 0%3B" />
 			<_CloudConfigLine Include="public static bool HasMicrosoft =&gt; MicrosoftClientId.Length &gt; 0%3B" />
+			<_CloudConfigLine Include="public static bool HasDropbox =&gt; DropboxAppKey.Length &gt; 0%3B" />
 			<_CloudConfigLine Include="}" />
 		</ItemGroup>
 		<WriteLinesToFile File="$(_CloudConfigFile)" Lines="@(_CloudConfigLine)" Overwrite="true" WriteOnlyWhenDifferent="true" />
