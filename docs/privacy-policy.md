@@ -73,7 +73,8 @@ file. A device that is still connected uploads its data again when it finds the 
 to remove the cloud copy for good, disconnect your other devices first. To remove Markd's access for
 all your devices, use your account settings: in your Google Account under Security and third-party
 access, in your Microsoft account under Privacy and apps and services, or in your Dropbox settings
-under Connected apps.
+under Connected apps. Your cloud service may keep deleted files and earlier versions for a while, still
+encrypted. Dropbox keeps them for 30 days or longer, depending on your plan.
 
 **Google user data.** Markd's use and transfer of information received from Google APIs adheres to
 the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy),
