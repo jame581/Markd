@@ -106,6 +106,9 @@ public class DropboxProviderTests
         Assert.Equal(FileId + ":" + Rev1, file.Revision);
         Assert.Equal(Download, Assert.Single(_http.Requests).Url);
         Assert.Equal("/markd-sync.markd", Arg().GetProperty("path").GetString());
+        // Without a type of its own, Android's HTTP stack may add a form type to a POST.
+        Assert.Equal("application/octet-stream", _http.Requests[0].ContentType);
+        Assert.Empty(_http.Requests[0].Body);
     }
 
     [Fact]

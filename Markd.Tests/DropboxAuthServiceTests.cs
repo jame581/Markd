@@ -81,7 +81,7 @@ public class DropboxAuthServiceTests
         _http.Respond(HttpStatusCode.OK, Exchanged).Respond(HttpStatusCode.OK, Account());
         var restarted = Service();
 
-        await restarted.HandleRedirectAsync(Answer("code=c"));
+        Assert.True(await restarted.HandleRedirectAsync(Answer("code=c")));
 
         Assert.Equal("dbid:me", restarted.Account!.Id);
         Assert.NotNull(_store.Value);
@@ -99,7 +99,7 @@ public class DropboxAuthServiceTests
         _http.Respond(HttpStatusCode.OK, Exchanged).Respond(HttpStatusCode.OK, Account("dbid:other", "other@example.com"));
         var restarted = Service();
 
-        await restarted.HandleRedirectAsync(Answer("code=c"));
+        Assert.False(await restarted.HandleRedirectAsync(Answer("code=c")));
 
         Assert.Equal(stored, _store.Value);
         Assert.Equal(stored is null ? null : "dbid:me", restarted.Account?.Id);
@@ -112,9 +112,26 @@ public class DropboxAuthServiceTests
         _http.Throw(new HttpRequestException());
         var restarted = Service();
 
-        await restarted.HandleRedirectAsync(Answer("code=c"));
+        Assert.False(await restarted.HandleRedirectAsync(Answer("code=c")));
 
         Assert.Null(restarted.Account);
+    }
+
+    [Fact]
+    public async Task ClosedDuringSignIn_SignedOutWhileFinishing_StaysSignedOut()
+    {
+        _ = Service().SignInAsync(null, Ct);
+        var restarted = Service();
+        _http.Respond(HttpStatusCode.OK, Exchanged).Respond((_, _) =>
+        {
+            restarted.SignOutAsync().GetAwaiter().GetResult(); // the fake store completes at once
+            return new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Account()) };
+        });
+
+        Assert.False(await restarted.HandleRedirectAsync(Answer("code=c")));
+
+        Assert.Null(restarted.Account);
+        Assert.Null(_store.Value);
     }
 
     [Fact]

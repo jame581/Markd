@@ -34,6 +34,8 @@ public sealed class DropboxOAuthClient(HttpClient http, string appKey)
             ("code_challenge_method", "S256"),
             ("state", state),
             ("token_access_type", "offline"),
+            // Otherwise a browser that approved Markd before returns at once, with whatever account it is signed in to.
+            ("force_reapprove", "true"),
         ];
         return AuthorizationEndpoint + "?" + string.Join("&", parameters.Select(p => $"{p.Name}={Uri.EscapeDataString(p.Value)}"));
     }

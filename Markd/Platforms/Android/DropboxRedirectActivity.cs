@@ -33,8 +33,19 @@ public class DropboxRedirectActivity : Activity
         StartActivity(main);
         Finish();
 
-        var catalog = IPlatformApplication.Current?.Services.GetService<ICloudProviderCatalog>();
-        if (catalog?.AuthFor(DropboxProvider.ProviderId) is DropboxAuthService auth)
-            _ = auth.HandleRedirectAsync(Intent?.DataString); // never throws
+        if (IPlatformApplication.Current?.Services is { } services)
+            _ = HandleAsync(services, Intent?.DataString);
+    }
+
+    /// <summary>
+    /// After a sign-in finished here, a linked device syncs at once: its start-up sync may already have ended with
+    /// "Sign in again", which holds back the automatic ones. A device that is not linked ignores it. Never throws.
+    /// </summary>
+    private static async Task HandleAsync(IServiceProvider services, string? address)
+    {
+        if (services.GetService<ICloudProviderCatalog>()?.AuthFor(DropboxProvider.ProviderId) is DropboxAuthService auth
+            && await auth.HandleRedirectAsync(address)
+            && services.GetService<SyncCoordinator>() is { } coordinator)
+            await coordinator.SyncNowAsync(SyncTrigger.Start);
     }
 }

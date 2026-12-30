@@ -18,6 +18,7 @@ public sealed class DropboxAuthService(
     private readonly SemaphoreSlim _gate = new(1, 1);
 
     private bool _loaded;
+    private int _signOuts;
     private StoredToken? _stored;
     private string? _accessToken;
     private DateTime _accessExpiresUtc;
@@ -84,25 +85,28 @@ public sealed class DropboxAuthService(
     /// <summary>
     /// Android: takes the address a browser tab opened Markd with. Finishes a sign-in that was running when Android
     /// closed Markd, so the next Connect or sync finds the account. Nobody is there to notice another account being chosen
-    /// then, and the next sync would merge this device into it, so only the expected account is kept. Never throws.
+    /// then, and the next sync would merge this device into it, so only the expected account is kept. True when an account
+    /// was stored, so a linked device should sync now. Never throws.
     /// </summary>
-    public async Task HandleRedirectAsync(string? address)
+    public async Task<bool> HandleRedirectAsync(string? address)
     {
         try
         {
             if (browser is not AppRedirectBrowser app || await app.HandleAsync(address) is not { } resumed)
-                return;
+                return false;
 
             await LoadAsync();
             var account = await CompleteAsync(resumed.Request, resumed.Code, onlyExpectedAccount: true, CancellationToken.None);
             logger.LogInformation(account is null
-                ? "Dropped an interrupted Dropbox sign-in to another account"
+                ? "Dropped an interrupted Dropbox sign-in: another account, or signed out meanwhile"
                 : "Finished a Dropbox sign-in that was interrupted");
+            return account is not null;
         }
         catch (Exception ex)
         {
             // The user simply signs in again.
             logger.LogWarning("Finishing the interrupted Dropbox sign-in failed: {Error}", ex.GetType().Name);
+            return false;
         }
     }
 
@@ -111,6 +115,7 @@ public sealed class DropboxAuthService(
         await _gate.WaitAsync();
         try
         {
+            _signOuts++;
             _stored = null;
             _accessToken = null;
             _loaded = true;
@@ -128,10 +133,11 @@ public sealed class DropboxAuthService(
 
     /// <summary>
     /// Exchanges the code, reads the account and stores both. Nothing is stored when any step fails, or (null) when
-    /// only the expected account counts and it is another one.
+    /// only the expected account counts and it is another one or the user signed out meanwhile.
     /// </summary>
     private async Task<CloudAccount?> CompleteAsync(CodeFlowRequest request, string code, bool onlyExpectedAccount, CancellationToken ct)
     {
+        var signOuts = Volatile.Read(ref _signOuts);
         var tokens = await client.ExchangeCodeAsync(code, request.Verifier, request.RedirectUri, ct);
         var account = await client.GetAccountAsync(tokens.AccessToken, ct);
         var stored = new StoredToken(tokens.RefreshToken!, account.Id, account.Email);
@@ -140,7 +146,8 @@ public sealed class DropboxAuthService(
         try
         {
             if (onlyExpectedAccount
-                && ((_stored is { } current && current.AccountId != account.Id)
+                && (_signOuts != signOuts
+                    || (_stored is { } current && current.AccountId != account.Id)
                     || (request.LoginHint is { } hint && !string.Equals(hint, account.Email, StringComparison.OrdinalIgnoreCase))))
                 return null;
 

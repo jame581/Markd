@@ -61,7 +61,7 @@ public sealed class DropboxProvider(
 
     public async Task<RemoteFile?> DownloadAsync(CancellationToken ct)
     {
-        var response = await SendAsync(() => ContentRequest(DownloadUrl, new { path = FilePath }, null), ct);
+        var response = await SendAsync(() => ContentRequest(DownloadUrl, new { path = FilePath }, []), ct);
         if (IsError(response, "path/not_found"))
             return null;
         if (!IsSuccess(response.Status))
@@ -107,12 +107,12 @@ public sealed class DropboxProvider(
         Content = new StringContent(JsonSerializer.Serialize(new { path = FilePath }), Encoding.UTF8, "application/json"),
     };
 
-    private static HttpRequestMessage ContentRequest(string url, object arg, byte[]? data)
+    private static HttpRequestMessage ContentRequest(string url, object arg, byte[] data)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, url);
         request.Headers.TryAddWithoutValidation("Dropbox-API-Arg", JsonSerializer.Serialize(arg));
-        if (data is not null)
-            request.Content = new ByteArrayContent(data) { Headers = { ContentType = new MediaTypeHeaderValue("application/octet-stream") } };
+        // Also for a download, which has no body: some HTTP stacks add a form type to a POST without one.
+        request.Content = new ByteArrayContent(data) { Headers = { ContentType = new MediaTypeHeaderValue("application/octet-stream") } };
         return request;
     }
 

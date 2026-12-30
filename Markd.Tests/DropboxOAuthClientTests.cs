@@ -29,7 +29,7 @@ public class DropboxOAuthClientTests
         var url = _client.BuildAuthorizationUrl("db-app-key://2/token", "challenge", "state-1");
 
         Assert.Equal("https://www.dropbox.com/oauth2/authorize?client_id=app-key&redirect_uri=db-app-key%3A%2F%2F2%2Ftoken"
-            + "&response_type=code&code_challenge=challenge&code_challenge_method=S256&state=state-1&token_access_type=offline", url);
+            + "&response_type=code&code_challenge=challenge&code_challenge_method=S256&state=state-1&token_access_type=offline&force_reapprove=true", url);
     }
 
     [Fact]
