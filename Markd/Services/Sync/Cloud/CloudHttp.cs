@@ -5,7 +5,14 @@ using Markd.Core.Sync;
 namespace Markd.Services.Sync.Cloud;
 
 /// <summary>A cloud API response, read in full.</summary>
-internal sealed record CloudResponse(HttpStatusCode Status, byte[] Body, string? ETag, Uri? Location);
+internal sealed record CloudResponse(HttpStatusCode Status, byte[] Body, string? ETag, Uri? Location)
+{
+    /// <summary>How long a rate-limited caller should wait, when the server gave a number of seconds.</summary>
+    public TimeSpan? RetryAfter { get; init; }
+
+    /// <summary>Dropbox's Dropbox-API-Result header: the file's metadata as JSON beside a content download.</summary>
+    public string? DropboxResult { get; init; }
+}
 
 /// <summary>HTTP and JSON plumbing shared by the cloud sync providers.</summary>
 internal static class CloudHttp
@@ -23,7 +30,12 @@ internal static class CloudHttp
                 using var response = await http.SendAsync(request, ct);
                 var body = await response.Content.ReadAsByteArrayAsync(ct);
                 var etag = response.Headers.TryGetValues("ETag", out var values) ? values.FirstOrDefault() : null;
-                return new CloudResponse(response.StatusCode, body, etag, response.Headers.Location);
+                var dropboxResult = response.Headers.TryGetValues("Dropbox-API-Result", out var results) ? results.FirstOrDefault() : null;
+                return new CloudResponse(response.StatusCode, body, etag, response.Headers.Location)
+                {
+                    RetryAfter = response.Headers.RetryAfter?.Delta,
+                    DropboxResult = dropboxResult,
+                };
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
