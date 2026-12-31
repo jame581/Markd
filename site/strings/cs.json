@@ -92,7 +92,7 @@
       "text": "Vaše události jsou uložené v telefonu nebo počítači, který používáte."
     },
     "sync": {
-      "badge": "Novinka 1.1",
+      "badge": "Novinka 1.3: Dropbox",
       "strong": "Volitelná šifrovaná synchronizace.",
       "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive, Google Drive nebo Dropbox. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
     }

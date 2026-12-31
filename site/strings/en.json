@@ -92,7 +92,7 @@
       "text": "Your occasions are stored on the phone or PC you use."
     },
     "sync": {
-      "badge": "New in 1.1",
+      "badge": "New in 1.3: Dropbox",
       "strong": "Optional sync, encrypted.",
       "text": "Keep your phone and PC in step through your own OneDrive, Google Drive or Dropbox. Your data is encrypted with your own passphrase before it leaves the device. Off until you turn it on."
     }

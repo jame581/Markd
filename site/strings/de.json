@@ -92,7 +92,7 @@
       "text": "Ihre Anlässe werden auf dem Smartphone oder PC gespeichert, den Sie nutzen."
     },
     "sync": {
-      "badge": "Neu in 1.1",
+      "badge": "Neu in 1.3: Dropbox",
       "strong": "Optionale Synchronisierung, verschlüsselt.",
       "text": "Halten Sie Smartphone und PC über Ihr eigenes OneDrive, Google Drive oder Dropbox auf demselben Stand. Ihre Daten werden mit Ihrer eigenen Passphrase verschlüsselt, bevor sie das Gerät verlassen. Ausgeschaltet, bis Sie sie einschalten."
     }
