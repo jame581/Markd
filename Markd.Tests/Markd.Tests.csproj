@@ -46,6 +46,7 @@
     <Compile Include="..\Markd\Services\BackupCoordinator.cs" Link="Services\BackupCoordinator.cs" />
     <Compile Include="..\Markd\ViewModels\ExportOptionsForm.cs" Link="ViewModels\ExportOptionsForm.cs" />
     <Compile Include="..\Markd\Services\AppVersion.cs" Link="Services\AppVersion.cs" />
+    <Compile Include="..\Markd\Services\WindowsDateFormat.cs" Link="Services\WindowsDateFormat.cs" />
     <Compile Include="..\Markd\Services\MilestoneSchedule.cs" Link="Services\MilestoneSchedule.cs" />
     <Compile Include="..\Markd\Services\Sync\IConflictResolutionService.cs" Link="Services\Sync\IConflictResolutionService.cs" />
     <Compile Include="..\Markd\Services\Sync\ISyncPassphrasePromptService.cs" Link="Services\Sync\ISyncPassphrasePromptService.cs" />

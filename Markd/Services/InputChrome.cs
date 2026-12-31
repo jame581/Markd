@@ -42,26 +42,19 @@ public static class InputChrome
             handler.PlatformView.CalendarViewStyle = style;
             handler.PlatformView.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)culture.DateTimeFormat.FirstDayOfWeek;
         });
-        // MAUI's own conversion of the .NET format loses literal text: "yyyy年M月d日" keeps only the day.
-        DatePickerHandler.Mapper.AppendToMapping(nameof(DatePicker.Format), (handler, picker) =>
+        // MAUI puts its own format back each time the date changes, not only when the format does.
+        foreach (var property in new[] { nameof(DatePicker.Format), nameof(DatePicker.Date) })
         {
-            if (!string.IsNullOrEmpty(picker.Format))
-                handler.PlatformView.DateFormat = ToWindowsDateFormat(picker.Format);
-        });
+            DatePickerHandler.Mapper.AppendToMapping(property, (handler, picker) =>
+            {
+                if (!string.IsNullOrEmpty(picker.Format))
+                    handler.PlatformView.DateFormat = WindowsDateFormat.FromNet(picker.Format);
+            });
+        }
 #endif
     }
 
 #if WINDOWS
-    // Covers the parts used in Format_PickerDate: d, M, MMM and yyyy, with any text between them.
-    private static string ToWindowsDateFormat(string format) =>
-        System.Text.RegularExpressions.Regex.Replace(format, "yyyy|MMM|M|d", part => part.Value switch
-        {
-            "yyyy" => "{year.full}",
-            "MMM" => "{month.abbreviated}",
-            "M" => "{month.integer}",
-            _ => "{day.integer}"
-        });
-
     private static void StripTextBox(Microsoft.UI.Xaml.Controls.TextBox textBox)
     {
         var clear = new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
