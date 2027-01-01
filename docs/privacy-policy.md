@@ -1,6 +1,6 @@
 # Privacy policy
 
-Last updated: 2026-12-30
+Last updated: 2027-01-01
 
 This policy covers Markd (listed in the Microsoft Store as Markd Day Counter) on Windows and
 Android. The part about cloud sync applies to Markd 1.1 and later.
@@ -105,10 +105,10 @@ synced device removes every occasion, milestone and category from that device at
 stay) and turns sync off there, while the cloud file and your other devices keep their data.
 Uninstalling Markd from the Microsoft Store or from Android removes all of its data on that device,
 including categories and settings. The portable Windows zip keeps its data in a
-`com.janmesarc.markd` folder under `%LOCALAPPDATA%`; delete that folder to remove it. If you used
-sync, disconnect all your devices and choose to delete the cloud file on the last one, or delete the
-Markd app folder data from Google Drive, OneDrive or Dropbox yourself. Backup files you exported
-stay wherever you saved them until you delete them.
+`Jan Mesarč\21441Mesarc.MarkdDayCounter` folder under `%LOCALAPPDATA%`; delete that folder to
+remove it. If you used sync, disconnect all your devices and choose to delete the cloud file on the
+last one, or delete the Markd app folder data from Google Drive, OneDrive or Dropbox yourself. Backup
+files you exported stay wherever you saved them until you delete them.
 
 ## Changes
 
