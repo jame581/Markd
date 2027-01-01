@@ -78,6 +78,12 @@
                             <VerticalStackLayout Grid.Column="1" Spacing="1" VerticalOptions="Center">
                                 <Label Text="{loc:Tr Settings_Language}" Style="{StaticResource SettingTitle}" />
                                 <Label Text="{loc:Tr Settings_LanguageSub}" Style="{StaticResource SettingSub}" />
+                                <Label Text="{loc:Tr Settings_LanguageBeta}" Style="{StaticResource SettingSub}"
+                                       TextDecorations="Underline" IsVisible="{Binding IsBetaLanguage}">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding ReportTranslationCommand}" />
+                                    </Label.GestureRecognizers>
+                                </Label>
                             </VerticalStackLayout>
                             <Border Grid.Column="2" Style="{StaticResource DeskInput}" MinimumHeightRequest="32" HeightRequest="34" Padding="2,0"
                                     WidthRequest="150" VerticalOptions="Center">

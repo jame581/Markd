@@ -72,7 +72,7 @@
     },
     "languages": {
       "title": "Ve vašem jazyce, světlý i tmavý",
-      "text": "English, Čeština, Deutsch a Français, se světlým a tmavým motivem podle vašeho zařízení."
+      "text": "English, Čeština, Deutsch, Français a 简体中文, se světlým a tmavým motivem podle vašeho zařízení."
     }
   },
   "privacy": {
@@ -92,9 +92,9 @@
       "text": "Vaše události jsou uložené v telefonu nebo počítači, který používáte."
     },
     "sync": {
-      "badge": "Novinka 1.1",
+      "badge": "Novinka 1.3: Dropbox",
       "strong": "Volitelná šifrovaná synchronizace.",
-      "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive nebo Google Drive. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
+      "text": "Mějte telefon i počítač synchronizované přes vlastní OneDrive, Google Drive nebo Dropbox. Data se zašifrují vaším vlastním heslem dřív, než opustí zařízení. Dokud synchronizaci nezapnete, zůstává vypnutá."
     }
   },
   "cta": {

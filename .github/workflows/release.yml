@@ -34,16 +34,17 @@ jobs:
           fi
           echo "display=$display" >> "$GITHUB_OUTPUT"
           echo "code=${{ github.run_number }}" >> "$GITHUB_OUTPUT"
-      # A build without a cloud client id quietly leaves that sync provider out, so a release
-      # refuses to start until all three are set.
+      # A build without a cloud client id or app key quietly leaves that sync provider out, so a release
+      # refuses to start until all of them are set.
       - name: Check cloud client secrets
         env:
           MARKD_GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_ID }}
           MARKD_GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_SECRET }}
           MARKD_MICROSOFT_CLIENT_ID: ${{ secrets.MARKD_MICROSOFT_CLIENT_ID }}
+          MARKD_DROPBOX_APP_KEY: ${{ secrets.MARKD_DROPBOX_APP_KEY }}
         run: |
           missing=0
-          for name in MARKD_GOOGLE_DESKTOP_CLIENT_ID MARKD_GOOGLE_DESKTOP_CLIENT_SECRET MARKD_MICROSOFT_CLIENT_ID; do
+          for name in MARKD_GOOGLE_DESKTOP_CLIENT_ID MARKD_GOOGLE_DESKTOP_CLIENT_SECRET MARKD_MICROSOFT_CLIENT_ID MARKD_DROPBOX_APP_KEY; do
             if [ -z "${!name}" ]; then
               echo "::error::Secret $name is not set, so the release would ship without that sync provider."
               missing=1
@@ -122,6 +123,7 @@ jobs:
           GOOGLE_ID: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_SECRET: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_SECRET }}
           MICROSOFT_ID: ${{ secrets.MARKD_MICROSOFT_CLIENT_ID }}
+          DROPBOX_KEY: ${{ secrets.MARKD_DROPBOX_APP_KEY }}
         run: |
           xml() { local v="$1"; v="${v//&/&amp;}"; v="${v//</&lt;}"; v="${v//>/&gt;}"; printf '%s' "$v"; }
           {
@@ -129,6 +131,7 @@ jobs:
             echo "<MarkdGoogleDesktopClientId>$(xml "$GOOGLE_ID")</MarkdGoogleDesktopClientId>"
             echo "<MarkdGoogleDesktopClientSecret>$(xml "$GOOGLE_SECRET")</MarkdGoogleDesktopClientSecret>"
             echo "<MarkdMicrosoftClientId>$(xml "$MICROSOFT_ID")</MarkdMicrosoftClientId>"
+            echo "<MarkdDropboxAppKey>$(xml "$DROPBOX_KEY")</MarkdDropboxAppKey>"
             echo '</PropertyGroup></Project>'
           } > Markd.Secrets.props
 
@@ -197,6 +200,7 @@ jobs:
           GOOGLE_ID: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_SECRET: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_SECRET }}
           MICROSOFT_ID: ${{ secrets.MARKD_MICROSOFT_CLIENT_ID }}
+          DROPBOX_KEY: ${{ secrets.MARKD_DROPBOX_APP_KEY }}
         run: |
           xml() { local v="$1"; v="${v//&/&amp;}"; v="${v//</&lt;}"; v="${v//>/&gt;}"; printf '%s' "$v"; }
           {
@@ -204,6 +208,7 @@ jobs:
             echo "<MarkdGoogleDesktopClientId>$(xml "$GOOGLE_ID")</MarkdGoogleDesktopClientId>"
             echo "<MarkdGoogleDesktopClientSecret>$(xml "$GOOGLE_SECRET")</MarkdGoogleDesktopClientSecret>"
             echo "<MarkdMicrosoftClientId>$(xml "$MICROSOFT_ID")</MarkdMicrosoftClientId>"
+            echo "<MarkdDropboxAppKey>$(xml "$DROPBOX_KEY")</MarkdDropboxAppKey>"
             echo '</PropertyGroup></Project>'
           } > Markd.Secrets.props
       # Unpackaged and self-contained (including the Windows App SDK), so the zip
@@ -260,6 +265,7 @@ jobs:
           GOOGLE_ID: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_ID }}
           GOOGLE_SECRET: ${{ secrets.MARKD_GOOGLE_DESKTOP_CLIENT_SECRET }}
           MICROSOFT_ID: ${{ secrets.MARKD_MICROSOFT_CLIENT_ID }}
+          DROPBOX_KEY: ${{ secrets.MARKD_DROPBOX_APP_KEY }}
         run: |
           xml() { local v="$1"; v="${v//&/&amp;}"; v="${v//</&lt;}"; v="${v//>/&gt;}"; printf '%s' "$v"; }
           {
@@ -267,12 +273,14 @@ jobs:
             echo "<MarkdGoogleDesktopClientId>$(xml "$GOOGLE_ID")</MarkdGoogleDesktopClientId>"
             echo "<MarkdGoogleDesktopClientSecret>$(xml "$GOOGLE_SECRET")</MarkdGoogleDesktopClientSecret>"
             echo "<MarkdMicrosoftClientId>$(xml "$MICROSOFT_ID")</MarkdMicrosoftClientId>"
+            echo "<MarkdDropboxAppKey>$(xml "$DROPBOX_KEY")</MarkdDropboxAppKey>"
             echo '</PropertyGroup></Project>'
           } > Markd.Secrets.props
       # ApplicationVersion=0 because the Store rejects a package whose version revision is not 0,
-      # so the version is the tag alone. Self-contained (including the Windows App SDK) so the
-      # package runs without separately installed runtimes. AppxSymbolPackageEnabled=false because
-      # the symbol step needs mspdbcmf.exe from the Visual Studio C++ tooling.
+      # so the version is the tag alone. MarkdBuildNumber is the build number the app shows.
+      # Self-contained (including the Windows App SDK) so the package runs without separately
+      # installed runtimes. AppxSymbolPackageEnabled=false because the symbol step needs
+      # mspdbcmf.exe from the Visual Studio C++ tooling.
       - name: Publish
         run: >
           dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-windows10.0.19041.0
@@ -280,6 +288,7 @@ jobs:
           -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
           -p:AppxPackageSigningEnabled=false -p:UapAppxPackageBuildMode=StoreUpload
           -p:AppxSymbolPackageEnabled=false -p:ApplicationVersion=0
+          -p:MarkdBuildNumber=${{ needs.version.outputs.code }}
 
       - name: Collect package
         shell: pwsh

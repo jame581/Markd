@@ -1,3 +1,4 @@
+using Markd.Core.Localization;
 using Microsoft.Maui.Handlers;
 
 namespace Markd.Services;
@@ -26,6 +27,30 @@ public static class InputChrome
             StripControl(handler.PlatformView, "CalendarDatePicker");
             handler.PlatformView.HorizontalAlignment = Microsoft.UI.Xaml.HorizontalAlignment.Stretch;
         });
+        // The calendar otherwise comes in the Windows language. The form is built anew each time it opens, so it always
+        // gets the current one.
+        DatePickerHandler.Mapper.AppendToMapping("MarkdLanguage", (handler, _) =>
+        {
+            var culture = LocalizationManager.Instance.Culture;
+            handler.PlatformView.Language = culture.Name;
+            // The popup does not take the field's language, only what its own style says.
+            var style = new Microsoft.UI.Xaml.Style(typeof(Microsoft.UI.Xaml.Controls.CalendarView))
+            {
+                BasedOn = Microsoft.UI.Xaml.Application.Current.Resources["DefaultCalendarViewStyle"] as Microsoft.UI.Xaml.Style
+            };
+            style.Setters.Add(new Microsoft.UI.Xaml.Setter(Microsoft.UI.Xaml.FrameworkElement.LanguageProperty, culture.Name));
+            handler.PlatformView.CalendarViewStyle = style;
+            handler.PlatformView.FirstDayOfWeek = (Windows.Globalization.DayOfWeek)culture.DateTimeFormat.FirstDayOfWeek;
+        });
+        // MAUI puts its own format back each time the date changes, not only when the format does.
+        foreach (var property in new[] { nameof(DatePicker.Format), nameof(DatePicker.Date) })
+        {
+            DatePickerHandler.Mapper.AppendToMapping(property, (handler, picker) =>
+            {
+                if (!string.IsNullOrEmpty(picker.Format))
+                    handler.PlatformView.DateFormat = WindowsDateFormat.FromNet(picker.Format);
+            });
+        }
 #endif
     }
 

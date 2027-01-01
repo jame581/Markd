@@ -22,9 +22,13 @@ public static class LanguageService
 #if ANDROID
             try
             {
-                // Language and region only: a tag can carry extensions (first day of week) .NET does not take.
+                // Language, Chinese script and region only: a tag can carry extensions (first day of week) .NET does not take.
                 var locale = Java.Util.Locale.Default;
-                var name = string.IsNullOrEmpty(locale.Country) ? locale.Language : $"{locale.Language}-{locale.Country}";
+                var language = locale.Language;
+                // Chinese also needs the script: "简体中文 (香港)" is zh-Hans-HK, while zh-HK alone means Traditional.
+                if (language == "zh" && !string.IsNullOrEmpty(locale.Script))
+                    language = $"{language}-{locale.Script}";
+                var name = string.IsNullOrEmpty(locale.Country) ? language : $"{language}-{locale.Country}";
                 if (!string.IsNullOrEmpty(name))
                     return CultureInfo.GetCultureInfo(name);
             }

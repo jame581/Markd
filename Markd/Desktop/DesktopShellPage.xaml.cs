@@ -40,6 +40,7 @@ public partial class DesktopShellPage : ContentPage
         {
             UpdateThemeItem();
             UpdateSyncItem();
+            UpdateTextLanguage();
         };
         _sync.StatusChanged += (_, _) =>
         {
@@ -53,7 +54,18 @@ public partial class DesktopShellPage : ContentPage
             if (_current is null)
                 await ShowSectionAsync("home");
         };
-        HandlerChanged += (_, _) => AttachKeyboardShortcuts();
+        HandlerChanged += (_, _) =>
+        {
+            AttachKeyboardShortcuts();
+            UpdateTextLanguage();
+        };
+    }
+
+    /// <summary>Tells Windows the text language, so characters the app fonts lack come from that language's font.</summary>
+    private void UpdateTextLanguage()
+    {
+        if (Handler?.PlatformView is Microsoft.UI.Xaml.FrameworkElement view)
+            view.Language = LocalizationManager.Instance.Culture.Name;
     }
 
     private IEnumerable<RailItem> RailItems => [HomeItem, CalendarItem, CategoriesItem, SettingsItem, AboutItem];

@@ -72,7 +72,7 @@
     },
     "languages": {
       "title": "Dans votre langue, clair ou sombre",
-      "text": "English, Čeština, Deutsch et Français, avec un thème clair et un thème sombre qui suivent votre appareil."
+      "text": "English, Čeština, Deutsch, Français et 简体中文, avec un thème clair et un thème sombre qui suivent votre appareil."
     }
   },
   "privacy": {
@@ -92,9 +92,9 @@
       "text": "Vos événements sont stockés sur le téléphone ou le PC que vous utilisez."
     },
     "sync": {
-      "badge": "Nouveau en 1.1",
+      "badge": "Dropbox dès la 1.3",
       "strong": "Synchronisation facultative, chiffrée.",
-      "text": "Gardez votre téléphone et votre PC synchronisés via votre propre OneDrive ou Google Drive. Vos données sont chiffrées avec votre propre phrase secrète avant de quitter l'appareil. Désactivée tant que vous ne l'activez pas."
+      "text": "Gardez votre téléphone et votre PC synchronisés via votre propre OneDrive, Google Drive ou Dropbox. Vos données sont chiffrées avec votre propre phrase secrète avant de quitter l'appareil. Désactivée tant que vous ne l'activez pas."
     }
   },
   "cta": {

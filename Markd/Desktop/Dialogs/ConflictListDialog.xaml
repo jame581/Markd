@@ -13,13 +13,14 @@
             <VerticalStackLayout Padding="26,24,26,6" Spacing="8">
                 <Label Text="{Binding HeaderText}" Style="{StaticResource DeskDialogTitle}" />
                 <Label Text="{loc:Tr Sync_ConflictsExplain}" FontSize="13.5" LineHeight="1.35" Style="{StaticResource SecondaryText}" />
+                <!-- Shrink 0: FlexLayout otherwise takes a pixel or two off the buttons, which clips their border. -->
                 <FlexLayout Wrap="Wrap" JustifyContent="Start" Margin="0,6,0,0">
                     <Button Text="{loc:Tr Sync_AllFromThisDevice}" Style="{StaticResource DeskTonalButton}" HeightRequest="32" FontSize="12.5"
-                            Padding="13,0" Margin="0,0,8,8" Command="{Binding ChooseAllLocalCommand}" />
+                            Padding="13,0" Margin="0,0,8,8" FlexLayout.Shrink="0" Command="{Binding ChooseAllLocalCommand}" />
                     <Button Text="{loc:Tr Sync_AllFromOtherDevice}" Style="{StaticResource DeskTonalButton}" HeightRequest="32" FontSize="12.5"
-                            Padding="13,0" Margin="0,0,8,8" Command="{Binding ChooseAllRemoteCommand}" />
+                            Padding="13,0" Margin="0,0,8,8" FlexLayout.Shrink="0" Command="{Binding ChooseAllRemoteCommand}" />
                     <Button Text="{loc:Tr Sync_AllNewest}" Style="{StaticResource DeskTonalButton}" HeightRequest="32" FontSize="12.5"
-                            Padding="13,0" Margin="0,0,8,8" Command="{Binding ChooseAllNewestCommand}" />
+                            Padding="13,0" Margin="0,0,8,8" FlexLayout.Shrink="0" Command="{Binding ChooseAllNewestCommand}" />
                 </FlexLayout>
             </VerticalStackLayout>
 

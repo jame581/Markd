@@ -1,10 +1,7 @@
 using System.Diagnostics;
-using System.Net;
-using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
-using Markd.Core.Localization;
 using Markd.Core.Sync;
 using Markd.Services.Sync;
 using Markd.Services.Sync.Cloud;
@@ -21,10 +18,10 @@ namespace Markd.Platforms.Windows
     {
         private static readonly byte[] Entropy = Encoding.UTF8.GetBytes("Markd.Sync.GoogleToken");
         private static readonly TimeSpan ExpiryMargin = TimeSpan.FromSeconds(60);
-        private const int ListenAttempts = 10;
 
         private readonly string _path;
         private readonly GoogleOAuthClient _client;
+        private readonly LoopbackBrowser _browser;
         private readonly ILogger<GoogleWindowsAuthService> _logger;
         private readonly SemaphoreSlim _gate = new(1, 1);
 
@@ -42,6 +39,7 @@ namespace Markd.Platforms.Windows
         {
             _path = Path.Combine(dataDirectory, "google-token.bin");
             _client = new GoogleOAuthClient(http, CloudConfig.GoogleDesktopClientId, CloudConfig.GoogleDesktopClientSecret);
+            _browser = new LoopbackBrowser("Google", url => Process.Start(new ProcessStartInfo(url) { UseShellExecute = true }), logger);
             _logger = logger;
         }
 
@@ -119,72 +117,11 @@ namespace Markd.Platforms.Windows
             if (ct.IsCancellationRequested)
                 return null;
 
-            using var listener = StartListener(out var redirectUri);
-            // Stopping the listener ends the pending GetContextAsync, so Cancel on the waiting panel returns at once.
-            using var stop = ct.Register(() => StopQuietly(listener));
-            try
-            {
-                var (verifier, challenge) = GoogleOAuthClient.CreatePkce();
-                var state = Convert.ToHexString(RandomNumberGenerator.GetBytes(16));
-                var url = _client.BuildAuthorizationUrl(redirectUri, challenge, state, loginHint, forceConsent: true);
-                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-
-                while (true)
-                {
-                    var context = await listener.GetContextAsync();
-                    var query = context.Request.QueryString;
-                    if (context.Request.Url?.AbsolutePath != "/" || query["state"] is not { } returnedState)
-                    {
-                        // The browser also asks for a favicon; nothing else concerns this sign-in.
-                        Respond(context, HttpStatusCode.NotFound, null);
-                        continue;
-                    }
-
-                    if (!CryptographicOperations.FixedTimeEquals(Encoding.ASCII.GetBytes(returnedState), Encoding.ASCII.GetBytes(state)))
-                    {
-                        // A stale tab from an earlier attempt: keep waiting for this attempt's redirect.
-                        _logger.LogInformation("Ignored a Google redirect from another sign-in attempt");
-                        Respond(context, HttpStatusCode.BadRequest, Strings.Sync_BrowserFailed);
-                        continue;
-                    }
-
-                    if (query["error"] is { } error)
-                    {
-                        Respond(context, HttpStatusCode.OK, Strings.Sync_BrowserFailed);
-                        if (error == "access_denied")
-                            return null;
-                        throw new SyncAuthException("Google refused the sign-in.");
-                    }
-
-                    if (query["code"] is not { Length: > 0 } code)
-                    {
-                        Respond(context, HttpStatusCode.BadRequest, Strings.Sync_BrowserFailed);
-                        throw new SyncAuthException("Google returned no authorization code.");
-                    }
-
-                    try
-                    {
-                        var account = await CompleteAsync(code, verifier, redirectUri, ct);
-                        Respond(context, HttpStatusCode.OK, Strings.Sync_BrowserDone);
-                        return account;
-                    }
-                    catch
-                    {
-                        Respond(context, HttpStatusCode.OK, Strings.Sync_BrowserFailed);
-                        throw;
-                    }
-                }
-            }
-            catch (Exception) when (ct.IsCancellationRequested)
-            {
-                // Cancelled (the stopped listener throws HttpListenerException or ObjectDisposedException, the token
-                // calls OperationCanceledException): null, as the contract says.
-                return null;
-            }
-            finally
-            {
-                StopQuietly(listener);
-            }
+            return await _browser.RunAsync(
+                redirectUri => CodeFlowRequest.Create(redirectUri, loginHint,
+                    (challenge, state) => _client.BuildAuthorizationUrl(redirectUri, challenge, state, loginHint, forceConsent: true)),
+                (request, code, token) => CompleteAsync(code, request.Verifier, request.RedirectUri, token),
+                ct);
         }
 
         public async Task SignOutAsync()
@@ -237,72 +174,6 @@ namespace Markd.Platforms.Windows
             var temp = _path + ".tmp";
             await File.WriteAllBytesAsync(temp, protectedBytes);
             File.Move(temp, _path, overwrite: true);
-        }
-
-        /// <summary>A listener on a free loopback port. Another process can take the port in between, so it retries.</summary>
-        private static HttpListener StartListener(out string redirectUri)
-        {
-            for (var attempt = 1; ; attempt++)
-            {
-                var probe = new TcpListener(IPAddress.Loopback, 0);
-                probe.Start();
-                var port = ((IPEndPoint)probe.LocalEndpoint).Port;
-                probe.Stop();
-
-                redirectUri = $"http://127.0.0.1:{port}/";
-                var listener = new HttpListener();
-                listener.Prefixes.Add(redirectUri);
-                try
-                {
-                    listener.Start();
-                    return listener;
-                }
-                catch (HttpListenerException) when (attempt < ListenAttempts)
-                {
-                    listener.Close();
-                }
-            }
-        }
-
-        private static void StopQuietly(HttpListener listener)
-        {
-            try
-            {
-                if (listener.IsListening)
-                    listener.Stop();
-            }
-            catch (ObjectDisposedException)
-            {
-            }
-        }
-
-        /// <summary>A minimal page in the app's language, or an empty response when there is no message.</summary>
-        private void Respond(HttpListenerContext context, HttpStatusCode status, string? message)
-        {
-            try
-            {
-                var response = context.Response;
-                response.StatusCode = (int)status;
-                if (message is not null)
-                {
-                    var culture = LocalizationManager.Instance.Culture;
-                    var text = WebUtility.HtmlEncode(message);
-                    var html = $"<!doctype html><html lang=\"{culture.TwoLetterISOLanguageName}\"><head><meta charset=\"utf-8\">"
-                        + $"<title>Markd</title></head><body style=\"font-family:sans-serif;margin:3em;text-align:center\">"
-                        + $"<p>{text}</p></body></html>";
-                    var bytes = Encoding.UTF8.GetBytes(html);
-                    response.ContentType = "text/html; charset=utf-8";
-                    response.ContentLength64 = bytes.Length;
-                    response.OutputStream.Write(bytes);
-                }
-
-                response.Close();
-            }
-            catch (Exception ex)
-            {
-                // The browser tab may be gone; the sign-in result does not depend on it.
-                _logger.LogInformation("Answering the browser failed: {Error}", ex.GetType().Name);
-            }
         }
 
         private sealed record StoredToken(string RefreshToken, string AccountId, string? Email);

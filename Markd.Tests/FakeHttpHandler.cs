@@ -13,7 +13,11 @@ public sealed class FakeHttpHandler : HttpMessageHandler
 
     public List<RecordedRequest> Requests { get; } = [];
 
-    public sealed record RecordedRequest(HttpMethod Method, string Url, string? Authorization, string? IfMatch, byte[] Body, string? ContentType);
+    public sealed record RecordedRequest(HttpMethod Method, string Url, string? Authorization, string? IfMatch, byte[] Body, string? ContentType)
+    {
+        /// <summary>Dropbox's call arguments (JSON) of a content request.</summary>
+        public string? DropboxArg { get; init; }
+    }
 
     public FakeHttpHandler Respond(Func<HttpRequestMessage, CancellationToken, HttpResponseMessage> respond)
     {
@@ -48,7 +52,10 @@ public sealed class FakeHttpHandler : HttpMessageHandler
             request.Headers.Authorization?.ToString(),
             request.Headers.TryGetValues("If-Match", out var ifMatch) ? string.Join(",", ifMatch) : null,
             body,
-            request.Content?.Headers.ContentType?.ToString()));
+            request.Content?.Headers.ContentType?.ToString())
+        {
+            DropboxArg = request.Headers.TryGetValues("Dropbox-API-Arg", out var arg) ? string.Join(",", arg) : null,
+        });
 
         if (_script.Count == 0)
             throw new InvalidOperationException($"Unscripted request {request.Method} {request.RequestUri}");

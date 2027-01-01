@@ -16,6 +16,7 @@ public class OccasionListViewModel : ViewModelBase
     private readonly bool _syncAvailable;
     private OccasionSummary? _featuredSummary;
     private string _featuredBreakdown = string.Empty;
+    private IReadOnlyList<OccasionGroup> _occasionGroups = [];
     private string _homeSubtitle = string.Empty;
     private bool _hasLoaded;
     private IDispatcherTimer? _timer;
@@ -37,8 +38,16 @@ public class OccasionListViewModel : ViewModelBase
     /// <summary>The line under the empty Home screen, which mentions sync only where it exists.</summary>
     public string EmptyFootnote => EmptyHomeFootnote.For(_shellService.Platform == DevicePlatform.WinUI, _syncAvailable);
 
-    /// <summary>All occasions grouped by category; pinned first within a group, then alphabetical (Windows list pane).</summary>
-    public ObservableCollection<OccasionGroup> OccasionGroups { get; } = new();
+    /// <summary>
+    /// All occasions grouped by category; pinned first within a group, then alphabetical (Windows list pane).
+    /// Every load sets a new list: the Windows CollectionView only treats a source as grouped if it already holds a
+    /// group when it is bound, so filling an empty collection would show one blank row per group.
+    /// </summary>
+    public IReadOnlyList<OccasionGroup> OccasionGroups
+    {
+        get => _occasionGroups;
+        private set => SetProperty(ref _occasionGroups, value);
+    }
 
     /// <summary>The same groups without the pinned occasion, which Android shows as the tonal hero instead.</summary>
     public ObservableCollection<OccasionGroup> UnpinnedGroups { get; } = new();
@@ -101,7 +110,7 @@ public class OccasionListViewModel : ViewModelBase
             AllSummaries = summaries;
             FeaturedSummary = summaries.FirstOrDefault(s => s.IsPinned);
 
-            Fill(OccasionGroups, summaries);
+            OccasionGroups = Group(summaries).ToList();
             Fill(UnpinnedGroups, summaries.Where(s => !s.IsPinned));
 
             HomeSubtitle = summaries.Count == 0
@@ -161,14 +170,15 @@ public class OccasionListViewModel : ViewModelBase
     private static void Fill(ObservableCollection<OccasionGroup> target, IEnumerable<OccasionSummary> summaries)
     {
         target.Clear();
-        var groups = summaries
-            .GroupBy(s => s.CategoryName)
-            .OrderBy(g => g.Key == OccasionGroup.UncategorisedName)
-            .ThenBy(g => g.Key, StringComparer.Create(LocalizationManager.Instance.Culture, ignoreCase: true));
-
-        foreach (var group in groups)
-            target.Add(new OccasionGroup(group.Key, group));
+        foreach (var group in Group(summaries))
+            target.Add(group);
     }
+
+    private static IEnumerable<OccasionGroup> Group(IEnumerable<OccasionSummary> summaries) => summaries
+        .GroupBy(s => s.CategoryName)
+        .OrderBy(g => g.Key == OccasionGroup.UncategorisedName)
+        .ThenBy(g => g.Key, StringComparer.Create(LocalizationManager.Instance.Culture, ignoreCase: true))
+        .Select(g => new OccasionGroup(g.Key, g));
 
     private Task AddAsync() => _shellService.GoToAsync(nameof(OccasionFormPage));
 

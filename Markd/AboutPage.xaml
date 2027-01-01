@@ -62,7 +62,7 @@
                     <Border Style="{StaticResource AboutRow}">
                         <Grid ColumnDefinitions="*,Auto">
                             <Label Text="{loc:Tr About_Translations}" FontSize="16" />
-                            <Label Grid.Column="1" Text="EN · CS" Style="{StaticResource SecondaryText}" />
+                            <Label Grid.Column="1" Text="EN · CS · DE · FR · 中文" Style="{StaticResource SecondaryText}" />
                         </Grid>
                     </Border>
                     <Border Style="{StaticResource AboutRow}">

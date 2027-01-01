@@ -75,6 +75,7 @@ public partial class HomeView : ContentView, IDesktopSection
 
         _showingNarrowDetail = false;
         UpdateLayout();
+        ScrollSelectedIntoView();
         return true;
     }
 
@@ -131,8 +132,8 @@ public partial class HomeView : ContentView, IDesktopSection
     }
 
     /// <summary>
-    /// A reload replaces the list's groups, which scrolls the CollectionView back to the top: bring the selected row
-    /// back on screen (also a newly created occasion).
+    /// A reload replaces the list's groups, which can move the CollectionView: bring the selected row back on screen
+    /// (also a newly created occasion).
     /// </summary>
     private void ScrollSelectedIntoView()
     {
@@ -143,11 +144,28 @@ public partial class HomeView : ContentView, IDesktopSection
         {
             if (group.FirstOrDefault(s => s.Id == id) is { } summary)
             {
-                // On the next tick: WinUI applies the reset and the new groups after this handler returns.
-                Dispatcher.Dispatch(() => ListPane.ScrollTo(summary, group, ScrollToPosition.MakeVisible, animate: false));
+                // On the next tick: WinUI applies the new groups after this handler returns. It also measures rows only
+                // as it builds them, so a jump in a long list falls short until its layout settles (seen with 2,000
+                // rows: the third try landed). Repeating the request does nothing once the row is visible.
+                Dispatcher.Dispatch(() => ScrollTo(summary, group));
+                foreach (var delay in (int[])[150, 400])
+                    Dispatcher.DispatchDelayed(TimeSpan.FromMilliseconds(delay), () => ScrollTo(summary, group));
                 return;
             }
         }
+    }
+
+    private void ScrollTo(OccasionSummary summary, OccasionGroup group)
+    {
+        // Never while the list is hidden (another section, or the narrow layout's detail): WinUI then builds the row
+        // outside its layout and the row stays missing once the list shows. Showing the list scrolls instead.
+        // Nor before its first layout (Height is -1 until then, as after creating the first occasion): that throws.
+        if (!IsVisible || !ListPane.IsVisible || ListPane.Height <= 0)
+            return;
+
+        // A newer load or selection wins over a delayed repeat.
+        if (summary.IsSelected && _list.OccasionGroups.Contains(group))
+            ListPane.ScrollTo(summary, group, ScrollToPosition.MakeVisible, animate: false);
     }
 
     private async void OnOccasionClicked(object? sender, EventArgs e)

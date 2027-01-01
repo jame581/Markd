@@ -101,7 +101,7 @@ public partial class LocalizationKeyTests
         Assert.Contains(bases, b => b.Key == "Share_DaysUntil");
 
         // English is the neutral resource; no fallback, so a key missing in one language is reported.
-        CultureInfo[] cultures = [CultureInfo.InvariantCulture, new("cs"), new("de"), new("fr")];
+        CultureInfo[] cultures = [CultureInfo.InvariantCulture, new("cs"), new("de"), new("fr"), new("zh-Hans")];
         var missing = bases
             .SelectMany(b => new[] { "One", "Few", "Many" }.SelectMany(suffix => cultures
                 .Where(c => Strings.ResourceManager.GetResourceSet(c, true, false)?.GetString($"{b.Key}_{suffix}") is null)

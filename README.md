@@ -10,7 +10,7 @@
   <a href="https://github.com/jame581/Markd/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/jame581/Markd?label=version"></a>
 </p>
 
-Markd counts the days that matter. Mark a date and it counts **since** it (a first day, a streak, a birthday) or **until** it (a trip, a deadline), with milestones along the way. No ads, no Markd account, no network calls unless you turn on sync: everything lives in one SQLite file on the device, and optional sync goes encrypted through your own OneDrive or Google Drive. See the [privacy policy](docs/privacy-policy.md).
+Markd counts the days that matter. Mark a date and it counts **since** it (a first day, a streak, a birthday) or **until** it (a trip, a deadline), with milestones along the way. No ads, no Markd account, no network calls unless you turn on sync: everything lives in one SQLite file on the device, and optional sync goes encrypted through your own OneDrive, Google Drive or Dropbox. See the [privacy policy](docs/privacy-policy.md).
 
 ## Get Markd
 
@@ -27,8 +27,8 @@ Standalone packages (Android `.apk`, Windows `.zip`) are attached to each [GitHu
 - Categories with their own emoji and colour
 - Month calendar of anchor dates and milestone dates, plus what is coming up next
 - Light, dark and system themes
-- English, Czech, German and French, switched live from Settings or following the device language
-- Backups: export to a password-protected `.markd` file (AES-256-GCM, key from PBKDF2-SHA256) or plain JSON, saved through the system file picker (so to Google Drive or OneDrive when their apps are installed) or sent with the share sheet. Restoring asks for the password and replaces the data on the device after a confirmation.
+- English, Czech, German, French and Simplified Chinese (beta), switched live from Settings or following the device language
+- Backups: export to a password-protected `.markd` file (AES-256-GCM, key from PBKDF2-SHA256) or plain JSON, saved through the system file picker (so to Google Drive, OneDrive or Dropbox when their apps are installed) or sent with the share sheet. Restoring asks for the password and replaces the data on the device after a confirmation.
 
 ## Screenshots
 

@@ -13,7 +13,7 @@ namespace Markd
         private readonly Queue<MilestoneMoment> _moments = new();
         private bool _showingMoment;
         private bool _syncStarted;
-        private bool _hadWindow;
+        private Window? _window;   // the newest one
 
         public App(IServiceProvider services, NotificationService notificationService)
         {
@@ -31,8 +31,7 @@ namespace Markd
             // Apply the saved theme before the first page renders. SQLite access is synchronous under the hood.
             var settings = _services.GetRequiredService<IAppSettingsService>().GetAsync().GetAwaiter().GetResult();
             ThemeService.Apply(settings.Theme);
-            var hadWindow = _hadWindow;
-            _hadWindow = true;
+            var hadWindow = _window is not null;
             // A new window over a running app, for example when Android recreates the activity after the device
             // language changed ("system" then resolves to the new one): the view models that already exist re-render.
             if (LanguageService.Apply(settings.Language) && hadWindow)
@@ -44,7 +43,12 @@ namespace Markd
 #else
             var window = new Window(_services.GetRequiredService<AppShell>());
 #endif
+            _window = window;
             window.Resumed += OnWindowResumed;
+            // Android closes the window on Back but keeps the app running. The next window is neither a start nor a
+            // resume, so without this the sync triggers its predecessor stopped would stay off.
+            if (hadWindow)
+                window.Created += OnWindowResumed;
             // An edit still inside the sync debounce is sent now: the app may not come back (or not soon).
             window.Stopped += (_, _) =>
             {
@@ -56,7 +60,9 @@ namespace Markd
             window.Destroying += (_, _) =>
             {
                 FlushSync();
-                StopSync();
+                // The next window may already be there, and it needs the triggers.
+                if (ReferenceEquals(_window, window))
+                    StopSync();
             };
             return window;
         }

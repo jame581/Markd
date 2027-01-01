@@ -295,6 +295,12 @@
         <Setter Property="StrokeShape" Value="RoundRectangle 8" />
         <Setter Property="MinimumHeightRequest" Value="38" />
         <Setter Property="Padding" Value="10,0" />
+        <!-- InputChrome removes the native focus line, so the frame shows which field has the focus. -->
+        <Style.Triggers>
+            <DataTrigger TargetType="Border" Binding="{Binding Content.IsFocused, Source={RelativeSource Self}, x:DataType=Border}" Value="True">
+                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource AccentFillLight}, Dark={StaticResource AccentFillDark}}" />
+            </DataTrigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="DeskPageTitle" TargetType="Label">
